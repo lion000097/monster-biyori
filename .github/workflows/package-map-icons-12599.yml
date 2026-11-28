@@ -1,0 +1,57 @@
+name: Package map display 1.25.99
+on:
+  push:
+    branches: ['build/map-icons-12599']
+    paths: ['.github/workflows/package-map-icons-12599.yml']
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /PROGRESS.md
+            /tools/
+            /work/scene-camera-12581/
+            /work/map-icons-12599/
+            /releases/1.25.98/
+      - name: Package, verify and stage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -c 'from PIL import Image' || python -m pip install Pillow
+          BASE="285dc16a01ce6be010e8afd9927cc93ba573c21b"
+          test "$BASE" = "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)"
+          W=work/map-icons-12599
+          mkdir -p /tmp/map-icons-base /tmp/map-icons-release
+          cp game.html latest.json archive.html /tmp/map-icons-base/
+          cp releases/1.25.98/launcher-game.html /tmp/map-icons-base/
+          gh release download v1.25.98 --pattern monster-biyori-1.25.98.zip --dir /tmp/map-icons-base
+          python "$W/build.py" /tmp/map-icons-base /tmp/map-icons-release work/scene-camera-12581/build.py
+          python tools/release_preflight.py --root /tmp/map-icons-release
+          V=1.25.99
+          D=releases/$V
+          Z=monster-biyori-$V.zip
+          P=/tmp/map-icons-release
+          cp "$P"/{game.html,latest.json,archive.html} .
+          mkdir -p "$D"
+          cp "$P/$D/"*.{html,js,md} "$D/"
+          { cat "$W/PROGRESS.md"; printf '\n'; cat PROGRESS.md; } > /tmp/latest-progress
+          cp /tmp/latest-progress PROGRESS.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html PROGRESS.md "$D/"
+          git commit -m 'Package verified town map display update'
+          git push origin HEAD:refs/heads/build/map-icons-12599
+          test "$BASE" = "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)"
+          gh release create "v$V" "$P/$D/$Z" --target "$(git rev-parse HEAD)" --title "もんすたー日和 $V" --notes-file "$D/CHANGELOG.md" --latest
+          gh release download "v$V" --pattern "$Z" --dir /tmp/download-verify
+          cmp "$P/$D/$Z" "/tmp/download-verify/$Z"
