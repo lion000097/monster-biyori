@@ -1,0 +1,55 @@
+{
+  "base": "1.25.98",
+  "source": "285dc16a01ce6be010e8afd9927cc93ba573c21b",
+  "baselineSaveLoaded": true,
+  "identicalLogicalCells": 3300,
+  "renderKeptState": true,
+  "rowEdits": [
+    {
+      "action": "pond",
+      "tiles": 3,
+      "cost": 0
+    },
+    {
+      "action": "pondErase",
+      "tiles": 3,
+      "cost": 0
+    },
+    {
+      "action": "road",
+      "tiles": 3,
+      "cost": 0
+    },
+    {
+      "action": "stone",
+      "tiles": 3,
+      "cost": 300
+    },
+    {
+      "action": "roadErase",
+      "tiles": 3,
+      "cost": 0
+    }
+  ],
+  "clear": [
+    [
+      "stone",
+      20,
+      null,
+      true
+    ],
+    [
+      "tree",
+      35,
+      null,
+      true
+    ]
+  ],
+  "masks": 768,
+  "seamSamples": 9216,
+  "seamFailures": 0,
+  "seasonBiomeSamples": 12,
+  "thresholdSamples": 192,
+  "errors": [],
+  "oldSaveSha": "38b3f5df62200472551f87d73e93f5aa1823d1d4504fb9c9c4c5f3af1414795e"
+}
