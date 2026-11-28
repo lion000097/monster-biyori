@@ -1,0 +1,60 @@
+name: Package town terrain and brick paving 1.26.1
+on:
+  push:
+    branches: ['build/town-paving-1261']
+    paths: ['.github/workflows/package-town-paving-1261.yml']
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /PROGRESS.md
+            /tools/
+            /work/scene-camera-12581/
+            /work/town-paving-1261/
+            /releases/1.26.0/
+      - name: Package, verify and stage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/town-js" --no-save --ignore-scripts --no-audit --no-fund terser@5.46.1
+          export NODE_PATH="$RUNNER_TEMP/town-js/node_modules"
+          BASE="7601b58669f7d650354eee7f319168737ef392b8"
+          test "$BASE" = "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)"
+          W=work/town-paving-1261
+          mkdir -p /tmp/paving-base /tmp/paving-release
+          cp game.html latest.json archive.html /tmp/paving-base/
+          cp releases/1.26.0/launcher-game.html /tmp/paving-base/
+          gh release download v1.26.0 --pattern monster-biyori-1.26.0.zip --dir /tmp/paving-base
+          python "$W/build.py" /tmp/paving-base /tmp/paving-release work/scene-camera-12581/build.py
+          python tools/release_preflight.py --root /tmp/paving-release
+          V=1.26.1
+          D=releases/$V
+          Z=monster-biyori-$V.zip
+          P=/tmp/paving-release
+          echo "4ee1702d55b6434d2a0abd0dad9164de0b04097596c18b55ac5ee95fc49d3fb3  $P/game.html" | sha256sum --check
+          echo "e3c13cf63f9c300ddef417377cc8c350f8eeba241449715ad143703258611df7  $P/$D/town-terrain-$V.js" | sha256sum --check
+          cp "$P"/{game.html,latest.json,archive.html} .
+          mkdir -p "$D"
+          cp "$P/$D/"*.{html,js,md} "$D/"
+          { cat "$W/PROGRESS.md"; printf '\n'; cat PROGRESS.md; } > /tmp/latest-progress
+          cp /tmp/latest-progress PROGRESS.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html PROGRESS.md "$D/"
+          git commit -m 'Package 1.26.1 town terrain and brick paving'
+          git push origin HEAD:refs/heads/build/town-paving-1261
+          test "$BASE" = "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)"
+          gh release create "v$V" "$P/$D/$Z" --target "$(git rev-parse HEAD)" --title "もんすたー日和 $V" --notes-file "$D/CHANGELOG.md" --latest
+          gh release download "v$V" --pattern "$Z" --dir /tmp/download-verify
+          cmp "$P/$D/$Z" "/tmp/download-verify/$Z"
