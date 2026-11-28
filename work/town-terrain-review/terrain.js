@@ -210,16 +210,35 @@ const meadowTerrain = await (async function loadMeadowTerrain() {
       plus:isPath(tx+(side%2?0:1),ty+(side%2?1:0))};
   }
 
+  function oppositeSurface(x,y,pond) {
+    let sides=0;
+    for(let i=0;i<4;i++){
+      const tx=x+offsets[i][0],ty=y+offsets[i][1];
+      const crosses=pond ? isPath(tx,ty) : !isPath(tx,ty)&&isPond(tx,ty);
+      if(crosses)sides|=1<<i;
+    }
+    return sides;
+  }
+  function bankApproach(p, sides) {
+    let d=1;
+    if(sides&1)d=Math.min(d,p.v);
+    if(sides&2)d=Math.min(d,1-p.u);
+    if(sides&4)d=Math.min(d,1-p.v);
+    if(sides&8)d=Math.min(d,p.u);
+    return clamp01((.19-d)/.14);
+  }
+
   const tiles = new Map(), tileLimit = 512;
   function tile(x, y, season, kind) {
     const pond = kind === 'pond', open = kind === 'grass', stone = kind === 'stone';
     const mask = open ? 0 : neighbours(x,y,pond);
+    const waterfront = open ? 0 : oppositeSurface(x,y,pond);
     const left = (x-y)*T-T, top = (x+y)*T/2;
     const sx = wrap(left,width), sy = wrap(top,height);
     // Grass outside the two biome transitions can reuse material-phase tiles.
     const sill = open ? threshold(x,y) : null;
     const uniform = open && !sill && x <= 19 && y <= 17;
-    const key = [kind,season,mask,uniform ? sx : x,uniform ? sy : y,uniform,sill?.side,sill?.layer,sill?.minus,sill?.plus].join('/');
+    const key = [kind,season,mask,waterfront,uniform ? sx : x,uniform ? sy : y,uniform,sill?.side,sill?.layer,sill?.minus,sill?.plus].join('/');
     if (tiles.has(key)) return tiles.get(key);
     const shape = open ? null : outline(mask,pond);
     const out = document.createElement('canvas');
@@ -232,8 +251,13 @@ const meadowTerrain = await (async function loadMeadowTerrain() {
       const bank = (sample & 255)/255, grain = (sample >> 8 & 255)/255, marks = sample >> 16 & 255;
       const grass = grassColor(material[pos],season,x,y,p,grain);
       let color = grass;
-      if (pond) color = pondColor(grass,shape.distance[p.at],shape.rear[p.at],bank,grain,marks,material[4*area+pos]&255);
-      else if (!open) color = roadColor(grass,material[(stone ? 2 : 1)*area+pos],shape.distance[p.at],bank,marks,stone);
+      let verge = grass;
+      if(waterfront){
+        const weight=bankApproach(p,waterfront);
+        if(weight>0)verge=mix(grass,mix(material[area+pos],earth,.38),weight);
+      }
+      if (pond) color = pondColor(verge,shape.distance[p.at],shape.rear[p.at],bank,grain,marks,material[4*area+pos]&255);
+      else if (!open) color = roadColor(verge,material[(stone ? 2 : 1)*area+pos],shape.distance[p.at],bank,marks,stone);
       if(sill){
         const along=sill.side%2?p.v:p.u;
         const edge=[p.v,1-p.u,1-p.v,p.u][sill.side];

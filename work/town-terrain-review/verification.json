@@ -1,6 +1,7 @@
 {
-  "base": "1.25.98",
-  "source": "285dc16a01ce6be010e8afd9927cc93ba573c21b",
+  "base": "1.25.99",
+  "source": "2be3ce4a38de0a8f529952622c140eb0fb97057a",
+  "oldSaveVersion": "1.25.98",
   "baselineSaveLoaded": true,
   "identicalLogicalCells": 3300,
   "renderKeptState": true,
@@ -50,6 +51,7 @@
   "seamFailures": 0,
   "seasonBiomeSamples": 12,
   "thresholdSamples": 192,
+  "waterfrontSamples": 64,
   "errors": [],
-  "oldSaveSha": "38b3f5df62200472551f87d73e93f5aa1823d1d4504fb9c9c4c5f3af1414795e"
+  "oldSaveSha": "8c99a551b81fb044b9312274cd0f2135c9b29bff50b0fbc28d7b127a6d1a3a70"
 }

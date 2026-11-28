@@ -2,7 +2,7 @@ window.reviewScene=()=>{
   state.speed=0;state.day=1;state.hour=12;
   state.sceneCamera81=false;
   state.zones=ZONES.map((_,i)=>i);
-  for(const [x,y] of [[16,6],[16,5],[16,4],[17,4],[18,4]])state.paths.push(keyXY(x,y));
+  for(const [x,y] of [[16,6],[16,5],[16,4],[17,4],[18,4],[18,8],[18,9],[18,10]])state.paths.push(keyXY(x,y));
   for(let y=1;y<=5;y++)state.stoneTiles[keyXY(10,y)]=true;
   state.ponds.push(keyXY(14,3));
   const layoutHash=JSON.stringify([state.paths,state.ponds,state.stoneTiles,state.clearedScenery,state.buildings.map(b=>[b.type,b.x,b.y,b.facing])]);

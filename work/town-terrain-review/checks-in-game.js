@@ -78,6 +78,26 @@ window.reviewChecks=()=>{
     if(filled!==1024)throw Error('Grass pixel coverage '+filled);
     seasons.push([season,u,v]);
   }
+  let waterfrontSamples=0;
+  try{
+    for(const kind of ['road','stone'])for(let side=0;side<4;side++){
+      const [dx,dy]=offsets[side],tx=x+dx,ty=y+dy;
+      state.paths=pBase.concat(keyXY(tx,ty));state.ponds=wBase.concat(keyXY(x,y));
+      state.stoneTiles={...origStone};if(kind==='stone')state.stoneTiles[keyXY(tx,ty)]=true;
+      for(const [cx,cy,substance,face] of [[x,y,'pond',side],[tx,ty,kind,(side+2)%4]]){
+        const actual=meadowTerrain.tile(cx,cy,'春',substance).getContext('2d').getImageData(0,0,2*T,T).data;
+        const turf=meadowTerrain.tile(cx,cy,'春','grass').getContext('2d').getImageData(0,0,2*T,T).data;
+        for(const t of [.32,.44,.56,.68]){
+          const [u,v]=[[t,.023],[.977,t],[t,.977],[.023,t]][face];
+          const i=4*(Math.floor((u+v)*T/2)*2*T+Math.floor(T+(u-v)*T));
+          if(actual[i+3]!==255||actual.slice(i,i+3).every((c,k)=>c===turf[i+k]))throw Error('Grass gap at road to pond');
+          waterfrontSamples++;
+        }
+      }
+    }
+  }finally{state.paths=origPaths;state.ponds=origPonds;state.stoneTiles=origStone}
+  qa.waterfrontSamples=waterfrontSamples;
+
   const home=state.buildings.find(b=>b.type==='home'),previousFacing=home.facing;
   const thresholdSamples=[];
   try{
