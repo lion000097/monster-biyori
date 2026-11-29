@@ -1,0 +1,18 @@
+{
+  "version": "1.26.14",
+  "web_sha256": "81df68883329f5dc7585ea69541d14b01e5b9f55b1cc92abf4e7dff5fea0a1a8",
+  "launcher_sha256": "23c78e1077f9af775dc6e63bb9255b6c1da1fa9b99e61d6f7ab5521b9289cc9a",
+  "launcher_bytes": 4187627,
+  "zip_sha256": "f8a43eff368bf5c8625f41b55cc0dfd39d8b39f38bf21fb0813d2f7b6f09920b",
+  "zip_entries": 517,
+  "zip_bytes": 44210716,
+  "banks": {
+    "citizen-walk-1.25.98.js": "8c629941c1a069b0a1f9cfb1859036c4550fe709f23d5279913c593891c91a61",
+    "quiet-places-1.26.9.js": "b7862c572f536d33df33a6df650d440923d5213d0b101cea4843028a58e514bc",
+    "stage-art-1.25.90.js": "d0e7062ddc0c270afd6062ca1d502d018ddd97d6d3ed8aedb1893b9853bb5147",
+    "town-facilities-1.26.10.js": "e41428083529542a5411ac6041d601ea5e1ba8c1f5d7084ad5ef1864968ceb7d",
+    "town-motion-1.25.96.js": "6c2e0624b0445b59ee5ffa85cba775541c878252a19980f183a78924698b1a00",
+    "town-terrain-1.26.1.js": "e3c13cf63f9c300ddef417377cc8c350f8eeba241449715ad143703258611df7",
+    "world-tree-1.26.2.js": "3ced805d25c7a83a0cd4b0d6013ca920e26c27da5077bd09f82d689ad32c1165"
+  }
+}
