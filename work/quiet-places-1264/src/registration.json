@@ -1,0 +1,90 @@
+{
+  "directions": [
+    "down",
+    "left",
+    "up",
+    "right"
+  ],
+  "places": {
+    "knottedMushroomBed": {
+      "size": 64,
+      "groundCenter": [
+        32,
+        48
+      ],
+      "drawingRevision": 1
+    },
+    "birdRestBranch": {
+      "size": 64,
+      "groundCenter": [
+        32,
+        48
+      ],
+      "drawingRevision": 1
+    },
+    "rootNapGarden": {
+      "size": 192,
+      "groundCenter": [
+        96,
+        144
+      ],
+      "drawingRevision": 1
+    },
+    "saplingKeeperHut": {
+      "size": 128,
+      "groundCenter": [
+        64,
+        96
+      ],
+      "drawingRevision": 1
+    },
+    "hangingNutLight": {
+      "size": 64,
+      "groundCenter": [
+        32,
+        48
+      ],
+      "drawingRevision": 1
+    },
+    "littleShieldKnight": {
+      "size": 64,
+      "groundCenter": [
+        32,
+        48
+      ],
+      "drawingRevision": 1
+    },
+    "royalAudienceRoom": {
+      "size": 192,
+      "groundCenter": [
+        96,
+        144
+      ],
+      "drawingRevision": 1
+    },
+    "monsterBellStand": {
+      "size": 128,
+      "groundCenter": [
+        64,
+        96
+      ],
+      "drawingRevision": 1
+    },
+    "palaceDanceCourt": {
+      "size": 192,
+      "groundCenter": [
+        96,
+        144
+      ],
+      "drawingRevision": 1
+    },
+    "palacePawBanner": {
+      "size": 64,
+      "groundCenter": [
+        32,
+        48
+      ],
+      "drawingRevision": 1
+    }
+  }
+}
