@@ -1,0 +1,117 @@
+{
+  "browser_sha256": "ec85d7df4c8a16c8b737395c704325d0854d7b744a722c87a1f7f2a4f48feb6c",
+  "expanded_launcher_sha256": "6dba9fa21d6c13b64f12ffb566ec9c4109d1baf0c72726497c9f2fb96291ce28",
+  "bank_sha256": "6ecb9537816bf1b09514b0c268717baa194a563a9e674bef4b070bba95c213d3",
+  "original_art": {
+    "birdRestBranch.zip": "3e8bc00c56bb4bfa635a144fbd8f06a04640de3b2af838fa578c26e07d113f45",
+    "hangingNutLight.zip": "b991628346b700c811004334a5fe663dd57b42fa1c3bdf8a2ae16b997ba2586f",
+    "knottedMushroomBed.zip": "af7ce6fcad77b08b5d31d9f71747b5db1db2117b6644f09ed1a3330edc7ac662",
+    "littleShieldKnight.zip": "973edb0a1771dbe6122f2a62da7176d02c81c7fca227585ff1051243fa2adba9",
+    "monsterBellStand.zip": "7d7276d9298698180297ed8cc4e030f3cf206d8ac83a18bd6c0b43cdae180a94",
+    "palaceDanceCourt.zip": "83835c16c7840c321d811f2a672daa009f9be85e795c831993b8d91affa802df",
+    "palacePawBanner.zip": "029c6e707c8336fe89484143ed17794675b61ae03cde4743e23c9742cc7fc5f0",
+    "rootNapGarden.zip": "9e2a5198f8d78d7c584025a07cbe6795d7a395815e3abb4e11551a0430bba840",
+    "royalAudienceRoom.zip": "c6d0c1c4c33d79a4691b4c00e641f2970d4b060881987f12308cb555ac66cfce",
+    "saplingKeeperHut.zip": "106463eb53a10003184152b434fac9e6243b3967b1b5fdbf5290e9fb2000fba9"
+  },
+  "viewports": [
+    1200,
+    390
+  ],
+  "old_save": {
+    "tree": 30,
+    "buildings": 444,
+    "roads": 707,
+    "paved": 393,
+    "citizens": 60,
+    "monsters": 60
+  },
+  "thumbnails": {
+    "knottedMushroomBed": "f02c6996856cc359d4db5d3bf1be0fb67777729eb737631f97c450ed076ea62e",
+    "birdRestBranch": "1b7b7e4538a791618d5165e3a2648f0df315224a302239846af3bfa22b8e6e2c",
+    "rootNapGarden": "754a5a314ba1fb79f5a0543029abad9db515a9ab8f9d489de3b8530a3fba5df3",
+    "saplingKeeperHut": "f4b6b4c399954fcb2695e330547ba05922fe04ff25d222190db77db00db79bd6",
+    "hangingNutLight": "507c3ed84c2ee2a09e22b82fad200ebcd52636fe52257579c5489851db6f1e16",
+    "palacePawBanner": "59a4c79147308b722a43eb1d38eb985a942da4789b019ba057d65d0c33a2ff58",
+    "littleShieldKnight": "c52285c30b5734123ae56f078f71ffdb065699202514a9722c685618ac71a97c",
+    "royalAudienceRoom": "66a59bda3dea1a1d3981123009891c31047be387f09e2d4ad0c5d13f05db8236",
+    "monsterBellStand": "f4d60075ffb27ab7248190bd63aa7e7814103e83384caf25482cb548686110bf",
+    "palaceDanceCourt": "a9c8d441f82fa68d70d33abbc38c48e6d2474640856208d2523bd9f097040c06"
+  },
+  "heights": {
+    "tree": [
+      245,
+      245,
+      245,
+      245
+    ],
+    "palace": [
+      150,
+      135,
+      137,
+      149
+    ],
+    "lots": {
+      "knottedMushroomBed": [
+        25,
+        25,
+        23,
+        22
+      ],
+      "birdRestBranch": [
+        15,
+        15,
+        17,
+        14
+      ],
+      "rootNapGarden": [
+        68,
+        67,
+        61,
+        66
+      ],
+      "saplingKeeperHut": [
+        93,
+        93,
+        93,
+        93
+      ],
+      "hangingNutLight": [
+        43,
+        45,
+        45,
+        45
+      ],
+      "palacePawBanner": [
+        47,
+        47,
+        47,
+        47
+      ],
+      "littleShieldKnight": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "royalAudienceRoom": [
+        93,
+        72,
+        73,
+        95
+      ],
+      "monsterBellStand": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "palaceDanceCourt": [
+        61,
+        61,
+        54,
+        54
+      ]
+    }
+  }
+}
