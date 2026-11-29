@@ -5,7 +5,6 @@
   "game_sha256": "5e588d5fd9f71e5e0a61deb5fa38d543239a211c6ac72c1f565429d3e3c3d4b4",
   "launcher_sha256": "cc288b76af8c82179ad57e6b186e5c6c699975d41c9a769170218d9eec2ad5cd",
   "launcher_bytes": 4194161,
-  "zip_sha256": "1e7889951ea84037a360e6a041ba6d13e9568694790d7913678b591315a3a3af",
   "zip_entries": 508,
   "unchanged_zip_inputs": 501,
   "changed_palace_pixels_down_left_up_right": [
@@ -191,5 +190,8 @@
   "before_after_review_images": {
     "town-lamps-night.png": "534aad6261eaf868ab2dd6667a82d51180719406030f98c6940c9627015900c3",
     "palace-white-road.png": "387ab1a7a0cae6e09fa5a10dd54262baa3352e8872edcffa8b19f762f82a6c6e"
-  }
+  },
+  "review_zip_sha256": "1e7889951ea84037a360e6a041ba6d13e9568694790d7913678b591315a3a3af",
+  "release_zip_contents_sha256": "994062756f14d8b04b75aea946db2b775a8e1fb32444a32aa3e8f7a9c3aaa476",
+  "release_local_zip_sha256": "6cb47325eebe6c0854bce58d318ec4841f2495089c61e6dd2e2531d9ed774e7a"
 }
