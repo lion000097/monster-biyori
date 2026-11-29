@@ -1,0 +1,31 @@
+{
+  "base": "1.26.8",
+  "base_commit": "ad55d8faaaaa23108526bc3c8cebcb38992fe73d",
+  "candidate": "1.26.9",
+  "old_save": {
+    "world_tree_level": 30,
+    "buildings": 444,
+    "road_tiles": 707,
+    "paved_tiles": 393,
+    "citizens": 60,
+    "monsters": 60
+  },
+  "placements_per_distribution": 40,
+  "visits_per_distribution": 24,
+  "bells_checked": 12,
+  "unchanged_comparison_screenshots_after_base_update": 32,
+  "palace_changed_visible_pixels": {
+    "down": 355,
+    "left": 0,
+    "up": 0,
+    "right": 367
+  },
+  "palace_light_masks": 12,
+  "offline_and_normal_entry_points": 5,
+  "base_zip_sha256": "430e19dcf5d3293e7c159bf7a6323a16134875d9ff0f6f0c332fb739a2b34197",
+  "launcher_bytes": 4179076,
+  "launcher_sha256": "0cb84eca805e9eb312b521b983db704b8dc03e4738d18a9a13bae203bba78808",
+  "browser_sha256": "03f240f9153411786319bb24736133d8969f8e261b02baba4afb69514b609c94",
+  "zip_entries": 502,
+  "zip_sha256": "37e18fc6e9d6ef393a77cca2a97af4cfa1d515cf8b468670222a329d3d6e7f00"
+}

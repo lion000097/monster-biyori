@@ -139,8 +139,12 @@ def package(repo,out,old_zip,base,version):
             else:data=before.read(info)
             after.writestr(info,data)
             if '/' not in name and name.endswith('.js'):(rel/name).write_bytes(data)
+        date=before.getinfo('game.html').date_time
         for name,data in notes.items():
-            after.writestr('releases/'+version+'/'+name,data,compress_type=ZIP_DEFLATED)
+            if name not in before.namelist():
+                after.writestr(ZipInfo(name,date),data,compress_type=ZIP_DEFLATED)
+            info=ZipInfo('releases/'+version+'/'+name,date)
+            after.writestr(info,data,compress_type=ZIP_DEFLATED)
     for name,data in notes.items():(rel/name).write_bytes(data)
     archive=(repo/'archive.html').read_text()
     row=re.search(r'<li data-version="'+re.escape(base)+r'">.*?</li>',archive)[0]
