@@ -1,0 +1,14 @@
+{
+  "version": "1.26.18",
+  "zip_name": "monster-biyori-1.26.18.zip",
+  "zip_sha256": "a2694c830680e37e7507531b719259a8b668858701e72f098d752caf1c050dd9",
+  "zip_entries": 529,
+  "zip_bytes": 44028407,
+  "full_zip_crc_passes": 1,
+  "previous_zip_sha256": "f7b7afe3f4a00f4ffb6d72e69680d7f06dddeb911950ddd03dbd9004a8a87902",
+  "web_sha256": "c360398e26407c7262315e7d445d734537d146cf4c625b879384a8893bb92eab",
+  "launcher_sha256": "9865c3637ba06851cf313463d12041936731135f1f068c25c291220cc36588f8",
+  "launcher_bytes": 3996728,
+  "adopted_buildings": 9,
+  "removed_buildings": 3
+}
