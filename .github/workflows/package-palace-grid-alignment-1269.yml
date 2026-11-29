@@ -1,0 +1,87 @@
+name: Package the approved palace art for 1.26.9
+on:
+  push:
+    branches: ['build/palace-grid-alignment-1269']
+    paths:
+      - '.github/workflows/package-palace-grid-alignment-1269.yml'
+      - 'work/palace-grid-alignment/**'
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /PROGRESS.md
+            /tools/
+            /work/scene-camera-12581/build.py
+            /work/quiet-places-1265/
+            /work/town-facilities-1263/art/
+            /work/town-facilities-1263/approved/palace.zip
+            /work/palace-grid-alignment/
+            /releases/1.26.8/launcher-game.html
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Use the artwork and compression versions from the approved build
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: 'Pillow==13.0.0'
+          if ! zstd --version | grep -q 'v1.5.7'; then
+            SRC="$RUNNER_TEMP/zstd-1.5.7"
+            curl -fsSL --retry 3 -o "$SRC.tar.gz" https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
+            echo "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3  $SRC.tar.gz" | sha256sum -c
+            tar -xzf "$SRC.tar.gz" -C "$RUNNER_TEMP"
+            make -s -C "$SRC/programs" -j2 zstd
+            echo "$SRC/programs" >> "$GITHUB_PATH"
+          fi
+      - name: Verify the approved games, package and compare the release download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=ad55d8faaaaa23108526bc3c8cebcb38992fe73d
+          V=1.26.9
+          R="releases/$V"
+          Z="monster-biyori-$V.zip"
+          W=work/palace-grid-alignment
+          D="$RUNNER_TEMP/aligned-palace"
+          B="$RUNNER_TEMP/palace-base/monster-biyori-1.26.8.zip"
+          current_main() { gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha; }
+          test "$BASE" = "$(current_main)"
+          gh release download v1.26.8 --pattern monster-biyori-1.26.8.zip --dir "$(dirname "$B")"
+          echo "430e19dcf5d3293e7c159bf7a6323a16134875d9ff0f6f0c332fb739a2b34197  $B" | sha256sum -c
+          python "$W/build.py" . "$D" "$RUNNER_TEMP/palace-atlases" --zip "$B"
+          python "$W/check_art.py" . "$RUNNER_TEMP/palace-atlases"
+          python tools/release_preflight.py --root "$D"
+          python "$W/check_release.py" "$D"
+          cp "$D"/{game.html,latest.json,archive.html,PROGRESS.md} .
+          mkdir -p "$R"
+          cp "$D/$R/"*.{html,js,md} "$R/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html PROGRESS.md "$R/"
+          git commit -m 'Package the approved mat, bell stand and palace path for 1.26.9'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          test "$BASE" = "$(current_main)"
+          tag="v$V"
+          head=$(git rev-parse HEAD)
+          if gh release view "$tag" --json targetCommitish --jq .targetCommitish > "$RUNNER_TEMP/palace-existing-target"; then
+            test "$head" = "$(cat "$RUNNER_TEMP/palace-existing-target")"
+          else
+            gh release create "$tag" "$D/$R/$Z" --draft --target "$head" --title "もんすたー日和 $V" --notes-file "$R/CHANGELOG.md"
+          fi
+          gh release download "$tag" --pattern "$Z" --dir "$RUNNER_TEMP/palace-download"
+          cmp "$D/$R/$Z" "$RUNNER_TEMP/palace-download/$Z"
+          test "$BASE" = "$(current_main)"
+          gh release edit "$tag" --draft=false --latest
