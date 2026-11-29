@@ -1,0 +1,112 @@
+{
+  "knottedMushroomBed": {
+    "name": "根もとのきのこ花壇",
+    "icon": "🍄",
+    "unlock": 6,
+    "w": 1,
+    "h": 1,
+    "cost": 180,
+    "role": "decor",
+    "roadFloor": true,
+    "desc": "節のある根にきのことシダが育つ。道沿いに並べると、世界樹から根が伸びたように見えるよ。"
+  },
+  "birdRestBranch": {
+    "name": "小鳥の寄り枝",
+    "icon": "🪶",
+    "unlock": 7,
+    "w": 1,
+    "h": 1,
+    "cost": 210,
+    "role": "decor",
+    "roadFloor": true,
+    "desc": "低く伸びた枝に、飛べる仲間がふわっと降りて羽を休めるよ。"
+  },
+  "rootNapGarden": {
+    "name": "根っこのお昼寝庭",
+    "icon": "🌿",
+    "unlock": 8,
+    "w": 3,
+    "h": 3,
+    "cost": 950,
+    "limit": 2,
+    "role": "care",
+    "desc": "苔の庭を太い根がぐるりと包む。仲間が1〜2匹、根にもたれて少しお昼寝するよ。"
+  },
+  "saplingKeeperHut": {
+    "name": "世界樹の苗守り小屋",
+    "icon": "🌱",
+    "unlock": 11,
+    "w": 2,
+    "h": 2,
+    "cost": 1200,
+    "limit": 2,
+    "role": "care",
+    "desc": "葉屋根の下で市民が鉢苗に水をやると、そばに来た仲間がじっと眺めるよ。"
+  },
+  "hangingNutLight": {
+    "name": "木の実の灯り",
+    "icon": "🏮",
+    "unlock": 18,
+    "w": 1,
+    "h": 1,
+    "cost": 470,
+    "role": "decor",
+    "roadFloor": true,
+    "desc": "曲がった枝からつり下がる木の実。日が暮れると、実の中に琥珀色の灯りがともるよ。"
+  },
+  "palacePawBanner": {
+    "name": "宮殿の紋章旗",
+    "icon": "🚩",
+    "unlock": 10,
+    "w": 1,
+    "h": 1,
+    "cost": 260,
+    "role": "decor",
+    "roadFloor": true,
+    "desc": "深い青の布に、小さな王冠と金の足あと。広場の角にも、宮殿へ続く道にも似合うよ。"
+  },
+  "littleShieldKnight": {
+    "name": "ちびまもの騎士像",
+    "icon": "🛡️",
+    "unlock": 11,
+    "w": 1,
+    "h": 1,
+    "cost": 380,
+    "role": "decor",
+    "roadFloor": true,
+    "desc": "丸い盾をぎゅっと抱えた石のまもの。道の両側に向かい合わせて、みんなをお出迎え。"
+  },
+  "royalAudienceRoom": {
+    "name": "まものの謁見の間",
+    "icon": "👑",
+    "unlock": 12,
+    "w": 3,
+    "h": 3,
+    "cost": 1550,
+    "limit": 2,
+    "role": "care",
+    "desc": "奥の玉座に1匹が腰かけると、もう1匹がその前でぺこっとおじぎするよ。"
+  },
+  "monsterBellStand": {
+    "name": "まものの鐘ならし台",
+    "icon": "🔔",
+    "unlock": 15,
+    "w": 2,
+    "h": 2,
+    "cost": 680,
+    "role": "decor",
+    "roadFloor": true,
+    "desc": "淡い石の台に、真鍮の鐘が3つ。仲間がちょんと触れると、鳴らした鐘が揺れて音符が浮かぶよ。"
+  },
+  "palaceDanceCourt": {
+    "name": "まものの舞踏広場",
+    "icon": "🎶",
+    "unlock": 16,
+    "w": 3,
+    "h": 3,
+    "cost": 2100,
+    "limit": 2,
+    "role": "care",
+    "desc": "夕方、青と白のモザイクに仲間が2〜3匹集まるよ。先に回る子を、ひと拍遅れてまねっこ。"
+  }
+}
