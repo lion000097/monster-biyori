@@ -1,0 +1,195 @@
+{
+  "base": "1.26.10",
+  "version": "1.26.11",
+  "source_base": "99ed5a8113f3d9e5c7e009ab07c88e359ce1e852",
+  "game_sha256": "5e588d5fd9f71e5e0a61deb5fa38d543239a211c6ac72c1f565429d3e3c3d4b4",
+  "launcher_sha256": "cc288b76af8c82179ad57e6b186e5c6c699975d41c9a769170218d9eec2ad5cd",
+  "launcher_bytes": 4194161,
+  "zip_sha256": "1e7889951ea84037a360e6a041ba6d13e9568694790d7913678b591315a3a3af",
+  "zip_entries": 508,
+  "unchanged_zip_inputs": 501,
+  "changed_palace_pixels_down_left_up_right": [
+    135,
+    0,
+    0,
+    135
+  ],
+  "functional_check": {
+    "web": {
+      "old_buildings": 444,
+      "old_paths": 707,
+      "old_paving": 393,
+      "existing_lamps": 18,
+      "gates": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "brush": {
+        "threeCells": 300,
+        "oldSurfaces": true,
+        "undo": true,
+        "erase": true,
+        "underDecor": true,
+        "entranceGuard": true,
+        "rollback": true
+      },
+      "pointer_row": 3,
+      "old_save_roundtrip": true,
+      "power_saving": false,
+      "art_rank": 2
+    },
+    "launcher": {
+      "old_buildings": 444,
+      "old_paths": 707,
+      "old_paving": 393,
+      "existing_lamps": 18,
+      "gates": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "brush": {
+        "threeCells": 300,
+        "oldSurfaces": true,
+        "undo": true,
+        "erase": true,
+        "underDecor": true,
+        "entranceGuard": true,
+        "rollback": true
+      },
+      "pointer_row": 3,
+      "old_save_roundtrip": true,
+      "power_saving": false,
+      "art_rank": 2
+    },
+    "standalone": {
+      "old_buildings": 444,
+      "old_paths": 707,
+      "old_paving": 393,
+      "existing_lamps": 18,
+      "gates": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "brush": {
+        "threeCells": 300,
+        "oldSurfaces": true,
+        "undo": true,
+        "erase": true,
+        "underDecor": true,
+        "entranceGuard": true,
+        "rollback": true
+      },
+      "pointer_row": 3,
+      "old_save_roundtrip": true,
+      "power_saving": true,
+      "art_rank": 1
+    }
+  },
+  "lighting": {
+    "web": {
+      "day_equals_06h_and_17h": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "glowing_core_pixels_by_face_acorn_then_star": [
+        [
+          31,
+          24
+        ],
+        [
+          29,
+          18
+        ],
+        [
+          27,
+          18
+        ],
+        [
+          32,
+          28
+        ]
+      ]
+    },
+    "launcher": {
+      "day_equals_06h_and_17h": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "glowing_core_pixels_by_face_acorn_then_star": [
+        [
+          31,
+          24
+        ],
+        [
+          29,
+          18
+        ],
+        [
+          27,
+          18
+        ],
+        [
+          32,
+          28
+        ]
+      ]
+    },
+    "standalone": {
+      "day_equals_06h_and_17h": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "glowing_core_pixels_by_face_acorn_then_star": [
+        [
+          31,
+          24
+        ],
+        [
+          29,
+          18
+        ],
+        [
+          27,
+          18
+        ],
+        [
+          32,
+          28
+        ]
+      ]
+    }
+  },
+  "normal_entry_points": {
+    "web": {
+      "version": "1.26.11",
+      "existing_save_after_reload": true,
+      "errors": 0
+    },
+    "launcher": {
+      "version": "1.26.11",
+      "existing_save_after_reload": true,
+      "errors": 0
+    },
+    "standalone": {
+      "version": "1.26.11",
+      "existing_save_after_reload": true,
+      "errors": 0
+    }
+  },
+  "before_after_review_images": {
+    "town-lamps-night.png": "534aad6261eaf868ab2dd6667a82d51180719406030f98c6940c9627015900c3",
+    "palace-white-road.png": "387ab1a7a0cae6e09fa5a10dd54262baa3352e8872edcffa8b19f762f82a6c6e"
+  }
+}
