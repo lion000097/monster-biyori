@@ -1,0 +1,232 @@
+{
+  "version": "1.26.14",
+  "base": "1.26.13",
+  "source_commit": "accec0dc78ac6e1d3d870ab44a9cb87050e2a18f",
+  "web_sha256": "81df68883329f5dc7585ea69541d14b01e5b9f55b1cc92abf4e7dff5fea0a1a8",
+  "launcher_sha256": "23c78e1077f9af775dc6e63bb9255b6c1da1fa9b99e61d6f7ab5521b9289cc9a",
+  "launcher_bytes": 4187627,
+  "banks": {
+    "citizen-walk-1.25.98.js": "8c629941c1a069b0a1f9cfb1859036c4550fe709f23d5279913c593891c91a61",
+    "quiet-places-1.26.9.js": "b7862c572f536d33df33a6df650d440923d5213d0b101cea4843028a58e514bc",
+    "stage-art-1.25.90.js": "d0e7062ddc0c270afd6062ca1d502d018ddd97d6d3ed8aedb1893b9853bb5147",
+    "town-facilities-1.26.10.js": "e41428083529542a5411ac6041d601ea5e1ba8c1f5d7084ad5ef1864968ceb7d",
+    "town-motion-1.25.96.js": "6c2e0624b0445b59ee5ffa85cba775541c878252a19980f183a78924698b1a00",
+    "town-terrain-1.26.1.js": "e3c13cf63f9c300ddef417377cc8c350f8eeba241449715ad143703258611df7",
+    "world-tree-1.26.2.js": "3ced805d25c7a83a0cd4b0d6013ca920e26c27da5077bd09f82d689ad32c1165"
+  },
+  "pavement": [
+    {
+      "facing": 0,
+      "gate": [
+        11,
+        15
+      ],
+      "footprint_cells": 9,
+      "width_tiles": 1,
+      "interior_pixels": 1024,
+      "seam_pixels": 256,
+      "terrain": {
+        "white": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        },
+        "stone": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        },
+        "brick": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        },
+        "road": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        }
+      },
+      "visible_white_seam_differences": 0
+    },
+    {
+      "facing": 1,
+      "gate": [
+        9,
+        13
+      ],
+      "footprint_cells": 9,
+      "width_tiles": 1,
+      "interior_pixels": 1024,
+      "seam_pixels": 256,
+      "terrain": {
+        "white": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        },
+        "stone": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        },
+        "brick": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        },
+        "road": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        }
+      },
+      "visible_white_seam_differences": 0
+    },
+    {
+      "facing": 2,
+      "gate": [
+        11,
+        11
+      ],
+      "footprint_cells": 9,
+      "width_tiles": 1,
+      "interior_pixels": 1024,
+      "seam_pixels": 256,
+      "terrain": {
+        "white": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        },
+        "stone": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        },
+        "brick": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        },
+        "road": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        }
+      },
+      "visible_white_seam_differences": 0
+    },
+    {
+      "facing": 3,
+      "gate": [
+        13,
+        13
+      ],
+      "footprint_cells": 9,
+      "width_tiles": 1,
+      "interior_pixels": 1024,
+      "seam_pixels": 256,
+      "terrain": {
+        "white": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        },
+        "stone": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        },
+        "brick": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        },
+        "road": {
+          "interior_differences": 0,
+          "seam_differences": 0
+        }
+      },
+      "visible_white_seam_differences": 0
+    }
+  ],
+  "actual_town": {
+    "id": 328,
+    "oldPosition": [
+      -15,
+      2
+    ],
+    "selectedPosition": [
+      -15,
+      3
+    ],
+    "level": 32,
+    "facing": 0,
+    "gates": [
+      [
+        -14,
+        6
+      ]
+    ],
+    "untouched": 443
+  },
+  "original_images": {
+    "original_palette_sheets": 33,
+    "exact_native_indices": true,
+    "other_original_sheets": 10,
+    "chromium_rgba_equal": true
+  },
+  "approved_day_sha256_by_facing": {
+    "0": "3bd9e3b5b60536d86fdcd8fb527df86573ff09112f45ea76c058c6c542b68faa",
+    "1": "b50760a3eef63b57bd7e9045ae172338bcb2e5aa66079f6ff28f736f5d57a3a3",
+    "2": "05195ef4603baf1b5951f32052ef1ea458cd489afd9186ffff428752d1cd5fb8",
+    "3": "5ac6375b89fbb118a881561d601548192028bfb1ec4d79f136131b5a19eaf13b"
+  },
+  "normal_boot": {
+    "web-preview.html": {
+      "mobile_viewport": [
+        390,
+        844
+      ],
+      "existing_lots": 444,
+      "legacy_towers": 7,
+      "save_reopened": true,
+      "page_errors": []
+    },
+    "launcher-preview.html": {
+      "mobile_viewport": [
+        390,
+        844
+      ],
+      "existing_lots": 444,
+      "legacy_towers": 7,
+      "save_reopened": true,
+      "page_errors": []
+    },
+    "standalone-preview.html": {
+      "mobile_viewport": [
+        390,
+        844
+      ],
+      "existing_lots": 444,
+      "legacy_towers": 7,
+      "save_reopened": true,
+      "page_errors": []
+    }
+  },
+  "game_checks": {
+    "web": {
+      "old_buildings": 444,
+      "old_towers": 7,
+      "old_road_cells": 707,
+      "old_paved_cells": 393,
+      "reloaded": true,
+      "facings": 4,
+      "script_errors": 0
+    },
+    "launcher": {
+      "old_buildings": 444,
+      "old_towers": 7,
+      "old_road_cells": 707,
+      "old_paved_cells": 393,
+      "reloaded": true,
+      "facings": 4,
+      "script_errors": 0
+    },
+    "offline": {
+      "old_buildings": 444,
+      "old_towers": 7,
+      "old_road_cells": 707,
+      "old_paved_cells": 393,
+      "reloaded": true,
+      "facings": 4,
+      "script_errors": 0
+    }
+  }
+}
