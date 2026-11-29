@@ -1,0 +1,31 @@
+{
+  "version": "1.26.9",
+  "release_commit": "525796584c8066be7fcd2d6dae32316014970988",
+  "official_pages_files": 12,
+  "web_sha256": "03f240f9153411786319bb24736133d8969f8e261b02baba4afb69514b609c94",
+  "launcher_sha256": "0cb84eca805e9eb312b521b983db704b8dc03e4738d18a9a13bae203bba78808",
+  "launcher_bytes": 4179076,
+  "verified_jst": "2026-11-29T16:45:55+09:00",
+  "zip_sha256": "68ed50a5b9967b3c09e75e9cfc49c550710cd12bdc8aca5c8f437eba23aee29b",
+  "zip_entries": 502,
+  "release_asset_bytes": 44134684,
+  "released_utc": "2026-11-29T07:38:55Z",
+  "hashes": {
+    "game.html": "03f240f9153411786319bb24736133d8969f8e261b02baba4afb69514b609c94",
+    "latest.json": "675fb4fe549df3fc2a0dd0deebd73a8dbfe19d13a3a43aa438c9d35141ba96ca",
+    "archive.html": "a2eb75f30ceb87a98b564982fb98032395da4f16214b8cee6f80d4e7762d68d3",
+    "releases/1.26.9/game.html": "03f240f9153411786319bb24736133d8969f8e261b02baba4afb69514b609c94",
+    "releases/1.26.9/launcher-game.html": "0cb84eca805e9eb312b521b983db704b8dc03e4738d18a9a13bae203bba78808",
+    "releases/1.26.9/citizen-walk-1.25.98.js": "8c629941c1a069b0a1f9cfb1859036c4550fe709f23d5279913c593891c91a61",
+    "releases/1.26.9/quiet-places-1.26.9.js": "b7862c572f536d33df33a6df650d440923d5213d0b101cea4843028a58e514bc",
+    "releases/1.26.9/stage-art-1.25.90.js": "d0e7062ddc0c270afd6062ca1d502d018ddd97d6d3ed8aedb1893b9853bb5147",
+    "releases/1.26.9/town-facilities-1.26.9.js": "3c18f9d85d9a042cd316ab0d220f6b2bdcebb1c4c8322c0a250154e23c3b98cc",
+    "releases/1.26.9/town-motion-1.25.96.js": "6c2e0624b0445b59ee5ffa85cba775541c878252a19980f183a78924698b1a00",
+    "releases/1.26.9/town-terrain-1.26.1.js": "e3c13cf63f9c300ddef417377cc8c350f8eeba241449715ad143703258611df7",
+    "releases/1.26.9/world-tree-1.26.2.js": "3ced805d25c7a83a0cd4b0d6013ca920e26c27da5077bd09f82d689ad32c1165"
+  },
+  "published_games_save_and_reload": [
+    "browser",
+    "launcher"
+  ]
+}
