@@ -1,0 +1,54 @@
+name: Package World Tree late progression and facility costs 1.26.21
+on:
+  push:
+    branches: ['build/tree-pacing-12621']
+    paths:
+      - '.github/workflows/package-tree-pacing-12621.yml'
+      - 'work/tree-pacing-12621/**'
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /tools/
+            /work/scene-camera-12581/build.py
+            /work/tree-pacing-12621/
+            /releases/1.26.20/launcher-game.html
+      - name: Package and verify 1.26.21
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE=cb6caa24b9db9c8e6708f86c5d4a974089c46088
+          V=1.26.21
+          R="releases/$V"
+          Z="monster-biyori-$V.zip"
+          D="$RUNNER_TEMP/menu-release"
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release download v1.26.20 --pattern monster-biyori-1.26.20.zip --dir "$RUNNER_TEMP/menu-base"
+          python3 work/tree-pacing-12621/build.py . "$RUNNER_TEMP/menu-base/monster-biyori-1.26.20.zip" "$D"
+          python3 tools/release_preflight.py --root "$D"
+          cp "$D"/{game.html,latest.json,archive.html} .
+          mkdir -p "$R"
+          cp "$D/$R/"*.{html,md} "$R/"
+          (cd "$D/$R"; sha256sum "$Z" game.html launcher-game.html) > "$R/SHA256SUMS"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html "$R/"
+          git commit -m 'Package 1.26.21 World Tree late progression and facility costs for browser and launcher'
+          git push origin HEAD:refs/heads/build/tree-pacing-12621
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release create "v$V" "$D/$R/$Z" --draft --target "$(git rev-parse HEAD)" --title "もんすたー日和 $V" --notes-file "$R/CHANGELOG.md"
+          gh release download "v$V" --pattern "$Z" --dir "$RUNNER_TEMP/menu-verify"
+          cmp "$D/$R/$Z" "$RUNNER_TEMP/menu-verify/$Z"
+          gh release edit "v$V" --draft=false --latest
