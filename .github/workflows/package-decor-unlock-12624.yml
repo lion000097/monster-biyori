@@ -1,0 +1,73 @@
+name: Package tree decoration unlocks 1.26.24
+on:
+  push:
+    branches: ['build/decor-unlock-12624', 'main']
+    paths:
+      - '.github/workflows/package-decor-unlock-12624.yml'
+      - 'work/decor-unlock-12624/**'
+      - 'releases/1.26.24/SHA256SUMS'
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.ref == 'refs/heads/build/decor-unlock-12624' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /tools/
+            /work/scene-camera-12581/build.py
+            /work/decor-unlock-12624/
+            /releases/1.26.23/launcher-game.html
+      - name: Build and inspect the final ZIP once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE=a07d31cc00aba4008908eb2141cf0ad0e146959e
+          R=releases/1.26.24
+          Z=monster-biyori-1.26.24.zip
+          D="$RUNNER_TEMP/decor-unlock-release"
+          PREVIOUS="$RUNNER_TEMP/base/monster-biyori-1.26.23.zip"
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release download v1.26.23 --pattern monster-biyori-1.26.23.zip --dir "$RUNNER_TEMP/base"
+          python3 work/decor-unlock-12624/build.py . "$D" --zip "$PREVIOUS"
+          python3 work/decor-unlock-12624/verify_layout.py "$PREVIOUS" "$D/$R"
+          python3 tools/release_preflight.py --root "$D"
+          mkdir -p "$R"
+          (cd "$D/$R" && sha256sum "$Z" game.html launcher-game.html) > "$R/SHA256SUMS"
+          cat "$R/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
+          cp "$D"/{game.html,latest.json,archive.html} .
+          cp "$D/$R/"*.{html,md} "$R/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html "$R/"
+          git commit -m 'Release 1.26.24 with decorations in the world tree unlock ceremony'
+          git push origin HEAD:refs/heads/build/decor-unlock-12624
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release create v1.26.24 "$D/$R/$Z" --draft --target "$(git rev-parse HEAD)" --title 'もんすたー日和 1.26.24　世界樹の成長で装飾も解放' --notes-file "$R/CHANGELOG.md"
+          gh release download v1.26.24 --pattern "$Z" --dir "$RUNNER_TEMP/from-draft"
+          cmp "$D/$R/$Z" "$RUNNER_TEMP/from-draft/$Z"
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Publish the verified draft asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          test "$GITHUB_SHA" = "$main"
+          if [ "$(gh release view v1.26.24 --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true ]; then
+            target=$(gh release view v1.26.24 --repo "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish)
+            test "$target" = "$main"
+            gh release edit v1.26.24 --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          fi
