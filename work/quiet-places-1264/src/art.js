@@ -1,11 +1,30 @@
 const quietArtData=__QUIET_LAYOUT__;
 const quietArt=(()=>{
-  const image=new Image(),frames=new Map();let ready=false;
-  image.onload=()=>{ready=true;if(state){cachedOverview=null;paintVillageCanvases();renderFacingPicker();}};
-  image.src=__QUIET_ATLAS__;
+  const frames = new Map();
+  let image = null, quality = 0;
+  async function install(uri, rank) {
+    const next = new Image();
+    next.src = uri;
+    await next.decode();
+    if (rank <= quality) return;
+    // Both atlases share native coordinates. The updater can draw the embedded
+    // miniature immediately, including during its first offline start.
+    image = next.width === quietArtData.width ? next :
+      pixelSprite(quietArtData.width, quietArtData.height, g => {
+        g.imageSmoothingEnabled = false;
+        g.drawImage(next, 0, 0, quietArtData.width, quietArtData.height);
+      });
+    quality = rank;
+    frames.clear();
+    if (state) {
+      cachedOverview = null;
+      paintVillageCanvases();
+      renderFacingPicker();
+    }
+  }
   function get(type,face,layer='day'){
     const id=type+'/'+validFacing(face)+'/'+layer,rect=quietArtData.frames[id];
-    if(!ready||!rect)return null;
+    if(!image||!rect)return null;
     if(!frames.has(id)){
       const [x,y,w,h,left,top,n]=rect;
       frames.set(id,pixelSprite(n,n,g=>g.drawImage(image,x,y,w,h,left,top,w,h)));
@@ -52,7 +71,7 @@ const quietArt=(()=>{
     }
     ctx.restore();
   }
-  return {get,map,effects,ready:()=>ready,bellMoment};
+  return {get,map,effects,install,quality:()=>quality,bellMoment};
 })();
 const quietPreviousSprite=spriteBuildingV161;
 spriteBuildingV161=function(type,level=1,facing=0){return quietArt.get(type,facing)||quietPreviousSprite(type,level,facing);};
