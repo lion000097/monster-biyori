@@ -1,0 +1,117 @@
+name: Publish the twelve adopted town drawings for 1.26.17
+on:
+  push:
+    branches: ['build/town-redraw-12617']
+    paths:
+      - '.github/workflows/package-town-redraw-12617.yml'
+      - 'work/town-redraw-12617/**'
+permissions:
+  contents: read
+env:
+  PARENT_RELEASE: '844f0699a548aeb5dc59e8b7d1eb527acfa942b6'
+  VERSION: '1.26.17'
+  WORK: 'work/town-redraw-12617'
+jobs:
+  assemble:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /tools/
+            /work/scene-camera-12581/build.py
+            /work/town-redraw-12617/
+            /releases/1.26.16/launcher-game.html
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Match the tested launcher compressor
+        run: |
+          set -euo pipefail
+          if ! zstd --version | grep -q 'v1.5.7'; then
+            SRC="$RUNNER_TEMP/zstd-1.5.7"
+            curl -fsSL --retry 3 -o "$SRC.tar.gz" https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
+            echo "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3  $SRC.tar.gz" | sha256sum -c
+            tar -xzf "$SRC.tar.gz" -C "$RUNNER_TEMP"
+            make -s -C "$SRC/programs" -j2 zstd
+            echo "$SRC/programs" >> "$GITHUB_PATH"
+          fi
+      - name: Build the reviewed programs and inspect the final ZIP once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$PARENT_RELEASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release download v1.26.16 --pattern monster-biyori-1.26.16.zip --dir "$RUNNER_TEMP/previous"
+          python -B "$WORK/programs.py" . work/scene-camera-12581/build.py "$RUNNER_TEMP/programs"
+          python -B "$WORK/package.py" . "$RUNNER_TEMP/previous/monster-biyori-1.26.16.zip" "$RUNNER_TEMP/programs" "$RUNNER_TEMP/town-release"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-town-release-12617
+          retention-days: 5
+          compression-level: 2
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/town-release/game.html
+            ${{ runner.temp }}/town-release/latest.json
+            ${{ runner.temp }}/town-release/archive.html
+            ${{ runner.temp }}/town-release/releases/1.26.17/*.zip
+            ${{ runner.temp }}/town-release/releases/1.26.17/*.md
+            ${{ runner.temp }}/town-release/releases/1.26.17/launcher-game.html
+            ${{ runner.temp }}/town-release/releases/1.26.17/SHA256SUMS
+            ${{ runner.temp }}/town-release/releases/1.26.17/checked.json
+  publish:
+    needs: assemble
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /PROGRESS.md
+            /work/town-redraw-12617/
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-town-release-12617
+          path: ${{ runner.temp }}/checked
+      - name: Publish the exact checked files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base_now() { gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha; }
+          test "$PARENT_RELEASE" = "$(base_now)"
+          R="releases/$VERSION"
+          D="$RUNNER_TEMP/checked"
+          Z="monster-biyori-$VERSION.zip"
+          cp "$D/game.html" "$D/$R/game.html"
+          (cd "$D/$R"; sha256sum --check SHA256SUMS)
+          cp "$D"/{game.html,latest.json,archive.html} .
+          mkdir -p "$R"
+          cp "$D/$R/"*.{html,md,json} "$D/$R/SHA256SUMS" "$R/"
+          { cat "$WORK/PROGRESS.md"; echo; cat PROGRESS.md; } > "$RUNNER_TEMP/town-progress.md"
+          cp "$RUNNER_TEMP/town-progress.md" PROGRESS.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html PROGRESS.md "$R"
+          git commit -m 'Publish 1.26.17 with twelve adopted town drawings'
+          target=$(git rev-parse HEAD)
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          test "$PARENT_RELEASE" = "$(base_now)"
+          gh release create "v$VERSION" "$D/$R/$Z" --draft --target "$target" --title "もんすたー日和 $VERSION" --notes-file "$R/CHANGELOG.md"
+          gh release download "v$VERSION" --pattern "$Z" --dir "$RUNNER_TEMP/received"
+          cmp "$D/$R/$Z" "$RUNNER_TEMP/received/$Z"
+          test "$PARENT_RELEASE" = "$(base_now)"
+          gh release edit "v$VERSION" --draft=false --latest

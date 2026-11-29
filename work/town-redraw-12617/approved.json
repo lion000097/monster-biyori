@@ -1,0 +1,74 @@
+{
+  "version": "1.26.17",
+  "baseCommit": "844f0699a548aeb5dc59e8b7d1eb527acfa942b6",
+  "approvedGroups": [
+    [
+      "rainPavilion",
+      "herbPlot",
+      "leafGutter",
+      "musicHall",
+      "playBill",
+      "relicPolisher"
+    ],
+    [
+      "forestArchive",
+      "bookBind",
+      "meetStump",
+      "guideOffice",
+      "routeMap",
+      "moonBasin"
+    ]
+  ],
+  "webSHA256": "0212002dabc1bcb2882b32af27a757e3fcf5f62f48a11a133a615c07374e3787",
+  "unpackedLauncherSHA256": "cd6e494f3b76f9aa29c46ae5c82f5d9ce7940c2c58aa804af2202e8e29612718",
+  "launcherSHA256": "da974b97c87b2f5cccf351d247d103ffd1714f05c4a44e06edd3063e90e0e396",
+  "launcherBytes": 4185494,
+  "releaseCandidateChecks": {
+    "browser": {
+      "version": "1.26.17",
+      "approvedSpriteMatches": 48,
+      "approvedGamePlacementMatches": 48,
+      "directions": {
+        "rainPavilion": 4,
+        "herbPlot": 4,
+        "leafGutter": 4,
+        "musicHall": 4,
+        "playBill": 4,
+        "relicPolisher": 4,
+        "forestArchive": 4,
+        "bookBind": 4,
+        "meetStump": 4,
+        "guideOffice": 4,
+        "routeMap": 4,
+        "moonBasin": 4
+      },
+      "totalLegacyPlacements": 444,
+      "existingTargets": 18,
+      "saveAndReload": true,
+      "errors": []
+    },
+    "launcher": {
+      "version": "1.26.17",
+      "approvedSpriteMatches": 48,
+      "approvedGamePlacementMatches": 48,
+      "directions": {
+        "rainPavilion": 4,
+        "herbPlot": 4,
+        "leafGutter": 4,
+        "musicHall": 4,
+        "playBill": 4,
+        "relicPolisher": 4,
+        "forestArchive": 4,
+        "bookBind": 4,
+        "meetStump": 4,
+        "guideOffice": 4,
+        "routeMap": 4,
+        "moonBasin": 4
+      },
+      "totalLegacyPlacements": 444,
+      "existingTargets": 18,
+      "saveAndReload": true,
+      "errors": []
+    }
+  }
+}
