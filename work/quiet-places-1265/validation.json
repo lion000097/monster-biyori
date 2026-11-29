@@ -1,7 +1,7 @@
 {
-  "browser_sha256": "ec85d7df4c8a16c8b737395c704325d0854d7b744a722c87a1f7f2a4f48feb6c",
-  "expanded_launcher_sha256": "6dba9fa21d6c13b64f12ffb566ec9c4109d1baf0c72726497c9f2fb96291ce28",
-  "bank_sha256": "6ecb9537816bf1b09514b0c268717baa194a563a9e674bef4b070bba95c213d3",
+  "browser_sha256": "71a16e35d5969dce76950a1a0ae8b8c64b09c3f5b22bcc938bce389d05a30d47",
+  "expanded_launcher_sha256": "de360b9f17114480de55156191219b3efe5e298e06deb2a789b8be64ffad3a77",
+  "bank_sha256": "db91c09ffa657ff9897f4164c10a82e1571e45ddcbf61e533053a98ad5b4e210",
   "original_art": {
     "birdRestBranch.zip": "3e8bc00c56bb4bfa635a144fbd8f06a04640de3b2af838fa578c26e07d113f45",
     "hangingNutLight.zip": "b991628346b700c811004334a5fe663dd57b42fa1c3bdf8a2ae16b997ba2586f",
@@ -26,6 +26,23 @@
     "citizens": 60,
     "monsters": 60
   },
+  "loaded_by": "1.26.4",
+  "tested_version": "1.26.5",
+  "per_browser": {
+    "level7_build_menu": true,
+    "placements": 40,
+    "original_layers": 70,
+    "automatic_visits": 24,
+    "closed_hours": 3,
+    "bell_combinations": 12
+  },
+  "entry_points": [
+    "browser",
+    "packed updater",
+    "cached updater offline",
+    "unpacked ZIP offline",
+    "first standalone updater offline"
+  ],
   "thumbnails": {
     "knottedMushroomBed": "f02c6996856cc359d4db5d3bf1be0fb67777729eb737631f97c450ed076ea62e",
     "birdRestBranch": "1b7b7e4538a791618d5165e3a2648f0df315224a302239846af3bfa22b8e6e2c",

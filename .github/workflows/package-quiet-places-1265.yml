@@ -1,0 +1,57 @@
+name: Package the ten town additions for 1.26.5
+on:
+  push:
+    branches: ['build/quiet-places-1265']
+    paths:
+      - '.github/workflows/package-quiet-places-1265.yml'
+      - 'work/quiet-places-1265/**'
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /PROGRESS.md
+            /tools/
+            /work/scene-camera-12581/build.py
+            /work/quiet-places-1265/
+            /releases/1.26.4/launcher-game.html
+      - name: Assemble and verify the browser, updater and ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=6e42ebf0d84c3d89e888014762595d18d4df1583
+          W=work/quiet-places-1265
+          R=releases/1.26.5
+          Z=monster-biyori-1.26.5.zip
+          D="$RUNNER_TEMP/quiet-places-release"
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release download v1.26.4 --pattern monster-biyori-1.26.4.zip --dir "$RUNNER_TEMP/quiet-base"
+          python3 "$W/build.py" . "$RUNNER_TEMP/quiet-base/monster-biyori-1.26.4.zip" "$D"
+          python3 tools/release_preflight.py --root "$D"
+          python3 "$W/check-package.py" . "$D"
+          cp "$D"/{game.html,latest.json,archive.html,PROGRESS.md} .
+          mkdir -p "$R"
+          cp "$D/$R/"*.{html,js,md} "$R/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html PROGRESS.md "$R/"
+          git commit -m 'Package the ten world-tree and palace additions for 1.26.5'
+          git push origin HEAD:refs/heads/build/quiet-places-1265
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release create v1.26.5 "$D/$R/$Z" --draft --target "$(git rev-parse HEAD)" \
+            --title 'もんすたー日和 1.26.5' --notes-file "$R/CHANGELOG.md"
+          gh release download v1.26.5 --pattern "$Z" --dir "$RUNNER_TEMP/quiet-verify"
+          cmp "$D/$R/$Z" "$RUNNER_TEMP/quiet-verify/$Z"
+          gh release edit v1.26.5 --draft=false --latest
