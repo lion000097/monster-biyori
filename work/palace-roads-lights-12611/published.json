@@ -1,0 +1,111 @@
+{
+  "version": "1.26.11",
+  "release_commit": "313a9d4053e65336475693fddaf89093f794a11b",
+  "official_pages_files": 12,
+  "web_sha256": "5e588d5fd9f71e5e0a61deb5fa38d543239a211c6ac72c1f565429d3e3c3d4b4",
+  "launcher_sha256": "cc288b76af8c82179ad57e6b186e5c6c699975d41c9a769170218d9eec2ad5cd",
+  "launcher_bytes": 4194161,
+  "verified_jst": "2026-11-29T18:31:27+09:00",
+  "zip_sha256": "6cb47325eebe6c0854bce58d318ec4841f2495089c61e6dd2e2531d9ed774e7a",
+  "zip_entries": 508,
+  "release_asset_bytes": 44211164,
+  "released_utc": "2026-11-29T09:25:21Z",
+  "hashes": {
+    "game.html": "5e588d5fd9f71e5e0a61deb5fa38d543239a211c6ac72c1f565429d3e3c3d4b4",
+    "latest.json": "ed1927edc7a21eddda9fe9763fc3da6aafaffdbe6c826690cbb14561f6d99232",
+    "archive.html": "38755f6e9f1ba41d2d971bed78348b8577108210bbb5532746d7aec30d9c283f",
+    "releases/1.26.11/game.html": "5e588d5fd9f71e5e0a61deb5fa38d543239a211c6ac72c1f565429d3e3c3d4b4",
+    "releases/1.26.11/launcher-game.html": "cc288b76af8c82179ad57e6b186e5c6c699975d41c9a769170218d9eec2ad5cd",
+    "releases/1.26.11/citizen-walk-1.25.98.js": "8c629941c1a069b0a1f9cfb1859036c4550fe709f23d5279913c593891c91a61",
+    "releases/1.26.11/quiet-places-1.26.9.js": "b7862c572f536d33df33a6df650d440923d5213d0b101cea4843028a58e514bc",
+    "releases/1.26.11/stage-art-1.25.90.js": "d0e7062ddc0c270afd6062ca1d502d018ddd97d6d3ed8aedb1893b9853bb5147",
+    "releases/1.26.11/town-facilities-1.26.10.js": "e41428083529542a5411ac6041d601ea5e1ba8c1f5d7084ad5ef1864968ceb7d",
+    "releases/1.26.11/town-motion-1.25.96.js": "6c2e0624b0445b59ee5ffa85cba775541c878252a19980f183a78924698b1a00",
+    "releases/1.26.11/town-terrain-1.26.1.js": "e3c13cf63f9c300ddef417377cc8c350f8eeba241449715ad143703258611df7",
+    "releases/1.26.11/world-tree-1.26.2.js": "3ced805d25c7a83a0cd4b0d6013ca920e26c27da5077bd09f82d689ad32c1165"
+  },
+  "workflow_commit": "d01aa45b4dc22b5846a42efa645d1136eb7c5e5d",
+  "workflow_run": 46247255787,
+  "pages_workflow_run": 46247432032,
+  "zip_contents_sha256": "994062756f14d8b04b75aea946db2b775a8e1fb32444a32aa3e8f7a9c3aaa476",
+  "normal_entry_points": {
+    "web": {
+      "version": "1.26.11",
+      "existing_save_after_reload": true,
+      "errors": 0
+    },
+    "launcher": {
+      "version": "1.26.11",
+      "existing_save_after_reload": true,
+      "errors": 0
+    },
+    "standalone": {
+      "version": "1.26.11",
+      "existing_save_after_reload": true,
+      "errors": 0
+    }
+  },
+  "offline_release_zip": {
+    "version": "1.26.11",
+    "buildings": 444,
+    "paths": 707,
+    "paving": 393,
+    "placed_lamps": 18,
+    "saved_and_reloaded": true,
+    "errors": 0
+  },
+  "functional_checks": {
+    "editions": [
+      "web",
+      "launcher",
+      "standalone"
+    ],
+    "palace_road_accessible_tiles_per_facing": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "lamp_hours_checked": [
+      0,
+      5,
+      6,
+      12,
+      17,
+      18,
+      22
+    ],
+    "row_of_three_cost": 300,
+    "old_paving_and_undo": true,
+    "save_reload": true
+  },
+  "public_http_entry_points": {
+    "web": {
+      "url": "https://lion000097.github.io/monster-biyori/game.html",
+      "status": 200,
+      "version": "1.26.11",
+      "terrain_button": "⬜ 宮殿の白いタイル（100G）",
+      "errors": 0
+    },
+    "launcher": {
+      "url": "https://lion000097.github.io/monster-biyori/releases/1.26.11/launcher-game.html",
+      "status": 200,
+      "version": "1.26.11",
+      "terrain_button": "⬜ 宮殿の白いタイル（100G）",
+      "errors": 0
+    }
+  },
+  "runtime_verified_jst": "2026-11-29T18:33:51+09:00",
+  "artwork": {
+    "approved/approved-palace-down.zip": "83b0587bfba1fa68ef6eac18f37aae8828b1169872233aed952a6d5a0947e20a",
+    "approved/approved-palace-left.zip": "c62ecdff85a22eadcfe2303b0c9e955a04adc633c05a4f1a0c38547bb9d55d3d",
+    "approved/approved-palace-up.zip": "3bbcfdd67b36a040fa487bc633cd37585859863b8b862673f742da0a5ff29d0f",
+    "approved/approved-palace-right.zip": "2c0d66a90755e1d0d882e97015b9aca4e2b3c22d8de5b0c6c763020dd14a259b",
+    "approved/approved-acornLamp.zip": "59392c47a869a797e59b937531673886f175ffbfa96707736eb5015afe7d834e",
+    "approved/approved-lamp211.zip": "615a8b0eb71184313d5080dafbd551f5ed00af24e6831a18c0d2f474ab644811",
+    "approved/approved-paving.zip": "adf65fbd459f494c9c912bcff08c5b2b7a6d6f02d471f3e8fa8c66f896c8bdfc",
+    "review/palace-white-road.png": "387ab1a7a0cae6e09fa5a10dd54262baa3352e8872edcffa8b19f762f82a6c6e",
+    "review/town-lamps-night.png": "534aad6261eaf868ab2dd6667a82d51180719406030f98c6940c9627015900c3",
+    "approved/index.json": "c4b21de95ce5c0f1b5a49d3fdcc38e5663066f34c671f76be7af679454dce10b"
+  }
+}

@@ -1,0 +1,734 @@
+{
+  "version": "1.26.11",
+  "facing_order": [
+    "down",
+    "left",
+    "up",
+    "right"
+  ],
+  "anchor": "敷地中心を原寸PNG左上から測った座標。マップでは既存の設置位置を使用。",
+  "level": "宮殿の強化印は詳細画面。町の地図では全段階でLv1の建物絵を使用。",
+  "paving": "64×32px、1×1マス。入口の先の白い道4マスを収録。",
+  "frames": [
+    {
+      "id": "palace",
+      "facing": "down",
+      "level": 1,
+      "grid": [
+        6,
+        6
+      ],
+      "native_px": [
+        384,
+        384
+      ],
+      "lot_center_px": [
+        192,
+        276
+      ],
+      "day": "palace/down-lv1-day.png",
+      "night": "palace/down-lv1-night.png",
+      "light_mask": "palace/down-lv1-light.png"
+    },
+    {
+      "id": "palace",
+      "facing": "down",
+      "level": 2,
+      "grid": [
+        6,
+        6
+      ],
+      "native_px": [
+        384,
+        384
+      ],
+      "lot_center_px": [
+        192,
+        276
+      ],
+      "day": "palace/down-lv2-day.png",
+      "night": "palace/down-lv2-night.png",
+      "light_mask": "palace/down-lv1-light.png"
+    },
+    {
+      "id": "palace",
+      "facing": "down",
+      "level": 4,
+      "grid": [
+        6,
+        6
+      ],
+      "native_px": [
+        384,
+        384
+      ],
+      "lot_center_px": [
+        192,
+        276
+      ],
+      "day": "palace/down-lv4-day.png",
+      "night": "palace/down-lv4-night.png",
+      "light_mask": "palace/down-lv1-light.png"
+    },
+    {
+      "id": "palace",
+      "facing": "left",
+      "level": 1,
+      "grid": [
+        6,
+        6
+      ],
+      "native_px": [
+        384,
+        384
+      ],
+      "lot_center_px": [
+        192,
+        276
+      ],
+      "day": "palace/left-lv1-day.png",
+      "night": "palace/left-lv1-night.png",
+      "light_mask": "palace/left-lv1-light.png"
+    },
+    {
+      "id": "palace",
+      "facing": "left",
+      "level": 2,
+      "grid": [
+        6,
+        6
+      ],
+      "native_px": [
+        384,
+        384
+      ],
+      "lot_center_px": [
+        192,
+        276
+      ],
+      "day": "palace/left-lv2-day.png",
+      "night": "palace/left-lv2-night.png",
+      "light_mask": "palace/left-lv1-light.png"
+    },
+    {
+      "id": "palace",
+      "facing": "left",
+      "level": 4,
+      "grid": [
+        6,
+        6
+      ],
+      "native_px": [
+        384,
+        384
+      ],
+      "lot_center_px": [
+        192,
+        276
+      ],
+      "day": "palace/left-lv4-day.png",
+      "night": "palace/left-lv4-night.png",
+      "light_mask": "palace/left-lv1-light.png"
+    },
+    {
+      "id": "palace",
+      "facing": "up",
+      "level": 1,
+      "grid": [
+        6,
+        6
+      ],
+      "native_px": [
+        384,
+        384
+      ],
+      "lot_center_px": [
+        192,
+        276
+      ],
+      "day": "palace/up-lv1-day.png",
+      "night": "palace/up-lv1-night.png",
+      "light_mask": "palace/up-lv1-light.png"
+    },
+    {
+      "id": "palace",
+      "facing": "up",
+      "level": 2,
+      "grid": [
+        6,
+        6
+      ],
+      "native_px": [
+        384,
+        384
+      ],
+      "lot_center_px": [
+        192,
+        276
+      ],
+      "day": "palace/up-lv2-day.png",
+      "night": "palace/up-lv2-night.png",
+      "light_mask": "palace/up-lv1-light.png"
+    },
+    {
+      "id": "palace",
+      "facing": "up",
+      "level": 4,
+      "grid": [
+        6,
+        6
+      ],
+      "native_px": [
+        384,
+        384
+      ],
+      "lot_center_px": [
+        192,
+        276
+      ],
+      "day": "palace/up-lv4-day.png",
+      "night": "palace/up-lv4-night.png",
+      "light_mask": "palace/up-lv1-light.png"
+    },
+    {
+      "id": "palace",
+      "facing": "right",
+      "level": 1,
+      "grid": [
+        6,
+        6
+      ],
+      "native_px": [
+        384,
+        384
+      ],
+      "lot_center_px": [
+        192,
+        276
+      ],
+      "day": "palace/right-lv1-day.png",
+      "night": "palace/right-lv1-night.png",
+      "light_mask": "palace/right-lv1-light.png"
+    },
+    {
+      "id": "palace",
+      "facing": "right",
+      "level": 2,
+      "grid": [
+        6,
+        6
+      ],
+      "native_px": [
+        384,
+        384
+      ],
+      "lot_center_px": [
+        192,
+        276
+      ],
+      "day": "palace/right-lv2-day.png",
+      "night": "palace/right-lv2-night.png",
+      "light_mask": "palace/right-lv1-light.png"
+    },
+    {
+      "id": "palace",
+      "facing": "right",
+      "level": 4,
+      "grid": [
+        6,
+        6
+      ],
+      "native_px": [
+        384,
+        384
+      ],
+      "lot_center_px": [
+        192,
+        276
+      ],
+      "day": "palace/right-lv4-day.png",
+      "night": "palace/right-lv4-night.png",
+      "light_mask": "palace/right-lv1-light.png"
+    },
+    {
+      "id": "acornLamp",
+      "facing": "down",
+      "level": 1,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        64,
+        64
+      ],
+      "lot_center_px": [
+        32,
+        48
+      ],
+      "day": "acornLamp/down-lv1-day.png",
+      "night": "acornLamp/down-lv1-night.png",
+      "light_mask": "acornLamp/down-lv1-light.png"
+    },
+    {
+      "id": "acornLamp",
+      "facing": "down",
+      "level": 2,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        64,
+        64
+      ],
+      "lot_center_px": [
+        32,
+        48
+      ],
+      "day": "acornLamp/down-lv1-day.png",
+      "night": "acornLamp/down-lv1-night.png",
+      "light_mask": "acornLamp/down-lv1-light.png"
+    },
+    {
+      "id": "acornLamp",
+      "facing": "down",
+      "level": 4,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        64,
+        64
+      ],
+      "lot_center_px": [
+        32,
+        48
+      ],
+      "day": "acornLamp/down-lv1-day.png",
+      "night": "acornLamp/down-lv1-night.png",
+      "light_mask": "acornLamp/down-lv1-light.png"
+    },
+    {
+      "id": "acornLamp",
+      "facing": "left",
+      "level": 1,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        64,
+        64
+      ],
+      "lot_center_px": [
+        32,
+        48
+      ],
+      "day": "acornLamp/left-lv1-day.png",
+      "night": "acornLamp/left-lv1-night.png",
+      "light_mask": "acornLamp/left-lv1-light.png"
+    },
+    {
+      "id": "acornLamp",
+      "facing": "left",
+      "level": 2,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        64,
+        64
+      ],
+      "lot_center_px": [
+        32,
+        48
+      ],
+      "day": "acornLamp/left-lv1-day.png",
+      "night": "acornLamp/left-lv1-night.png",
+      "light_mask": "acornLamp/left-lv1-light.png"
+    },
+    {
+      "id": "acornLamp",
+      "facing": "left",
+      "level": 4,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        64,
+        64
+      ],
+      "lot_center_px": [
+        32,
+        48
+      ],
+      "day": "acornLamp/left-lv1-day.png",
+      "night": "acornLamp/left-lv1-night.png",
+      "light_mask": "acornLamp/left-lv1-light.png"
+    },
+    {
+      "id": "acornLamp",
+      "facing": "up",
+      "level": 1,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        64,
+        64
+      ],
+      "lot_center_px": [
+        32,
+        48
+      ],
+      "day": "acornLamp/up-lv1-day.png",
+      "night": "acornLamp/up-lv1-night.png",
+      "light_mask": "acornLamp/up-lv1-light.png"
+    },
+    {
+      "id": "acornLamp",
+      "facing": "up",
+      "level": 2,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        64,
+        64
+      ],
+      "lot_center_px": [
+        32,
+        48
+      ],
+      "day": "acornLamp/up-lv1-day.png",
+      "night": "acornLamp/up-lv1-night.png",
+      "light_mask": "acornLamp/up-lv1-light.png"
+    },
+    {
+      "id": "acornLamp",
+      "facing": "up",
+      "level": 4,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        64,
+        64
+      ],
+      "lot_center_px": [
+        32,
+        48
+      ],
+      "day": "acornLamp/up-lv1-day.png",
+      "night": "acornLamp/up-lv1-night.png",
+      "light_mask": "acornLamp/up-lv1-light.png"
+    },
+    {
+      "id": "acornLamp",
+      "facing": "right",
+      "level": 1,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        64,
+        64
+      ],
+      "lot_center_px": [
+        32,
+        48
+      ],
+      "day": "acornLamp/right-lv1-day.png",
+      "night": "acornLamp/right-lv1-night.png",
+      "light_mask": "acornLamp/right-lv1-light.png"
+    },
+    {
+      "id": "acornLamp",
+      "facing": "right",
+      "level": 2,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        64,
+        64
+      ],
+      "lot_center_px": [
+        32,
+        48
+      ],
+      "day": "acornLamp/right-lv1-day.png",
+      "night": "acornLamp/right-lv1-night.png",
+      "light_mask": "acornLamp/right-lv1-light.png"
+    },
+    {
+      "id": "acornLamp",
+      "facing": "right",
+      "level": 4,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        64,
+        64
+      ],
+      "lot_center_px": [
+        32,
+        48
+      ],
+      "day": "acornLamp/right-lv1-day.png",
+      "night": "acornLamp/right-lv1-night.png",
+      "light_mask": "acornLamp/right-lv1-light.png"
+    },
+    {
+      "id": "lamp211",
+      "facing": "down",
+      "level": 1,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        128,
+        128
+      ],
+      "lot_center_px": [
+        64,
+        108.8
+      ],
+      "day": "lamp211/down-lv1-day.png",
+      "night": "lamp211/down-lv1-night.png",
+      "light_mask": "lamp211/down-lv1-light.png"
+    },
+    {
+      "id": "lamp211",
+      "facing": "down",
+      "level": 2,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        128,
+        128
+      ],
+      "lot_center_px": [
+        64,
+        108.8
+      ],
+      "day": "lamp211/down-lv1-day.png",
+      "night": "lamp211/down-lv1-night.png",
+      "light_mask": "lamp211/down-lv1-light.png"
+    },
+    {
+      "id": "lamp211",
+      "facing": "down",
+      "level": 4,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        128,
+        128
+      ],
+      "lot_center_px": [
+        64,
+        108.8
+      ],
+      "day": "lamp211/down-lv1-day.png",
+      "night": "lamp211/down-lv1-night.png",
+      "light_mask": "lamp211/down-lv1-light.png"
+    },
+    {
+      "id": "lamp211",
+      "facing": "left",
+      "level": 1,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        128,
+        128
+      ],
+      "lot_center_px": [
+        64,
+        108.8
+      ],
+      "day": "lamp211/left-lv1-day.png",
+      "night": "lamp211/left-lv1-night.png",
+      "light_mask": "lamp211/left-lv1-light.png"
+    },
+    {
+      "id": "lamp211",
+      "facing": "left",
+      "level": 2,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        128,
+        128
+      ],
+      "lot_center_px": [
+        64,
+        108.8
+      ],
+      "day": "lamp211/left-lv1-day.png",
+      "night": "lamp211/left-lv1-night.png",
+      "light_mask": "lamp211/left-lv1-light.png"
+    },
+    {
+      "id": "lamp211",
+      "facing": "left",
+      "level": 4,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        128,
+        128
+      ],
+      "lot_center_px": [
+        64,
+        108.8
+      ],
+      "day": "lamp211/left-lv1-day.png",
+      "night": "lamp211/left-lv1-night.png",
+      "light_mask": "lamp211/left-lv1-light.png"
+    },
+    {
+      "id": "lamp211",
+      "facing": "up",
+      "level": 1,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        128,
+        128
+      ],
+      "lot_center_px": [
+        64,
+        108.8
+      ],
+      "day": "lamp211/up-lv1-day.png",
+      "night": "lamp211/up-lv1-night.png",
+      "light_mask": "lamp211/up-lv1-light.png"
+    },
+    {
+      "id": "lamp211",
+      "facing": "up",
+      "level": 2,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        128,
+        128
+      ],
+      "lot_center_px": [
+        64,
+        108.8
+      ],
+      "day": "lamp211/up-lv1-day.png",
+      "night": "lamp211/up-lv1-night.png",
+      "light_mask": "lamp211/up-lv1-light.png"
+    },
+    {
+      "id": "lamp211",
+      "facing": "up",
+      "level": 4,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        128,
+        128
+      ],
+      "lot_center_px": [
+        64,
+        108.8
+      ],
+      "day": "lamp211/up-lv1-day.png",
+      "night": "lamp211/up-lv1-night.png",
+      "light_mask": "lamp211/up-lv1-light.png"
+    },
+    {
+      "id": "lamp211",
+      "facing": "right",
+      "level": 1,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        128,
+        128
+      ],
+      "lot_center_px": [
+        64,
+        108.8
+      ],
+      "day": "lamp211/right-lv1-day.png",
+      "night": "lamp211/right-lv1-night.png",
+      "light_mask": "lamp211/right-lv1-light.png"
+    },
+    {
+      "id": "lamp211",
+      "facing": "right",
+      "level": 2,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        128,
+        128
+      ],
+      "lot_center_px": [
+        64,
+        108.8
+      ],
+      "day": "lamp211/right-lv1-day.png",
+      "night": "lamp211/right-lv1-night.png",
+      "light_mask": "lamp211/right-lv1-light.png"
+    },
+    {
+      "id": "lamp211",
+      "facing": "right",
+      "level": 4,
+      "grid": [
+        1,
+        1
+      ],
+      "native_px": [
+        128,
+        128
+      ],
+      "lot_center_px": [
+        64,
+        108.8
+      ],
+      "day": "lamp211/right-lv1-day.png",
+      "night": "lamp211/right-lv1-night.png",
+      "light_mask": "lamp211/right-lv1-light.png"
+    }
+  ]
+}
