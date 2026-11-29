@@ -2,7 +2,7 @@
 import re
 
 
-# The 1.26.3 launcher minified only these outer bindings used by the new module.
+# The 1.26.4 launcher minified only these outer bindings used by the new module.
 BINDINGS = {
     'state': 'Se', 'cachedOverview': 'Qn', 'ctx': 'z', 'B': 'Q',
     'townSceneRules': 'Rf', 'townSceneActs': 'Af', 'SPECIES': 'J'

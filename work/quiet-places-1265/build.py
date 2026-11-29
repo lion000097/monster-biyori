@@ -1,4 +1,4 @@
-"""Build the two 1.26.4 distributions from the verified previous release."""
+"""Build the two 1.26.5 distributions from the verified previous release."""
 import argparse
 import base64
 import hashlib
@@ -12,13 +12,13 @@ import launcher
 import web
 
 HERE = Path(__file__).resolve().parent
-OLD, VERSION = '1.26.3', '1.26.4'
+OLD, VERSION = '1.26.4', '1.26.5'
 BANK = 'quiet-places-' + VERSION + '.js'
-GLOBAL = 'MBQuietPlaces1264'
+GLOBAL = 'MBQuietPlaces1265'
 TITLE = '世界樹と宮殿の新しい施設・装飾'
-BASE_WEB = 'c86b3d50d5d3ba4309f6a42cfcc9ed95480c7f23e278b95781e9f8849703565c'
-BASE_LAUNCHER = '198c90bc48b9b2e757efc5046fbc09a2d04edf0d83aa03956625dae2d562082f'
-BASE_ZIP = 'f7b52624f0c76747dbb1f7c5ca30bd883cc6ef08fe189a76927087f18e918a0b'
+BASE_WEB = 'd6b4218e54240627ea79cc24a56fa00440721a9758aa8986223b8804a3628eee'
+BASE_LAUNCHER = 'd8872ae007f4970a66b783f7d7473e0ec2c3892c59cf07d8dbd68ba320ec50a6'
+BASE_ZIP = 'a97164956e314e3c305efa1a764592c9985fad22a4c83884cb25170d1d4424f1'
 
 
 def digest(data):
@@ -57,7 +57,7 @@ def patch(source, compact, bank):
     source = once(source, anchor, code+'\n'+anchor)
     source = once(source, "GAME_APP_VERSION='"+OLD+"'", "GAME_APP_VERSION='"+VERSION+"'")
     source = once(source, 'Ver.'+OLD+' |', 'Ver.'+VERSION+' |')
-    return once(source, 'Ver.'+OLD+' — まものの宮殿と街の9施設</footer>', 'Ver.'+VERSION+' — '+TITLE+'</footer>')
+    return once(source, 'Ver.'+OLD+' — 建築メニューを見やすく</footer>', 'Ver.'+VERSION+' — '+TITLE+'</footer>')
 
 
 def games(repo, out):

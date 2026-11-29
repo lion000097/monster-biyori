@@ -7,7 +7,7 @@ import runpy
 from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
-VERSION = '1.26.4'
+VERSION = '1.26.5'
 
 
 def digest(data):
@@ -23,15 +23,15 @@ def check(repo, out):
     assert digest(restored) == expected['expanded_launcher_sha256']
     assert digest((out/'game.html').read_bytes()) == expected['browser_sha256']
     assert b'monster_biyori_quiet_review_' not in restored
-    assert digest((rel/'quiet-places-1.26.4.js').read_bytes()) == expected['bank_sha256']
+    assert digest((rel/'quiet-places-1.26.5.js').read_bytes()) == expected['bank_sha256']
     with ZipFile(rel/('monster-biyori-'+VERSION+'.zip')) as archive:
         assert archive.read('game.html') == launcher
         for asset in rel.glob('*.js'):
             assert archive.read(asset.name) == asset.read_bytes(), asset.name
-        assert len(archive.infolist()) == 486
+        assert len(archive.infolist()) == 489
     for name, expected_hash in expected['original_art'].items():
         assert digest((HERE/'art'/name).read_bytes()) == expected_hash, name
-    print('Verified both tested programs, the ten sprite sets and all 486 ZIP entries.')
+    print('Verified both tested programs, the ten sprite sets and all 489 ZIP entries.')
 
 
 if __name__ == '__main__':

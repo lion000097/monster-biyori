@@ -18,6 +18,31 @@ window.quietQA = (() => {
       fixed:fixedScenic130(id),below:townCountLimit(id,spec.unlock-1),at:String(townCountLimit(id,spec.unlock))
     }));
   }
+  function buildLocks() {
+    const original=[state.worldTreeLevel,state.villageLv,state.coins];
+    try {
+      state.worldTreeLevel=7;state.villageLv=7;state.coins=500000;
+      renderUI(true);
+      const panel=document.getElementById('tabBody');
+      const fold=panel.querySelector('details.build-locks1264');
+      if(!fold || fold.open)throw Error('locked section should start closed');
+      const buttons=Object.keys(quietPlaces).map(id=>panel.querySelector('[data-action=build][data-id="'+id+'"]'));
+      for(const button of buttons){
+        if(!button)throw Error('missing building button');
+        const locked=quietPlaces[button.dataset.id].unlock>7;
+        if(button.disabled!==locked||fold.contains(button)!==locked)throw Error('unlock placement '+button.dataset.id);
+      }
+      const levels=[...fold.querySelectorAll('.build-option .price')].map(el=>Number(el.textContent.match(/Lv\.(\d+)/)?.[1]??Infinity));
+      if(levels.some((v,i)=>i>0&&v<levels[i-1]))throw Error('locked section order');
+      const summary=fold.querySelector('summary');
+      summary.click();if(!fold.open)throw Error('open locked section');
+      summary.click();if(fold.open)throw Error('close locked section');
+      return true;
+    }finally{
+      [state.worldTreeLevel,state.villageLv,state.coins]=original;
+      renderUI(true);
+    }
+  }
   async function pixels() {
     const output={};
     for (const id of Object.keys(quietArtData.frames)) {
@@ -138,7 +163,7 @@ window.quietQA = (() => {
     state.speed=1;stepTownScenes(.01);state.speed=0;
     for(const b of state.buildings){const v=townSceneState(b);if(v)for(const m of v.members.slice())townRelease(m);}
   }
-  return {identity,save:()=>save(true),pixels,menu,buildTown,templates,scene,initScenes,bellLayers,
+  return {identity,save:()=>save(true),pixels,menu,buildLocks,buildTown,templates,scene,initScenes,bellLayers,
     version:()=>GAME_APP_VERSION, towns:()=>state.buildings.map(b=>b.type),
     light:()=>{const b=state.buildings.find(b=>b.type==='hangingNutLight'),out=[];for(let f=0;f<4;f++){state.hour=12;const day=quietArt.map(b,f,false);state.hour=21;out.push(day===quietArt.get(b.type,f)&&quietArt.map(b,f,false)===quietArt.get(b.type,f,'lit')&&day!==quietArt.map(b,f,false));}return out;},
     ready:()=>!!state&&typeof quietArt!=='undefined'&&quietArt.quality()===2,

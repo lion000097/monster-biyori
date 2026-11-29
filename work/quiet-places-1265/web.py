@@ -1,4 +1,4 @@
-"""Attach the recovered town events to the 1.26.3 browser game."""
+"""Attach the recovered town events to the 1.26.4 browser game."""
 
 
 def apply(source, catalog):
