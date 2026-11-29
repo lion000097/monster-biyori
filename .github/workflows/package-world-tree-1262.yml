@@ -1,0 +1,61 @@
+name: Package World Tree 1.26.2
+on:
+  push:
+    branches: ['build/world-tree-1262']
+    paths:
+      - '.github/workflows/package-world-tree-1262.yml'
+      - 'work/world-tree-1262/**'
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /PROGRESS.md
+            /tools/
+            /work/scene-camera-12581/
+            /work/town-paving-1261/
+            /work/world-tree-1262/
+            /releases/1.26.0/launcher-game.html
+            /releases/1.26.1/launcher-game.html
+      - name: Build and verify the distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE=e66707ba2052342b3abea2fb3210b6c5983cb57c
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          npm install --prefix "$RUNNER_TEMP/tree-js" --no-save --ignore-scripts --no-audit --no-fund terser@5.46.1
+          export NODE_PATH="$RUNNER_TEMP/tree-js/node_modules"
+          D="$RUNNER_TEMP/tree-release"
+          W=work/world-tree-1262
+          V=1.26.2
+          R="releases/$V"
+          Z="monster-biyori-$V.zip"
+          gh release download v1.26.1 --pattern monster-biyori-1.26.1.zip --dir "$RUNNER_TEMP/tree-base"
+          echo "2b982a13eef89463fe985317f519bdfd29a8241ac5c1c8308f6d046a1cb58dc1  $RUNNER_TEMP/tree-base/monster-biyori-1.26.1.zip" | sha256sum -c
+          python3 "$W/build.py" . "$RUNNER_TEMP/tree-base/monster-biyori-1.26.1.zip" "$D"
+          python3 tools/release_preflight.py --root "$D"
+          echo "1f69882ef4717ea75971eb59ec7a61dfc519a6abd7c32ecbcd8b75fb80d5a387  $D/game.html" | sha256sum -c
+          echo "3ced805d25c7a83a0cd4b0d6013ca920e26c27da5077bd09f82d689ad32c1165  $D/$R/world-tree-$V.js" | sha256sum -c
+          cp "$D"/{game.html,latest.json,archive.html,PROGRESS.md} .
+          mkdir -p "$R"
+          cp "$D/$R/"*.{html,js,md} "$R/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html PROGRESS.md "$R/"
+          git commit -m 'Package adopted World Tree and gardens for 1.26.2'
+          git push origin HEAD:refs/heads/build/world-tree-1262
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release create "v$V" "$D/$R/$Z" --target "$(git rev-parse HEAD)" --title "もんすたー日和 $V" --notes-file "$R/CHANGELOG.md" --latest
+          gh release download "v$V" --pattern "$Z" --dir "$RUNNER_TEMP/tree-verify"
+          cmp "$D/$R/$Z" "$RUNNER_TEMP/tree-verify/$Z"
