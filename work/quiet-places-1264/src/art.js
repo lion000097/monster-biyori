@@ -34,7 +34,7 @@ const quietArt=(()=>{
   function bellMoment(b){
     const m=townSceneState(b)?.members.find(a=>a.phase==='use');
     const t=(m?.stay??0)-1.20;
-    return m&&t>=0&&t<1.35?{index:m.bellIndex,t}:null;
+    return m&&t>=0&&t<1.35?{index:m.bellIndex,t,member:m}:null;
   }
   function map(b,face,preview){
     const base=get(b.type,face);if(!base||preview)return base;
@@ -62,7 +62,7 @@ const quietArt=(()=>{
     if(b.type!=='monsterBellStand')return;
     const hit=bellMoment(b);if(!hit)return;
     const [px,py]=quietArtData.bells[validFacing(b.facing)][hit.index];
-    const x=Math.round(rect.x+px+4+hit.t*2),y=Math.round(rect.y+py-8-12*hit.t);
+    const x=Math.round(rect.x+px-(hit.member.bellSide||1)*(7+hit.t*2)),y=Math.round(rect.y+py-12-13*hit.t);
     const dots=['  ###','  # #','  #  ','  #  ','###  ','##   '];
     ctx.save();ctx.globalAlpha*=Math.min(1,(1.35-hit.t)*3);
     for(const [dx,dy,color] of [[-1,0,'#fff0bd'],[0,1,'#fff0bd'],[0,0,'#263c66']]){

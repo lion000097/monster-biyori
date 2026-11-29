@@ -26,14 +26,13 @@ function quietSeat(member){
   const site=member.venue.site,type=site.type,face=validFacing(site.facing);
   if(type==='monsterBellStand'){
     const bells=quietArtData.bells[face];
-    // Pick an individual bell, and approach the reachable long side of the stand.
     member.bellIndex=Math.floor(Math.random()*bells.length);
-    const [cx,cy]=bells[member.bellIndex],r=plotImageRect(site);
-    const p=projectGround(member.door[0]+.5,member.door[1]+.5);
-    const [ax,ay]=bells[0],[bx,by]=bells[2],len=Math.hypot(bx-ax,by-ay);
-    const nx=-(by-ay)/len,ny=(bx-ax)/len;
-    const dir=(p.x-r.x-cx)*nx+(p.y-r.y-cy-9)*ny>=0?1:-1;
-    return quietGround(site,[cx+dir*nx*13,cy+12+dir*ny*7]);
+    const [cx,cy]=bells[member.bellIndex], r=plotImageRect(site);
+    const door=projectGround(member.door[0]+.5,member.door[1]+.5);
+    // Stand on the grass in front of the plinth with the struck bell beside the shoulder.
+    member.bellSide=member.bellIndex===1?(door.x<r.x+cx?-1:1):(member.bellIndex===0?-1:1);
+    const large=SPECIES[member.actor.kind]?.large;
+    return quietGround(site,[cx+member.bellSide*(large?23:18),cy+(large?28:24)]);
   }
   const q=quietArtData.seats[type][face][member.slot];
   member.raise=q[2]||0;
@@ -43,14 +42,16 @@ function quietEnter(member,walk){
   const seat=quietSeat(member), site=member.venue.site;
   const apron=quietEdgeVisit(site.type)?[]:walk.points.slice(0,4);
   if(site.type==='monsterBellStand'){
-    const start=projectGround(member.door[0]+.5,member.door[1]+.5),p=projectGround(seat[0]+.5,seat[1]+.5);
-    const rx=plotImageRect(site),pts=quietArtData.bells[validFacing(site.facing)];
-    const a=pts[0],b=pts[2],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len;
-    const side=Math.sign((p.x-rx.x-a[0])*nx+(p.y-rx.y-a[1]-13)*ny)||1;
-    const margin=side*15;
-    const clamped=clamp(((start.x-p.x)*dx+(start.y-p.y)*dy)/(len*len),-.65,.65);
-    const approach=unprojectGround(p.x+dx*clamped+nx*margin,p.y+dy*clamped+ny*margin);
-    apron.push([approach.x-.5,approach.y-.5]);
+    const r=plotImageRect(site), bells=quietArtData.bells[validFacing(site.facing)];
+    const [left,right]=[bells[0],bells[2]];
+    const groundAt=x=>left[1]+(right[1]-left[1])*(x-left[0])/(right[0]-left[0])+19;
+    const start=projectGround(member.door[0]+.5,member.door[1]+.5);
+    const x=start.x-r.x, y=start.y-r.y;
+    if(y<groundAt(x)){
+      // Approach from behind by passing the nearest stone post first.
+      const end=x<(left[0]+right[0])/2?20:108;
+      apron.push(quietGround(site,[end,groundAt(end)-9]),quietGround(site,[end,groundAt(end)+7]));
+    }
   }
   walk.points=[...apron,seat];walk.out=[...apron].reverse().concat([[...member.door]]);
   member.seat=seat;member.walk=walk;member.phase='enter';
@@ -130,8 +131,19 @@ function quietDrawWatering(pose,x,foot,size){
 function quietForeground(objects,visible){
   for(const site of visible){
     if(!quietRules[site.type]||!townSceneState(site)?.members.length)continue;
-    const front=quietArt.get(site.type,site.facing,'front');if(!front)continue;
-    const r=plotImageRect(site),m=buildingOf(site);
+    const r=plotImageRect(site);
+    if(site.type==='monsterBellStand'){
+      const hit=quietArt.bellMoment(site);
+      if(hit){
+        const actor=hit.member.actor, size=buildingOf(site);
+        const depth=Math.max(actor.x+actor.y+1,site.x+site.y+(size.w+size.h)/2)+.5;
+        objects.push({depth,draw:()=>quietArt.effects(site,r)});
+      }
+      continue;
+    }
+    const front=quietArt.get(site.type,site.facing,'front');
+    if(!front)continue;
+    const m=buildingOf(site);
     objects.push({depth:site.x+site.y+(m.w+m.h)/2+.015,draw:()=>ctx.drawImage(front,r.x,r.y,r.w,r.h)});
   }
 }

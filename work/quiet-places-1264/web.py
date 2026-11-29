@@ -29,7 +29,7 @@ def apply(source, catalog):
     patch('function townMotionArt(monster, asset) {\n  const pose = townMotionPose(monster);', 'function townMotionArt(monster, asset, scenic=null) {\n  const pose = scenic?.facing!==undefined?scenic:townMotionPose(monster);')
     patch("  return ['musicHall','festivalPlaza','rainPavilion','travelerRestPlaza','monsterPlayPlaza'].includes(walk.site.type);", "  return !!quietRules[walk.site.type]||['musicHall','festivalPlaza','rainPavilion','travelerRestPlaza','monsterPlayPlaza'].includes(walk.site.type);")
     patch('  const art=facility?.art || (townCatalog[b.type]?', '  const art=quietArt.map(b,facing,preview)||facility?.art || (townCatalog[b.type]?')
-    patch('    if(townCatalog[b.type])townLotEffects(b,rect,worldAnimationMs);', '    if(quietPlaces[b.type])quietArt.effects(b,rect);\n    else if(townCatalog[b.type])townLotEffects(b,rect,worldAnimationMs);')
+    patch('    if(townCatalog[b.type])townLotEffects(b,rect,worldAnimationMs);', '    if(!quietPlaces[b.type]&&townCatalog[b.type])townLotEffects(b,rect,worldAnimationMs);')
     patch("    if(b.type==='onsen130'&&(state.hour>=17||state.hour<5)){", "    if(b.type==='hangingNutLight'){const r=plotImageRect(b),p=quietArtData.lamp[validFacing(b.facing)];place('window',r.x+p[0],r.y+p[1],.30);continue;}\n    if(b.type==='onsen130'&&(state.hour>=17||state.hour<5)){")
     patch("  townForeground(objects,now,visibleLots);", "  quietForeground(objects,visibleLots);\n  townForeground(objects,now,visibleLots);")
     return s

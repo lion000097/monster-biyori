@@ -5,7 +5,7 @@ import re
 # The 1.26.3 launcher minified only these outer bindings used by the new module.
 BINDINGS = {
     'state': 'Se', 'cachedOverview': 'Qn', 'ctx': 'z', 'B': 'Q',
-    'townSceneRules': 'Rf', 'townSceneActs': 'Af'
+    'townSceneRules': 'Rf', 'townSceneActs': 'Af', 'SPECIES': 'J'
 }
 
 
@@ -48,7 +48,7 @@ def apply(source, catalog):
          "return !!quietRules[e.site.type]||['musicHall','festivalPlaza','rainPavilion','travelerRestPlaza','monsterPlayPlaza'].includes(e.site.type)"),
         ('const m=facility?.art || (Z[e.type]?', 'const m=quietArt.map(e,t,o)||facility?.art || (Z[e.type]?'),
         ('if(Z[e.type])townLotEffects(e,f,hc);',
-         'if(quietPlaces[e.type])quietArt.effects(e,f);else if(Z[e.type])townLotEffects(e,f,hc);'),
+         'if(!quietPlaces[e.type]&&Z[e.type])townLotEffects(e,f,hc);'),
         ("for(const t of o){if(t.type==='onsen130'&&(Se.hour>=17||Se.hour<5))",
          "for(const t of o){if(t.type==='hangingNutLight'){const r=plotImageRect(t),p=quietArtData.lamp[validFacing(t.facing)];place('window',r.x+p[0],r.y+p[1],.30);continue}if(t.type==='onsen130'&&(Se.hour>=17||Se.hour<5))"),
         ('townForeground(y,e,w);', 'quietForeground(y,w);townForeground(y,e,w);')
