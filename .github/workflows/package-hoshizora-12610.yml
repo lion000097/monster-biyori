@@ -1,0 +1,81 @@
+name: Package the approved Hoshizora Observatory for 1.26.10
+on:
+  push:
+    branches: ['build/hoshizora-observatory-12610']
+    paths:
+      - '.github/workflows/package-hoshizora-12610.yml'
+      - 'work/observatory-12610/**'
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /PROGRESS.md
+            /tools/
+            /work/scene-camera-12581/build.py
+            /work/observatory-12610/
+            /releases/1.26.9/launcher-game.html
+            /releases/1.26.9/town-facilities-1.26.9.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Use the image and compression versions from the tested build
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: 'Pillow==13.0.0'
+          if ! zstd --version | grep -q 'v1.5.7'; then
+            SRC="$RUNNER_TEMP/zstd-1.5.7"
+            curl -fsSL --retry 3 -o "$SRC.tar.gz" https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
+            echo "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3  $SRC.tar.gz" | sha256sum -c
+            tar -xzf "$SRC.tar.gz" -C "$RUNNER_TEMP"
+            make -s -C "$SRC/programs" -j2 zstd
+            echo "$SRC/programs" >> "$GITHUB_PATH"
+          fi
+      - name: Build, verify and upload the tested games
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE=26eedca26fc8359d8e73c5bb7a7f68e4ab7780b7
+          V=1.26.10
+          W=work/observatory-12610
+          R="releases/$V"
+          Z="monster-biyori-$V.zip"
+          D="$RUNNER_TEMP/observatory-release"
+          B="$RUNNER_TEMP/observatory-base/monster-biyori-1.26.9.zip"
+          head_main() { gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha; }
+          test "$BASE" = "$(head_main)"
+          gh release download v1.26.9 --pattern monster-biyori-1.26.9.zip --dir "$(dirname "$B")"
+          python "$W/build.py" . "$D" "$B"
+          python tools/release_preflight.py --root "$D"
+          python "$W/check_release.py" "$D"
+          cp "$D"/{game.html,latest.json,archive.html,PROGRESS.md} .
+          mkdir -p "$R"
+          cp "$D/$R/"*.{html,md,js} "$R/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html PROGRESS.md "$R/"
+          git commit -m 'Package the restored observatory artwork for 1.26.10'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          target=$(git rev-parse HEAD)
+          test "$BASE" = "$(head_main)"
+          tag="v$V"
+          if gh release view "$tag" --json targetCommitish --jq .targetCommitish > "$RUNNER_TEMP/observatory-tag-target"; then
+            test "$target" = "$(cat "$RUNNER_TEMP/observatory-tag-target")"
+          else
+            gh release create "$tag" "$D/$R/$Z" --draft --target "$target" --title "もんすたー日和 $V" --notes-file "$R/CHANGELOG.md"
+          fi
+          gh release download "$tag" --pattern "$Z" --dir "$RUNNER_TEMP/observatory-check"
+          cmp "$D/$R/$Z" "$RUNNER_TEMP/observatory-check/$Z"
+          test "$BASE" = "$(head_main)"
+          gh release edit "$tag" --draft=false --latest
