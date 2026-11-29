@@ -1,0 +1,110 @@
+{
+  "version": "1.26.10",
+  "release_commit": "81bc7b79e7fcf72dc7556b5cd06f5936e5f6e9d9",
+  "official_pages_files": 12,
+  "web_sha256": "f75356a7ebffce0befec173a045ae684358f7580f38321ed5390fc3b7ffd5461",
+  "launcher_sha256": "7d76938d1baee60d540605ea820aa504de8c81aeb86d8b2c47f8e8afc13bc5dd",
+  "launcher_bytes": 4189679,
+  "verified_jst": "2026-11-29T17:40:47+09:00",
+  "zip_sha256": "62a02ee2926adb567502ab3a0e0878abb5b20a68a002e8a3f8405feb7a78887b",
+  "zip_entries": 505,
+  "release_asset_bytes": 44204177,
+  "released_utc": "2026-11-29T08:33:24Z",
+  "hashes": {
+    "game.html": "f75356a7ebffce0befec173a045ae684358f7580f38321ed5390fc3b7ffd5461",
+    "latest.json": "f7a09b568c47ef67780d6531e3882be2751fbd332ab1b0df154b4e3b5e40cbfc",
+    "archive.html": "5cc563104dcff8143d0a57baa5300faf618f7adbff8eb677f50852a7f9d860c8",
+    "releases/1.26.10/game.html": "f75356a7ebffce0befec173a045ae684358f7580f38321ed5390fc3b7ffd5461",
+    "releases/1.26.10/launcher-game.html": "7d76938d1baee60d540605ea820aa504de8c81aeb86d8b2c47f8e8afc13bc5dd",
+    "releases/1.26.10/citizen-walk-1.25.98.js": "8c629941c1a069b0a1f9cfb1859036c4550fe709f23d5279913c593891c91a61",
+    "releases/1.26.10/quiet-places-1.26.9.js": "b7862c572f536d33df33a6df650d440923d5213d0b101cea4843028a58e514bc",
+    "releases/1.26.10/stage-art-1.25.90.js": "d0e7062ddc0c270afd6062ca1d502d018ddd97d6d3ed8aedb1893b9853bb5147",
+    "releases/1.26.10/town-facilities-1.26.10.js": "e41428083529542a5411ac6041d601ea5e1ba8c1f5d7084ad5ef1864968ceb7d",
+    "releases/1.26.10/town-motion-1.25.96.js": "6c2e0624b0445b59ee5ffa85cba775541c878252a19980f183a78924698b1a00",
+    "releases/1.26.10/town-terrain-1.26.1.js": "e3c13cf63f9c300ddef417377cc8c350f8eeba241449715ad143703258611df7",
+    "releases/1.26.10/world-tree-1.26.2.js": "3ced805d25c7a83a0cd4b0d6013ca920e26c27da5077bd09f82d689ad32c1165"
+  },
+  "browser_runtime_checks": {
+    "web": {
+      "version": "1.26.10",
+      "tested_frames": 24,
+      "night_masks": 4,
+      "old_lots": 444,
+      "old_towers": 7,
+      "old_roads": 707,
+      "existing_save_loaded_saved_reloaded": true,
+      "max_mean_absolute_rgb_error": 0
+    },
+    "launcher": {
+      "version": "1.26.10",
+      "tested_frames": 24,
+      "night_masks": 4,
+      "old_lots": 444,
+      "old_towers": 7,
+      "old_roads": 707,
+      "existing_save_loaded_saved_reloaded": true,
+      "max_mean_absolute_rgb_error": 0
+    },
+    "standalone": {
+      "version": "1.26.10",
+      "tested_frames": 24,
+      "night_masks": 4,
+      "old_lots": 444,
+      "old_towers": 7,
+      "old_roads": 707,
+      "existing_save_loaded_saved_reloaded": true,
+      "max_mean_absolute_rgb_error": 7.134
+    },
+    "cached": {
+      "version": "1.26.10",
+      "tested_frames": 24,
+      "night_masks": 4,
+      "old_lots": 444,
+      "old_towers": 7,
+      "old_roads": 707,
+      "existing_save_loaded_saved_reloaded": true,
+      "max_mean_absolute_rgb_error": 0
+    }
+  },
+  "unzipped_offline_game": {
+    "thumbnail_sha256": "fd43e8fa617837b4508c41a583e2c37e8b3c225510419ee998ef0a263e117f78",
+    "old_towers": 7,
+    "saved_and_reloaded": true
+  },
+  "workflow_commit": "0a1b2017b69f653e39b950289b4cc1b7e0051195",
+  "workflow_run": 46243079173,
+  "pages_workflow_run": 46243344179,
+  "runtime_verified_jst": "2026-11-29T17:42:28+09:00",
+  "plot_tiles": [
+    4,
+    4
+  ],
+  "heights_in_map_pixels": {
+    "tower": [
+      100,
+      100,
+      100,
+      100
+    ],
+    "worldtree": [
+      245,
+      245,
+      245,
+      245
+    ],
+    "palace": [
+      150,
+      135,
+      137,
+      149
+    ]
+  },
+  "entrance_round_trips": {
+    "passed_facings": 4,
+    "adjoining_road_cells_per_facing": 2
+  },
+  "preview_sha256": {
+    "hoshizora-comparison.png": "27ead1726f1923245effefaafd92e5dd915c777e78681e05b62d3bc3b5c2b148",
+    "hoshizora-four-directions.png": "4ff918ed8f6d58e4e4908f45bd575b9c9d9530d75126b10cc1c675bb791b4189"
+  }
+}
