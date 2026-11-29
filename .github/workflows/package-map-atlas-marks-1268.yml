@@ -1,0 +1,53 @@
+name: Package building marker change 1.26.8
+on:
+  push:
+    branches: ['build/map-atlas-marks-1268']
+    paths:
+      - '.github/workflows/package-map-atlas-marks-1268.yml'
+      - 'work/map-atlas-marks-1268/**'
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /tools/
+            /work/scene-camera-12581/build.py
+            /work/map-atlas-marks-1268/
+            /releases/1.26.7/launcher-game.html
+      - name: Package and verify 1.26.8
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE=c9f1683109c9c56df85af286fab56a0e881164c2
+          V=1.26.8
+          R="releases/$V"
+          Z="monster-biyori-$V.zip"
+          D="$RUNNER_TEMP/menu-release"
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release download v1.26.7 --pattern monster-biyori-1.26.7.zip --dir "$RUNNER_TEMP/menu-base"
+          python3 work/map-atlas-marks-1268/build.py . "$RUNNER_TEMP/menu-base/monster-biyori-1.26.7.zip" "$D"
+          python3 tools/release_preflight.py --root "$D"
+          cp "$D"/{game.html,latest.json,archive.html} .
+          mkdir -p "$R"
+          cp "$D/$R/"*.{html,md} "$R/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html "$R/"
+          git commit -m 'Package 1.26.8 building marker change for browser and launcher'
+          git push origin HEAD:refs/heads/build/map-atlas-marks-1268
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release create "v$V" "$D/$R/$Z" --draft --target "$(git rev-parse HEAD)" --title "もんすたー日和 $V" --notes-file "$R/CHANGELOG.md"
+          gh release download "v$V" --pattern "$Z" --dir "$RUNNER_TEMP/menu-verify"
+          cmp "$D/$R/$Z" "$RUNNER_TEMP/menu-verify/$Z"
+          gh release edit "v$V" --draft=false --latest
