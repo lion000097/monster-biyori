@@ -1,0 +1,126 @@
+{
+  "version": "1.26.17",
+  "zip_name": "monster-biyori-1.26.17.zip",
+  "zip_sha256": "f7b7afe3f4a00f4ffb6d72e69680d7f06dddeb911950ddd03dbd9004a8a87902",
+  "zip_entries": 526,
+  "zip_bytes": 44208932,
+  "full_zip_crc_passes": 1,
+  "previous_zip_sha256": "636300ba392b8324f85d380a2dcba399fedbdc270471207352188333e0907247",
+  "web_sha256": "0212002dabc1bcb2882b32af27a757e3fcf5f62f48a11a133a615c07374e3787",
+  "launcher_sha256": "da974b97c87b2f5cccf351d247d103ffd1714f05c4a44e06edd3063e90e0e396",
+  "launcher_bytes": 4185494,
+  "approved_placement_views_per_edition": 48,
+  "release_commit": "ea96c6a985af8bcea4e5dfeaaef6cb8399ae9d8b",
+  "workflow_url": "https://github.com/lion000097/monster-biyori/actions/runs/46266444111",
+  "zip_url": "https://github.com/lion000097/monster-biyori/releases/download/v1.26.17/monster-biyori-1.26.17.zip",
+  "release_url": "https://github.com/lion000097/monster-biyori/releases/tag/v1.26.17",
+  "published_at": "2026-11-29T13:15:56Z",
+  "downloaded_zip_sha256": "f7b7afe3f4a00f4ffb6d72e69680d7f06dddeb911950ddd03dbd9004a8a87902",
+  "zip_match": true,
+  "pages_verified": "2026-11-29T22:27:00+09:00",
+  "public_browser_url": "https://lion000097.github.io/monster-biyori/game.html",
+  "public_launcher_url": "https://lion000097.github.io/monster-biyori/releases/1.26.17/launcher-game.html",
+  "updater_url": "https://lion000097.github.io/monster-biyori/latest.json",
+  "verified_jst": "2026-11-29T22:27:00+09:00",
+  "status": "published_and_verified",
+  "normal_public_entries": {
+    "browser": {
+      "title": "もんすたー日和 Ver.1.26.17 | まもの牧場シミュレーション",
+      "buildMenu": true,
+      "saveReload": true,
+      "gameDayBefore": 93,
+      "gameDayAfter": 93,
+      "returnedToSavedRanch": true,
+      "latestSaveDisplayed": "22:27",
+      "method": "公開URLの通常画面からセーブし、ページを開き直して施設メニュー・最終セーブ時刻・牧場だよりを確認"
+    },
+    "launcher": {
+      "title": "もんすたー日和 Ver.1.26.17 | まもの牧場シミュレーション",
+      "buildMenu": true,
+      "saveReload": true,
+      "gameDayBefore": 93,
+      "gameDayAfter": 93,
+      "returnedToSavedRanch": true,
+      "latestSaveDisplayed": "22:27",
+      "method": "ランチャーの更新マニフェストが指す公開HTMLを起動。通常画面からセーブして開き直し、施設メニュー・最終セーブ時刻・牧場だよりを確認"
+    }
+  },
+  "pages_deployment": "https://github.com/lion000097/monster-biyori/actions/runs/46266664025",
+  "pages_deployment_conclusion": "success",
+  "public_archive_url": "https://lion000097.github.io/monster-biyori/archive.html",
+  "public_check_record_url": "https://lion000097.github.io/monster-biyori/releases/1.26.17/checked.json",
+  "updater_launcher_sha256": "da974b97c87b2f5cccf351d247d103ffd1714f05c4a44e06edd3063e90e0e396",
+  "release_programs_legacy_1_26_16_checks": {
+    "browser": {
+      "version": "1.26.17",
+      "sha256": "0212002dabc1bcb2882b32af27a757e3fcf5f62f48a11a133a615c07374e3787",
+      "title": "もんすたー日和 Ver.1.26.17 | まもの牧場シミュレーション",
+      "buildMenu": true,
+      "saveReload": true,
+      "totalPlacements": 444,
+      "existingTargetLots": 18,
+      "offlineBoot": false,
+      "pageErrors": []
+    },
+    "launcher": {
+      "version": "1.26.17",
+      "sha256": "da974b97c87b2f5cccf351d247d103ffd1714f05c4a44e06edd3063e90e0e396",
+      "title": "もんすたー日和 Ver.1.26.17 | まもの牧場シミュレーション",
+      "buildMenu": true,
+      "saveReload": true,
+      "totalPlacements": 444,
+      "existingTargetLots": 18,
+      "offlineBoot": true,
+      "pageErrors": []
+    }
+  },
+  "approved_render_checks": {
+    "browser": {
+      "version": "1.26.17",
+      "approvedSpriteMatches": 48,
+      "approvedGamePlacementMatches": 48,
+      "directions": {
+        "rainPavilion": 4,
+        "herbPlot": 4,
+        "leafGutter": 4,
+        "musicHall": 4,
+        "playBill": 4,
+        "relicPolisher": 4,
+        "forestArchive": 4,
+        "bookBind": 4,
+        "meetStump": 4,
+        "guideOffice": 4,
+        "routeMap": 4,
+        "moonBasin": 4
+      },
+      "totalLegacyPlacements": 444,
+      "existingTargets": 18,
+      "saveAndReload": true,
+      "errors": []
+    },
+    "launcher": {
+      "version": "1.26.17",
+      "approvedSpriteMatches": 48,
+      "approvedGamePlacementMatches": 48,
+      "directions": {
+        "rainPavilion": 4,
+        "herbPlot": 4,
+        "leafGutter": 4,
+        "musicHall": 4,
+        "playBill": 4,
+        "relicPolisher": 4,
+        "forestArchive": 4,
+        "bookBind": 4,
+        "meetStump": 4,
+        "guideOffice": 4,
+        "routeMap": 4,
+        "moonBasin": 4
+      },
+      "totalLegacyPlacements": 444,
+      "existingTargets": 18,
+      "saveAndReload": true,
+      "errors": []
+    }
+  },
+  "remaining_work": []
+}

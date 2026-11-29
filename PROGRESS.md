@@ -6,9 +6,12 @@
 | --- | --- |
 | 採用分 | 世界樹側6種・宮殿側6種の4方向。対象と変更箇所は同じ版のCHANGELOG.mdに記載 |
 | 保存先 | 描画データと再現スクリプトは work/town-redraw-12617、版別ファイルは releases/1.26.17 |
-| 確認 | 各版48方向の設置画像、444棟の旧セーブと対象既設18件を照合。採用時の行動・天候・道幅の結果はTESTING.mdに記録 |
+| 確認 | 両版で12種×4方向の48枚が採用画像と一致。旧版1.26.16のセーブを再保存・再読み込みし、対象の既設18件を含む444件の配置を照合。採用時の行動・天候・道幅の結果はTESTING.mdに記録 |
 | 完成ZIP | 配布物は monster-biyori-1.26.17.zip。最終検査の結果とSHA-256は releases/1.26.17/checked.json と SHA256SUMS |
-| 公開後の確認 | 配布ZIP、ブラウザ版、ランチャー版の配信結果は work/town-redraw-12617/published.json とルートの進捗メモに記録 |
+| 公開結果 | 2026年11月29日22時27分（日本時間）、ブラウザ版とランチャーの更新先で本編1.26.17を起動。そろって保存後の再読み込みで同じ93日目の牧場と施設メニューが表示された |
+| 最終ZIP | 526項目を1回検査、44,208,932バイト。配布先から取得したZIPのSHA-256が一致。`f7b7afe3f4a00f4ffb6d72e69680d7f06dddeb911950ddd03dbd9004a8a87902` |
+| 配信先 | [ゲーム](https://lion000097.github.io/monster-biyori/game.html) ／ [配布ZIP](https://github.com/lion000097/monster-biyori/releases/download/v1.26.17/monster-biyori-1.26.17.zip) ／ [確認結果](https://github.com/lion000097/monster-biyori/blob/main/work/town-redraw-12617/published.json) |
+| 残作業と次の操作 | 今回の12種の公開・配信確認は完了。次回は公開中の版を基に再開 |
 
 # 本編1.26.14　ほしぞら展望台の3×3
 
