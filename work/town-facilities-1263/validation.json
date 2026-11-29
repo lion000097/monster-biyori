@@ -1,0 +1,42 @@
+{
+  "version": "1.26.3",
+  "base": "1.26.2",
+  "approval": "2026-11-29",
+  "release_files": {
+    "game.html": "c86b3d50d5d3ba4309f6a42cfcc9ed95480c7f23e278b95781e9f8849703565c",
+    "releases/1.26.3/town-facilities-1.26.3.js": "2e470760e5448c1c38065f3e3c20bc98bb3345542f5ceb5b3b7e3ab31b582494",
+    "releases/1.26.3/citizen-walk-1.25.98.js": "8c629941c1a069b0a1f9cfb1859036c4550fe709f23d5279913c593891c91a61",
+    "releases/1.26.3/stage-art-1.25.90.js": "d0e7062ddc0c270afd6062ca1d502d018ddd97d6d3ed8aedb1893b9853bb5147",
+    "releases/1.26.3/town-motion-1.25.96.js": "6c2e0624b0445b59ee5ffa85cba775541c878252a19980f183a78924698b1a00",
+    "releases/1.26.3/town-terrain-1.26.1.js": "e3c13cf63f9c300ddef417377cc8c350f8eeba241449715ad143703258611df7",
+    "releases/1.26.3/world-tree-1.26.2.js": "3ced805d25c7a83a0cd4b0d6013ca920e26c27da5077bd09f82d689ad32c1165"
+  },
+  "restored_launcher_sha256": "d12ce995a733871dec3ba20cb2fad67e92624d8a9c8f053aa7be31d34dcd276c",
+  "modes": {
+    "web": {
+      "visits": 40,
+      "images": 288,
+      "quality": 2,
+      "save_reloaded": true
+    },
+    "zip": {
+      "visits": 40,
+      "images": 288,
+      "quality": 2,
+      "save_reloaded": true
+    },
+    "cache": {
+      "visits": 40,
+      "images": 288,
+      "quality": 2,
+      "save_reloaded": true
+    },
+    "cold": {
+      "visits": 40,
+      "images": 288,
+      "quality": 1,
+      "save_reloaded": true
+    }
+  },
+  "fixture_sha256": "a1dfb9de7c82ab7b5f87368ca0856abcf45a028b54334a4f070b411209d917fe"
+}
