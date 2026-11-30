@@ -1,0 +1,20 @@
+{
+  "baseVersion": "1.26.26",
+  "baseWebSHA256": "9852dc8423fd1b2477f378a48cb36dfdccccfe1159a492f40f3c40650e063d54",
+  "candidateWebSHA256": "ecc8c12a88cada1e2e88b3103861845b16b845b0afbb84e21e31306069702bdf",
+  "candidateLauncherProgramSHA256": "8ab6036f363e77ccee65608f972e2ba7ad4b56eb5385eceb8453d5f3b1b61394",
+  "candidateLauncherHTMLSHA256": "e5477868550012ce2c84b9096f7fa860460b490de3fe1e2b92ec2120231abb85",
+  "launcherBytes": 4162571,
+  "sourceSheet": "assets/town-buildings/theater.png",
+  "sourceSheetSHA256": "7ae7adc011525ae77cdd4cc7995e54fa799b9e32c054cba77429aadf189b252c",
+  "native": {
+    "theater-0-evening-lights.png": "11aa3fcda390b933d10b93164377f8fb0db23e3d334b0a96ea1c055f7a7ef4bc",
+    "theater-0.png": "9c1c8c154b3f8c132b0248cd17f241eb36e568efd6ad0c164cae75cc384de3a7",
+    "theater-1-evening-lights.png": "769ddfed5263ca3d7969cc66b015ec8cb8bc3a8aa352e8017ed78a3f54b8de4f",
+    "theater-1.png": "9d29d6b0ecb15db9088fa3404524ee22429471505ba590acb789272a079b5b5e",
+    "theater-2-evening-lights.png": "769ddfed5263ca3d7969cc66b015ec8cb8bc3a8aa352e8017ed78a3f54b8de4f",
+    "theater-2.png": "b6e6e7fe1e318c4a6ee549cc4e378f00aedfcf8d729c8dc602c5994986c37675",
+    "theater-3-evening-lights.png": "54c9667deb2fefc9685b9962c70537b2e0fd5a44c6ce33cbd7c30d4633b1e6f4",
+    "theater-3.png": "c148bc83594023530bf2b1709963a92b5a7b22bf4f31c85c64342193732e480e"
+  }
+}
