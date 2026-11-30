@@ -1,0 +1,45 @@
+dialog.folio91 {
+  --ink:#243e31;--band:#294536;--band-end:#182e28;--trim:#dbba73;--light:#fff6d9;--paper:#faf0d8;--label:#53664d;
+  --land:url("__MORNING__");
+  width:min(92vw,534px);max-width:calc(100vw - 18px);max-height:calc(100dvh - 24px);
+  border:1px solid #a78b52;border-radius:15px;box-sizing:border-box;padding:5px;
+  color:var(--ink);background:var(--band-end);text-align:left;box-shadow:0 0 0 2px #23332c,0 0 0 3px #cdb985,0 16px 64px #0b151ba8;
+  font-family:system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;overflow:auto;
+}
+dialog.folio91.update-delivery {--ink:#33364e;--band:#343e58;--band-end:#212a40;--trim:#d9b976;--label:#5e627a;--land:url("__EVENING__")}
+dialog.folio91::backdrop {background:rgba(16,29,28,.73)}
+.folio91 .folio-head91 {position:relative;padding:13px 16px 14px;border-radius:10px 10px 0 0;background:linear-gradient(110deg,var(--band),var(--band-end));border:1px solid #c6a46c80;border-bottom:none;text-align:center}
+.folio91 .ceremony-label91 {display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;font-weight:650;color:#f1d59b;letter-spacing:.13em;line-height:1.35}
+.folio91 .ceremony-label91::before,.folio91 .ceremony-label91::after {content:"";width:27px;height:1px;background:linear-gradient(90deg,transparent,var(--trim))}
+.folio91 .ceremony-label91::after {transform:scaleX(-1)}
+dialog.folio91 header {padding:4px 0 0;margin:0;border:0;border-radius:0;color:var(--light);background:none;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-weight:700;font-size:clamp(19px,4.5vw,28px);line-height:1.42;letter-spacing:.025em;text-shadow:0 1px 2px #0b1d25}
+.folio91 .scene-window91 {position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.95;background:var(--band) var(--land) center 59% /cover no-repeat;border:1px solid var(--trim);box-sizing:border-box}
+.folio91 .scene-window91::after {content:"";position:absolute;inset:3px;border:1px solid #ffe4a55c;pointer-events:none;z-index:4}
+.folio91 .intro-land91,.folio91 .stage91 {position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;box-shadow:none;border-radius:0;aspect-ratio:auto;overflow:visible;background:none}
+.folio91 [hidden],.folio91 .stage91::before,.folio91 .stage91::after {display:none!important}
+.folio91 .courier91 {position:absolute;left:25%;bottom:13%;width:clamp(66px,23%,115px);aspect-ratio:1;z-index:1}
+.folio91.update-delivery .courier91 {left:29%;bottom:14%;width:clamp(73px,26%,130px)}
+.folio91 .courier91::before {content:"";position:absolute;bottom:0;left:3%;right:0;height:12%;border-radius:50%;background:#28312361;filter:blur(2px)}
+.folio91 .courier91 img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 0 #463b4b75)}
+.folio91.update-delivery .delivery-parcel {position:absolute;width:48%;height:auto;bottom:14%;right:-9%;animation:none;transform-origin:50% 75%;image-rendering:auto;filter:drop-shadow(0 2px 1px #30253680)}
+.folio91 .intro-tree91,.folio91 .stage91 canvas {position:absolute;left:50%;bottom:14%;width:auto;height:auto;max-height:none;max-width:none;transform:translateX(-50%);object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 1px #34382040)}
+.folio91 .intro-tree91 {left:61%;bottom:21%}
+.folio91 .stage91 canvas[data-master=yes] {image-rendering:auto}
+.folio91 .reveal91 canvas {animation:folio-rise91 .66s cubic-bezier(.18,.71,.29,1) both}
+@keyframes folio-rise91 {from{opacity:0;transform:translate(-50%,9px)}to{opacity:1;transform:translate(-50%,0)}}
+.folio91 .scene-motes91 {pointer-events:none;position:absolute;left:19%;top:42%;width:3px;height:3px;background:#fff3bc;border-radius:50%;opacity:.8;box-shadow:70px 15px 2px #ffda98,115px -49px 1px #fff3b1,180px -8px 2px #fff5bd,240px 21px 1px #fee4b4,292px -36px 1px #ffe5a9;animation:folio-drift91 3.2s ease-out both}
+@keyframes folio-drift91 {0%{transform:translate(-3px,7px);opacity:0}22%{opacity:.85}100%{transform:translate(6px,-9px);opacity:0}}
+.folio91 .folio-paper91 {background:linear-gradient(115deg,#fffae8,var(--paper) 70%,#f3e4c3);border:1px solid #d4bd86;border-top:0;border-radius:0 0 10px 10px;padding:15px 20px 13px}
+dialog.folio91 .greeting91 {display:block;padding:0;margin:0}
+dialog.folio91 .greeting91 small {display:block;font-size:12px;font-weight:750;line-height:1.45;letter-spacing:.09em;color:var(--label)}
+dialog.folio91 .greeting91 p,dialog.folio91 .description91 {padding:0;margin:3px 0 0;font-size:clamp(14px,3.7vw,17px);font-weight:600;line-height:1.65;color:var(--ink);text-align:left}
+dialog.folio91 .description91 {font-weight:500;margin:0;overflow-wrap:anywhere}
+dialog.folio91 .delivery-detail {display:block;margin:4px 0 0;color:var(--label);font-size:12px;line-height:1.45}
+dialog.folio91 footer {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 0;padding:10px 0 0;border:0;border-top:1px solid #baaa80;background:none}
+dialog.folio91 footer span {position:static;color:var(--label);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.14em}
+dialog.folio91 button {display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:108px;min-height:42px;padding:6px 15px;border-radius:7px;border:1px solid #ad9464;background:linear-gradient(var(--band),var(--band-end));color:var(--light);box-shadow:inset 0 0 0 2px #ffffff12;font-size:15px;line-height:1.5;text-shadow:none}
+dialog.folio91 button::after {content:"";border:solid #e8d59e;border-width:1.5px 1.5px 0 0;width:6px;height:6px;transform:rotate(45deg)}
+dialog.folio91 button:focus-visible {outline:2px solid #997735;outline-offset:2px}
+@media (max-width:365px),(max-height:520px) {dialog.folio91 .folio-head91{padding:7px 9px 8px}dialog.folio91 .folio-paper91{padding:9px 12px}dialog.folio91 footer{margin-top:7px;padding-top:7px}}
+@media (max-height:520px) and (min-aspect-ratio:1/1) {.folio91 .scene-window91{aspect-ratio:auto;height:35dvh;min-height:83px}}
+@media (prefers-reduced-motion:reduce) {.folio91 .scene-motes91{display:none}.folio91 .reveal91 canvas{animation:none}}

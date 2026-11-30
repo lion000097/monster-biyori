@@ -1,0 +1,127 @@
+name: Publish town unlocks and building overlap fixes for 1.26.35
+on:
+  push:
+    branches: ['build/town-unlocks-12635', 'main']
+    paths:
+      - '.github/workflows/package-town-unlocks-12635.yml'
+      - 'work/town-unlocks-12635/**'
+      - 'releases/1.26.35/checked.json'
+permissions:
+  contents: read
+env:
+  BASE: '0940066b5cce6fe67243d1c234351baa654d356a'
+  VERSION: '1.26.35'
+  WORK: 'work/town-unlocks-12635'
+jobs:
+  assemble:
+    if: github.ref == 'refs/heads/build/town-unlocks-12635' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /work/town-unlocks-12635/
+            /tools/
+            /work/scene-camera-12581/build.py
+            /releases/1.26.30/play-decor-1.26.30.js
+            /releases/1.26.30/launcher-game.html
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser for offline startup verification
+        run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: Build the approved programs and inspect the final ZIP once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release download v1.26.30 --pattern monster-biyori-1.26.30.zip --dir "$RUNNER_TEMP/previous"
+          python -B "$WORK/programs.py" . work/scene-camera-12581/build.py "$RUNNER_TEMP/programs"
+          python -B "$WORK/package.py" . "$RUNNER_TEMP/previous/monster-biyori-1.26.30.zip" "$RUNNER_TEMP/programs" "$RUNNER_TEMP/town-release"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-town-unlocks-12635
+          retention-days: 5
+          compression-level: 1
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/town-release/game.html
+            ${{ runner.temp }}/town-release/latest.json
+            ${{ runner.temp }}/town-release/archive.html
+            ${{ runner.temp }}/town-release/releases/1.26.35/*.zip
+            ${{ runner.temp }}/town-release/releases/1.26.35/*.js
+            ${{ runner.temp }}/town-release/releases/1.26.35/*.md
+            ${{ runner.temp }}/town-release/releases/1.26.35/launcher-game.html
+            ${{ runner.temp }}/town-release/releases/1.26.35/SHA256SUMS
+            ${{ runner.temp }}/town-release/releases/1.26.35/checked.json
+  stage:
+    needs: assemble
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /PROGRESS.md
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-town-unlocks-12635
+          path: ${{ runner.temp }}/checked
+      - name: Prepare the verified release with the original ZIP bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          R="releases/$VERSION"
+          D="$RUNNER_TEMP/checked"
+          Z="monster-biyori-$VERSION.zip"
+          cp "$D/game.html" "$D/$R/game.html"
+          (cd "$D/$R" && sha256sum --check SHA256SUMS)
+          cp "$D"/{game.html,latest.json,archive.html} .
+          mkdir -p "$R"
+          cp "$D/$R/"*.{html,md,json,js} "$D/$R/SHA256SUMS" "$R/"
+          { cat "$R/PROGRESS.md"; echo; cat PROGRESS.md; } > "$RUNNER_TEMP/current-progress.md"
+          cp "$RUNNER_TEMP/current-progress.md" PROGRESS.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html PROGRESS.md "$R"
+          git commit -m 'Release 1.26.35 with the approved unlock scenes and town overlap fixes'
+          target=$(git rev-parse HEAD)
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          gh release create "v$VERSION" "$D/$R/$Z" --draft --target "$target" --title "もんすたー日和 $VERSION　建築物の解放演出と街の重なり修正" --notes-file "$R/CHANGELOG.md"
+          gh release download "v$VERSION" --pattern "$Z" --dir "$RUNNER_TEMP/from-draft"
+          cmp "$D/$R/$Z" "$RUNNER_TEMP/from-draft/$Z"
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Publish the verified draft from the release commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$(gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true ]; then
+            target=$(gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish)
+            test "$target" = "$GITHUB_SHA"
+            test "$target" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+            gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          fi
+
