@@ -1,0 +1,79 @@
+name: Package adopted town art 1.26.38
+on:
+  push:
+    branches: ['build/adopted-town-art-12638', 'main']
+    paths:
+      - '.github/workflows/package-adopted-town-art-12638.yml'
+      - 'work/adopted-town-art-12638/**'
+      - 'releases/1.26.38/SHA256SUMS'
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.ref == 'refs/heads/build/adopted-town-art-12638' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /tools/
+            /work/scene-camera-12581/build.py
+            /work/adopted-town-art-12638/
+            /releases/1.26.37/game.html
+            /releases/1.26.37/launcher-game.html
+            /releases/1.26.37/town-unlocks-1.26.37.js
+      - name: Package and inspect the final ZIP once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE=ad75c9e4e2dde3a8a7ceb2cd5782750b2fe7af77
+          R=releases/1.26.38
+          Z=monster-biyori-1.26.38.zip
+          D="$RUNNER_TEMP/adopted-town"
+          PREVIOUS="$RUNNER_TEMP/base/monster-biyori-1.26.37.zip"
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release download v1.26.37 --pattern monster-biyori-1.26.37.zip --dir "$RUNNER_TEMP/base"
+          python3 work/adopted-town-art-12638/build38.py . "$D" "$PREVIOUS"
+          python3 - "$D/$R/checked.json" <<'PY'
+          import sys,json
+          c=json.load(open(sys.argv[1]))
+          assert c['web_sha256']=='d75302891c24f2ee25aee3a90c2b1009f61634eb29527cfd8eefd71b67b181ec'
+          assert c['launcher_expected_game_sha256']=='54a17490e26ddb62dc2fd7999c56a10c7d4261b7495235af8224da590dacda90'
+          PY
+          mkdir -p "$R"
+          (cd "$D/$R" && sha256sum "$Z" game.html launcher-game.html town-unlocks-1.26.38.js) > "$R/SHA256SUMS"
+          cat "$R/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
+          cp "$D"/{game.html,latest.json,archive.html} .
+          cp "$D/$R/"*.{html,md,json,js} "$R/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html "$R/"
+          git commit -m 'Package 1.26.38 with the approved town art and theatre paving'
+          git push origin HEAD:refs/heads/build/adopted-town-art-12638
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release create v1.26.38 "$D/$R/$Z" --draft --target "$(git rev-parse HEAD)" --title 'もんすたー日和 1.26.38　施設の描き直しと劇場の舗装' --notes-file "$R/CHANGELOG.md"
+          gh release download v1.26.38 --pattern "$Z" --dir "$RUNNER_TEMP/from-draft"
+          cmp "$D/$R/$Z" "$RUNNER_TEMP/from-draft/$Z"
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Publish the verified draft asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          test "$GITHUB_SHA" = "$main"
+          if [ "$(gh release view v1.26.38 --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true ]; then
+            target=$(gh release view v1.26.38 --repo "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish)
+            test "$target" = "$main"
+            gh release edit v1.26.38 --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          fi
