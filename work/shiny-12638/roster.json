@@ -1,0 +1,1145 @@
+[
+  {
+    "index": 0,
+    "id": "mofu",
+    "name": "モフリン",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "ふつう"
+  },
+  {
+    "index": 1,
+    "id": "piyo",
+    "name": "ピカピヨ",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "ふつう"
+  },
+  {
+    "index": 2,
+    "id": "pomu",
+    "name": "ミズポン",
+    "side": 64,
+    "motion": "paddle",
+    "large": false,
+    "rarity": "ふつう"
+  },
+  {
+    "index": 3,
+    "id": "koke",
+    "name": "コケリス",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 4,
+    "id": "hino",
+    "name": "ヒノコ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 5,
+    "id": "hoshi",
+    "name": "ホシネコ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 6,
+    "id": "yuki",
+    "name": "ユキモチ",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 7,
+    "id": "ishi",
+    "name": "イワコロ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 8,
+    "id": "kumo",
+    "name": "クモマル",
+    "side": 64,
+    "motion": "float",
+    "large": false,
+    "rarity": "ふつう"
+  },
+  {
+    "index": 9,
+    "id": "tane",
+    "name": "タネポコ",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "ふつう"
+  },
+  {
+    "index": 10,
+    "id": "riri",
+    "name": "ルリツバメ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 11,
+    "id": "kinoko",
+    "name": "キノコロ",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 12,
+    "id": "denki",
+    "name": "ビリリュウ",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 13,
+    "id": "kurage",
+    "name": "ユラリクラゲ",
+    "side": 64,
+    "motion": "bell",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 14,
+    "id": "sora",
+    "name": "ソラコロ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 15,
+    "id": "tsuki",
+    "name": "ツキウサ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 16,
+    "id": "komet",
+    "name": "コメティ",
+    "side": 64,
+    "motion": "float",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 17,
+    "id": "sabo",
+    "name": "サボまる",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "ふつう"
+  },
+  {
+    "index": 18,
+    "id": "puku",
+    "name": "プクルン",
+    "side": 64,
+    "motion": "fish",
+    "large": false,
+    "rarity": "ふつう"
+  },
+  {
+    "index": 19,
+    "id": "garu",
+    "name": "ガルゴン",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 20,
+    "id": "meiro",
+    "name": "メイロコ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 21,
+    "id": "suika",
+    "name": "スイカモ",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "ふつう"
+  },
+  {
+    "index": 22,
+    "id": "kiri",
+    "name": "キリシカ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 23,
+    "id": "mono",
+    "name": "モノクロ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 24,
+    "id": "golem",
+    "name": "ガイアゴーレム",
+    "side": 96,
+    "motion": "pair",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 25,
+    "id": "draco",
+    "name": "スカイドラコ",
+    "side": 96,
+    "motion": "fly",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 26,
+    "id": "whale",
+    "name": "ミスティホエル",
+    "side": 96,
+    "motion": "flukes",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 27,
+    "id": "fenix",
+    "name": "ヒカリフェニ",
+    "side": 96,
+    "motion": "fly",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 28,
+    "id": "orchid",
+    "name": "ハナノオウ",
+    "side": 96,
+    "motion": "pair",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 29,
+    "id": "granite",
+    "name": "クロガネムシ",
+    "side": 96,
+    "motion": "legs",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 30,
+    "id": "lunar",
+    "name": "ルナフェンリ",
+    "side": 96,
+    "motion": "four",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 31,
+    "id": "solar",
+    "name": "サンライオン",
+    "side": 96,
+    "motion": "four",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 32,
+    "id": "wild_ねむりヘビ",
+    "name": "スヤスヤヘビ",
+    "side": 64,
+    "motion": "crawl",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 33,
+    "id": "wild_沼トカゲ",
+    "name": "ヌマトカ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 34,
+    "id": "wild_花ミツバチ",
+    "name": "ミツピヨ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 35,
+    "id": "wild_火山ワイバーン",
+    "name": "コドラゴ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 36,
+    "id": "wild_雪のオオカミ",
+    "name": "ユキオオカミ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 37,
+    "id": "wild_クラゲのこども",
+    "name": "コクラゲ",
+    "side": 64,
+    "motion": "bell",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 38,
+    "id": "wild_きらめくカメ",
+    "name": "キラカメ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 39,
+    "id": "wild_古城のカラス",
+    "name": "クロツバサ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 40,
+    "id": "shirogao",
+    "name": "しろガオ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 41,
+    "id": "amber_squirrel",
+    "name": "こはくリス",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 42,
+    "id": "amber_qilin",
+    "name": "琥珀角のキリン",
+    "side": 96,
+    "motion": "four",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 43,
+    "id": "drum_frog",
+    "name": "太鼓ガエル",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 44,
+    "id": "storm_griffin",
+    "name": "嵐冠のグリフォン",
+    "side": 96,
+    "motion": "fly",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 45,
+    "id": "moon_turtle",
+    "name": "月舟ガメ",
+    "side": 64,
+    "motion": "float",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 46,
+    "id": "moon_kitsune",
+    "name": "月環の九尾",
+    "side": 96,
+    "motion": "four",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 47,
+    "id": "hourglass_crab",
+    "name": "砂時計ヤドカリ",
+    "side": 64,
+    "motion": "legs",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 48,
+    "id": "astral_whale",
+    "name": "星詠みの天鯨",
+    "side": 96,
+    "motion": "flukes",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 49,
+    "id": "yuguru",
+    "name": "ユグル（幼体）",
+    "side": 96,
+    "motion": "four",
+    "large": true,
+    "rarity": "SR（スーパーレア）"
+  },
+  {
+    "index": 50,
+    "id": "yuguruAdult",
+    "name": "ユグル（成体）",
+    "side": 192,
+    "motion": "four",
+    "large": true,
+    "rarity": "UR（ウルトラレア）"
+  },
+  {
+    "index": 51,
+    "id": "bell_rabbit",
+    "name": "すずはなウサギ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 52,
+    "id": "blossom_ram",
+    "name": "花冠の大角ヒツジ",
+    "side": 96,
+    "motion": "four",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 53,
+    "id": "glass_otter",
+    "name": "しお玉ラッコ",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 54,
+    "id": "shell_wyrm",
+    "name": "潮笛の海竜",
+    "side": 96,
+    "motion": "undulate",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 55,
+    "id": "lantern_mole",
+    "name": "灯鼻モグラ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 56,
+    "id": "furnace_armadillo",
+    "name": "炉心の鎧アルマジロ",
+    "side": 96,
+    "motion": "four",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 57,
+    "id": "frost_ermine",
+    "name": "雪襟オコジョ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 58,
+    "id": "frost_owl",
+    "name": "霜羽の大フクロウ",
+    "side": 96,
+    "motion": "fly",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 59,
+    "id": "dawn_swallow",
+    "name": "あけぼのツバメ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 60,
+    "id": "dawn_lion",
+    "name": "暁冠の翼獅子",
+    "side": 96,
+    "motion": "fly",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 61,
+    "id": "wild_はねバチ",
+    "name": "はねバチ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 62,
+    "id": "wild_ドロリン",
+    "name": "ドロリン",
+    "side": 64,
+    "motion": "crawl",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 63,
+    "id": "wild_草むらキノコ",
+    "name": "草むらキノコ",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 64,
+    "id": "wild_トゲまる",
+    "name": "トゲまる",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 65,
+    "id": "wild_森の大ヌシ",
+    "name": "森の大ヌシ",
+    "side": 96,
+    "motion": "four",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 66,
+    "id": "wild_ぬまカエル",
+    "name": "ぬまカエル",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 67,
+    "id": "wild_モヤモヤ",
+    "name": "モヤモヤ",
+    "side": 64,
+    "motion": "float",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 68,
+    "id": "wild_いばらムシ",
+    "name": "いばらムシ",
+    "side": 64,
+    "motion": "legs",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 69,
+    "id": "wild_ミズヘビ",
+    "name": "ミズヘビ",
+    "side": 64,
+    "motion": "undulate",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 70,
+    "id": "wild_沼の女王",
+    "name": "沼の女王",
+    "side": 96,
+    "motion": "float",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 71,
+    "id": "wild_溶岩コウモリ",
+    "name": "溶岩コウモリ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 72,
+    "id": "wild_赤いゴーレム",
+    "name": "赤いゴーレム",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 73,
+    "id": "wild_炎の主",
+    "name": "炎の主",
+    "side": 96,
+    "motion": "float",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 74,
+    "id": "wild_星の番人",
+    "name": "星の番人",
+    "side": 96,
+    "motion": "pair",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 75,
+    "id": "wild_ふぶきのヒツジ",
+    "name": "ふぶきのヒツジ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 76,
+    "id": "wild_氷のキツネ",
+    "name": "氷のキツネ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 77,
+    "id": "wild_スノードロップ",
+    "name": "スノードロップ",
+    "side": 64,
+    "motion": "float",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 78,
+    "id": "wild_つららコウモリ",
+    "name": "つららコウモリ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 79,
+    "id": "wild_雪原の巨人",
+    "name": "雪原の巨人",
+    "side": 96,
+    "motion": "pair",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 80,
+    "id": "wild_深海クラゲ",
+    "name": "深海クラゲ",
+    "side": 64,
+    "motion": "bell",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 81,
+    "id": "wild_サンゴマジン",
+    "name": "サンゴマジン",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 82,
+    "id": "wild_あわスライム",
+    "name": "あわスライム",
+    "side": 64,
+    "motion": "crawl",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 83,
+    "id": "wild_海流ウツボ",
+    "name": "海流ウツボ",
+    "side": 64,
+    "motion": "fish",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 84,
+    "id": "wild_海の王竜",
+    "name": "海の王竜",
+    "side": 96,
+    "motion": "undulate",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 85,
+    "id": "wild_時計ムシ",
+    "name": "時計ムシ",
+    "side": 64,
+    "motion": "legs",
+    "large": false,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 86,
+    "id": "wild_宝箱の精",
+    "name": "宝箱の精",
+    "side": 64,
+    "motion": "legs",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 87,
+    "id": "wild_シロガネの騎士",
+    "name": "シロガネの騎士",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 88,
+    "id": "wild_夜光の番人",
+    "name": "夜光の番人",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 89,
+    "id": "wild_時の大魔王",
+    "name": "時の大魔王",
+    "side": 96,
+    "motion": "float",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 90,
+    "id": "wild_ふわふわウサギ",
+    "name": "ふわふわウサギ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 91,
+    "id": "wild_きりかぶオオカミ",
+    "name": "きりかぶオオカミ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 92,
+    "id": "wild_沼の大蛇",
+    "name": "沼の大蛇",
+    "side": 96,
+    "motion": "crawl",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 93,
+    "id": "wild_ようがんサソリ",
+    "name": "ようがんサソリ",
+    "side": 64,
+    "motion": "legs",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 94,
+    "id": "wild_ひかりのフクロウ",
+    "name": "ひかりのフクロウ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 95,
+    "id": "wild_ほしぞらヘビ",
+    "name": "ほしぞらヘビ",
+    "side": 64,
+    "motion": "crawl",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 96,
+    "id": "wild_氷晶ヒドラ",
+    "name": "氷晶ヒドラ",
+    "side": 96,
+    "motion": "crawl",
+    "large": true,
+    "rarity": "とてもレア"
+  },
+  {
+    "index": 97,
+    "id": "wild_うみへび",
+    "name": "うみへび",
+    "side": 64,
+    "motion": "undulate",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 98,
+    "id": "wild_しろがねバット",
+    "name": "しろがねバット",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 99,
+    "id": "wild_時計仕掛けのヘビ",
+    "name": "時計仕掛けのヘビ",
+    "side": 64,
+    "motion": "crawl",
+    "large": false,
+    "rarity": "めずらしい"
+  },
+  {
+    "index": 100,
+    "id": "wild_木の葉アゲハ",
+    "name": "木の葉アゲハ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 101,
+    "id": "wild_松ぼっくりセンザンコウ",
+    "name": "松ぼっくりセンザンコウ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 102,
+    "id": "wild_琥珀クワガタ",
+    "name": "琥珀クワガタ",
+    "side": 64,
+    "motion": "legs",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 103,
+    "id": "wild_風切りツバメ",
+    "name": "風切りツバメ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 104,
+    "id": "wild_いなずまヤマネコ",
+    "name": "いなずまヤマネコ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 105,
+    "id": "wild_避雷針ヤマアラシ",
+    "name": "避雷針ヤマアラシ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 106,
+    "id": "wild_かがみサギ",
+    "name": "かがみサギ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 107,
+    "id": "wild_月灯ホタル",
+    "name": "月灯ホタル",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 108,
+    "id": "wild_睡蓮ナマズ",
+    "name": "睡蓮ナマズ",
+    "side": 64,
+    "motion": "fish",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 109,
+    "id": "wild_天球ミミズク",
+    "name": "天球ミミズク",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 110,
+    "id": "wild_彗星イタチ",
+    "name": "彗星イタチ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 111,
+    "id": "wild_振り子グモ",
+    "name": "振り子グモ",
+    "side": 64,
+    "motion": "legs",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 112,
+    "id": "wild_たねぼうしウズラ",
+    "name": "たねぼうしウズラ",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 113,
+    "id": "wild_花びらアゲハ",
+    "name": "花びらアゲハ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 114,
+    "id": "wild_ひなぎくコガネ",
+    "name": "ひなぎくコガネ",
+    "side": 64,
+    "motion": "legs",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 115,
+    "id": "wild_巻貝ヤドカリ",
+    "name": "巻貝ヤドカリ",
+    "side": 64,
+    "motion": "legs",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 116,
+    "id": "wild_珊瑚タツノコ",
+    "name": "珊瑚タツノコ",
+    "side": 64,
+    "motion": "fish",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 117,
+    "id": "wild_夕くちばしパフィン",
+    "name": "夕くちばしパフィン",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 118,
+    "id": "wild_紫晶ヤモリ",
+    "name": "紫晶ヤモリ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 119,
+    "id": "wild_炭火ガ",
+    "name": "炭火ガ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 120,
+    "id": "wild_水晶カブト",
+    "name": "水晶カブト",
+    "side": 64,
+    "motion": "legs",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 121,
+    "id": "wild_氷耳ノウサギ",
+    "name": "氷耳ノウサギ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 122,
+    "id": "wild_結晶ツノヤギ",
+    "name": "結晶ツノヤギ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 123,
+    "id": "wild_松ぼっくりライチョウ",
+    "name": "松ぼっくりライチョウ",
+    "side": 64,
+    "motion": "pair",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 124,
+    "id": "wild_雲わたヒツジ",
+    "name": "雲わたヒツジ",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 125,
+    "id": "wild_朝虹トンボ",
+    "name": "朝虹トンボ",
+    "side": 64,
+    "motion": "fly",
+    "large": false,
+    "rarity": "レア"
+  },
+  {
+    "index": 126,
+    "id": "wild_星耳フェネック",
+    "name": "星耳フェネック",
+    "side": 64,
+    "motion": "four",
+    "large": false,
+    "rarity": "レア"
+  }
+]
