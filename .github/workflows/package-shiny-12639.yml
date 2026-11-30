@@ -1,0 +1,77 @@
+name: Package 127 shiny monsters for 1.26.39
+on:
+  push:
+    branches: ['build/shiny-art-12639', 'main']
+    paths:
+      - '.github/workflows/package-shiny-12639.yml'
+      - 'work/shiny-12639/**'
+      - 'releases/1.26.39/SHA256SUMS'
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.ref == 'refs/heads/build/shiny-art-12639' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /404.html
+            /_config.yml
+            /tools/
+            /work/scene-camera-12581/build.py
+            /work/shiny-12639/
+            /releases/1.26.38/launcher-game.html
+            /releases/1.26.38/town-unlocks-1.26.38.js
+            /releases/1.26.38/checked.json
+      - name: Build and verify the actual distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE=dee883d242ca36e625ea3a7f4341e55c99f30c69
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          V=1.26.39
+          R="releases/$V"
+          Z="monster-biyori-$V.zip"
+          D="$RUNNER_TEMP/shiny-release"
+          mkdir -p "$RUNNER_TEMP/base"
+          gh release download v1.26.38 --pattern monster-biyori-1.26.38.zip --dir "$RUNNER_TEMP/base"
+          python3 work/shiny-12639/build.py . "$D" --zip "$RUNNER_TEMP/base/monster-biyori-1.26.38.zip"
+          python3 -m venv "$RUNNER_TEMP/shiny-checks"
+          "$RUNNER_TEMP/shiny-checks/bin/pip" -q install 'playwright==1.52.0'
+          "$RUNNER_TEMP/shiny-checks/bin/python" work/shiny-12639/smoke.py "$D" --zip "$D/$R/$Z"
+          cat "$D/$R/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$R"
+          cp "$D"/{game.html,latest.json,archive.html,404.html,_config.yml} .
+          cp "$D/$R/"*.{html,md,json,js} "$D/$R/SHA256SUMS" "$R/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html 404.html _config.yml "$R/"
+          git commit -m 'Release 1.26.39 with revised shiny sprites for all 127 monsters'
+          git push origin HEAD:refs/heads/build/shiny-art-12639
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release create "v$V" "$D/$R/$Z" --draft --target "$(git rev-parse HEAD)" --title 'もんすたー日和 1.26.39　全127種の色違いを描き直し' --notes-file "$R/CHANGELOG.md"
+          gh release download "v$V" --pattern "$Z" --dir "$RUNNER_TEMP/from-draft"
+          cmp "$D/$R/$Z" "$RUNNER_TEMP/from-draft/$Z"
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Publish the verified ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release view v1.26.39 --repo "$GITHUB_REPOSITORY" --json isDraft,targetCommitish > "$RUNNER_TEMP/shiny-release.json"
+          if test "$(jq -r .isDraft "$RUNNER_TEMP/shiny-release.json")" = true; then
+            test "$(jq -r .targetCommitish "$RUNNER_TEMP/shiny-release.json")" = "$GITHUB_SHA"
+            gh release edit v1.26.39 --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          fi

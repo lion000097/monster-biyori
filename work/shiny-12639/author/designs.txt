@@ -1,0 +1,128 @@
+# index | design note used in review | source swatch=chosen material, abbreviated finish and local value offset in percentage points
+000|セージ色の毛束に青緑の影を入れ、耳の内側は杏色に。|fcf1dc=mint.fur-18 c9aebb=pine.fur-5 7c6689=navy.fur ea959b=coral.skin
+001|青緑の翼と淡い胸を分け、くちばしに蜂蜜色を残した。|fccd3c=jade.plume-8 ce7833=teal.plume 995b35=pine.plume fbf0cb=ivory.fur-2 2c365f=amber.glass+9
+002|薄紫の水面に青みの影。お腹の真珠色と頬の赤みを残した。|74caf8=amethyst.water-4 2169ba=indigo.water fbf9ec=pearl.fur-4 d9adc1=blush.skin c7e9f7=lilac.water
+003|赤銅色の葉毛と栗色の尾。顔のクリーム色を明るく残した。|ccdb4e=copper.leaf 9dad46=ember.fur 3e513f=plum.fur faecc3=ivory.fur-4 a6805a=sand.fur
+004|炎の芯は淡い金、外側は青緑。体毛は蜜色から赤褐色へ。|f73e2e=tide.flame+10 ac101d=navy.flame+3 fcab11=mint.flame+1 fce7a0=honey.flame+2 fca668=copper.fur-6 f3c589=sand.fur
+005|夜青の毛に乳白色の胸。額と尾の星だけに琥珀色を置いた。|e5bdfa=navy.fur-22 795baf=indigo.fur-6 f9e5e1=pearl.fur-3 fce881=amber.ore+3 d2a9a4=blush.skin
+006|霜色の体に桜色の氷片。結晶の面と毛玉の丸みを描き分けた。|fcf1ec=pearl.fur-4 c1c2f3=blush.fur-1 6ab2f5=rose.ore-5 867eb0=plum.fur
+007|苔灰色の岩に琥珀の結晶。顔は明るい砂色で甲羅から分けた。|8e849c=slate.stone 76718c=pine.stone b9a7b5=moss.stone 84d8bf=amber.ore+5 4f9f9d=copper.ore fce0ba=sand.skin+2
+008|雲の巻き毛は薄桃、角の溝は赤銅色。足元に濃い藤影を入れた。|fcece4=blush.fur-9 6784d0=copper.shell-3 a6a2d6=sand.fur 7f639c=plum.fur
+009|種帽子は青灰、芽は若葉色。顔の暖色を帽子の下に残した。|b24e2f=lagoon.wood+2 632a35=navy.wood a7b61e=mint.leaf+3 fbe4b7=sand.skin+2 bfcb21=fern.leaf
+010|葡萄色の風切羽に明るい羽縁。胸の淡色と目の暗部を分けた。|previous
+011|茸の傘は群青、斑点は乳白色。ひだと足は別々の暖色に。|c64b4d=indigo.skin+4 e45851=sky.skin ca8b85=lilac.wood dea193=blush.skin fbe6be=ivory.fur+2 7b314b=navy.skin
+012|雷色の鱗を翡翠色に。腹の黄白と角の銅色を独立させた。|f7be2d=jade.scale-4 d59024=teal.scale 84b2a3=copper.ore+2 f7e6be=ivory.scale e1c197=sand.scale
+013|傘は青緑、傘の縁と触手には藤色の反射を残した。|a469e1=teal.water+6 723bba=tide.water 92cccd=lilac.water+2 f0c7f6=mint.water+3 cfe7db=pearl.water+3
+014|夕雲色の羽を空色に。頬とお腹を淡い桃と生成りに分けた。|f6857b=sky.plume+1 fbd182=ice.plume+3 f4b182=mint.fur fcecd4=ivory.fur-2 81375a=indigo.plume d1b0c7=blush.skin
+015|藤の毛を赤茶と杏色に。耳の月明かりには淡い青磁色を置いた。|a29dd5=copper.fur 6567ac=chestnut.fur f8ecde=ivory.fur-5 e6b058=mint.skin+6 ae8279=teal.skin
+016|彗星の尾は翡翠から青磁へ。星の中心に山吹色の光を残した。|f893d9=jade.flame+2 b44caa=teal.flame 6a1d7f=navy.flame df9679=amber.ore fcedab=honey.ore+3
+017|青磁色のサボテンに山吹色の花。稜線に明るい緑を残した。|b0c343=mint.leaf-4 5b7b4e=teal.leaf de5e54=amber.petal+8 fa9984=marigold.petal+1 f3e477=ivory.ore+2
+018|桃色の鱗に青紫のひれ。ふくらんだお腹は生成りに。|a5d9a4=blush.scale-4 81bf9c=coral.scale-5 d2aeef=sky.water-1 6a637e=indigo.scale f9dbc5=ivory.skin+1
+019|青緑の鱗、銅色の翼膜、淡い金の角で材質を分けた。|9689a6=teal.scale+2 47425e=pine.scale c487bd=copper.skin+2 e3b668=amber.ore+1 d3bcb2=ivory.scale
+020|藍の翅に薄い青磁の迷路模様。胴は赤銅色に。|e48f84=indigo.plume-1 edac9d=sky.plume-2 f8d8c0=mint.plume+1 fbca48=brass.ore-2 623744=copper.fur
+021|青緑のしま模様を腹までつなぎ、くちばしと足は柿色に。|769042=teal.plume bdcc57=jade.plume+2 f99c8f=ember.skin e87e7a=copper.skin fbf0cc=ivory.plume+1
+022|霧のような藤灰色の毛。枝角を古金色、胸毛を白藤に分けた。|cfddb5=lilac.fur-7 bfd7b3=amethyst.fur-4 e0e1bb=pearl.fur-2 d1b5a3=brass.wood+1 785c65=plum.fur
+023|青藍のしまに淡い麦色の毛。鼻先と蹄は深い灰紺に。|25232b=navy.fur+4 665b60=indigo.fur+5 a39290=sky.fur-2 dec9bb=honey.fur-2 f3e5ce=ivory.fur+1
+024|鉄紺の岩に若草色の苔。石の割れ目に冷たい影を残した。|efc697=slate.stone-4 977565=navy.stone+2 8a9141=jade.leaf+4 586539=pine.leaf c2c055=mint.leaf
+025|青い背鱗を赤銅色に。翼膜の青磁色と腹板の象牙色を保った。|6084c7=copper.scale+2 7496d3=ember.scale 87d1bd=mint.skin-3 60a6bd=jade.skin dbc2a6=ivory.scale+1
+026|すみれ色の背と波紋に、白い腹の柔らかな陰影を重ねた。|52acb1=amethyst.water-5 61abac=indigo.water b7e0c0=lilac.water+1 f3edc8=ivory.skin-2 d1bda8=pearl.skin
+027|青い炎の尾と翼を描き分け、羽先の白金色へつないだ。|a52d2b=navy.plume+6 c35a2d=tide.plume+8 eb9144=sky.flame+3 fbc654=ice.flame+3 f9ecaa=honey.flame+2
+028|白藤の花弁と青緑の葉。花の内側に紫の落ち影を入れた。|aa2c66=amethyst.petal+11 f2a5ac=lilac.petal+4 f9bcc8=pearl.petal+4 495631=pine.leaf 5d6f39=jade.leaf+4 f9e6ba=honey.ore
+029|玉虫色の外骨格に、青い下翅と青磁の角の反射を置いた。|1c1c27=navy.ore+2 3e3e5a=teal.shell+6 595570=jade.ore+9 786e88=mint.ore+12 bbb3be=brass.ore+3
+030|銀緑のたてがみに、深い松葉色の背。頬の毛は乳白色に。|b1a6ca=mint.fur-2 857cbc=jade.fur 434089=pine.fur+1 2e2d6b=teal.fur f5e5d7=ivory.fur-2
+031|葡萄色のたてがみと杏色の顔。毛先だけが明るく立つ配色に。|e16d34=berry.fur+1 ec7534=rose.fur fccd59=blush.fur+2 f9df97=ivory.fur c53721=plum.fur
+032|薄藤色の背鱗から灰青の影へ。腹板は淡い麦色に。|bec792=lilac.scale-2 89a179=amethyst.scale-1 4c5b4c=indigo.scale f9e4bd=ivory.scale e7d4aa=sand.scale
+033|青灰の皮膚に杏色の背びれ。腹と指先は淡い砂色で分けた。|becfa4=ice.skin-6 5d6d66=slate.skin+1 84365e=copper.skin+7 ec7d9b=amber.skin+1 f2dbbf=ivory.skin
+034|蜂蜜色の毛を朽葉色に。翅の薄紫と明るい縁を透かした。|f4b243=fern.fur-5 edc28a=moss.fur+2 a5683f=pine.fur b8c0e9=blush.glass+3 d1c2de=pearl.glass+3
+035|緑青の鱗と、銅色が透ける翼膜。喉の反射は温かく。|f99162=jade.scale-1 d39e7d=mint.scale d86455=copper.skin 8f3d47=pine.skin 5b3747=navy.scale
+036|薄い砂金色の冬毛に赤灰色の奥毛。口と脚の境を残した。|fbf1e4=honey.fur-12 cebbc8=sand.fur-3 8c8bb0=chestnut.fur+2 bcb2d2=blush.fur-3 7d769b=plum.fur
+037|淡い杏色の傘に珊瑚色の触手。目は濃い紺、水面は白く。|6caeea=coral.water+2 89ceec=blush.water+2 d8f3fa=ivory.water+2 0d4882=navy.glass d0bef9=honey.water
+038|青紫の結晶を青灰の甲に埋め、顔と脚には暖色を添えた。|8db632=amethyst.ore+1 639129=indigo.ore+3 919556=slate.shell f8ddae=sand.skin+3 a38572=chestnut.skin
+039|黒い翼の重なりを藍緑に開き、背と羽先を鈍い青緑で拾った。|1f1b35=navy.plume+2 4c4469=pine.plume+6 6e6392=teal.plume+5 9588b9=jade.plume+5 b59bdc=mint.plume+2
+040|淡い杏色の毛に藤灰の影。顔の縁、たてがみ、胴の奥毛を分けた。|previous
+041|栗色の尾をくすんだ紫に。頬の象牙色と木の実の金色を残した。|d45a36=orchid.fur+3 8d3129=plum.fur+3 e5b078=brass.wood+2 fadba7=ivory.fur+2 f5cd8a=honey.wood
+042|角は淡い青銅、長い毛は月白。鱗を深い青に沈めた。|eb9a1c=teal.ore+2 fcc941=mint.fur+1 2c4c3a=navy.scale+3 7f6743=indigo.scale fde9af=ivory.fur+1
+043|すみれ色の背と象牙色の腹。太鼓の縁とばちは銅色に。|62b39d=amethyst.skin-2 2d5f65=indigo.skin+1 98b98d=lilac.skin f9deb3=ivory.skin+1 d5a47c=amber.wood 863d32=ember.wood
+044|栗色の大羽と緑青の小羽を重ね、冠羽と胸を淡い金に。|3f3460=chestnut.plume+3 5a497c=copper.plume+5 4b7c98=jade.plume+2 f8ba47=honey.plume+2 f9e1bd=ivory.fur
+045|濃い葡萄色の甲と細い金縁。海緑の脚に淡い反射を置いた。|5f5e85=berry.shell+1 4e4b7c=plum.shell 8dbfa0=mint.scale-3 55a89d=jade.scale e9bf88=honey.ore f9e2b4=ivory.ore+1
+046|九つの尾を青磁と松葉色で重ね、顔まわりに淡い金を残した。|af8eca=jade.fur+1 3b2a64=pine.fur+5 ebdbe2=mint.fur-5 d3bdd4=mint.fur-6 d4ab8a=honey.fur+1
+047|銀青の時計枠、淡い金の砂、赤褐色の脚を分けた。|99633b=slate.ore+4 fdd863=honey.ore+3 f6b942=ice.ore-2 a5aed1=mint.glass+2 6f362e=chestnut.shell+3 e48156=coral.shell
+048|星図を淡い金に残し、背を葡萄色、腹を貝殻色にまとめた。|233a7c=plum.water+3 2f75a7=berry.water+4 519cb1=rose.water+2 e4d3c8=pearl.skin-2 f3e4c2=honey.ore+3
+049|深い青緑の葉鱗に、古金色の枝角と象牙色の腹。|e5d833=jade.leaf-7 adb32e=teal.scale-3 62742f=pine.leaf c29763=brass.wood+2 fae0af=ivory.fur+1
+050|幼体と同じ青緑の葉鱗。大きな角の金と翼の奥の冷たい影を分けた。|cdcd32=jade.leaf-7 a3b030=teal.scale-3 648136=pine.leaf d48830=brass.wood+2 fae0b3=ivory.fur+1 eaa132=honey.ore
+051|薄桃の毛と青緑の鈴花。長い耳の裏は灰紫に落とした。|fce4c2=blush.fur-9 af8172=plum.fur b0a5e8=mint.petal-2 8983b1=jade.petal fcefd7=ivory.fur-2
+052|巻き角を古い青銅色に。羊毛の白と花冠の藤色を分けた。|c1614f=teal.shell+4 864f4c=pine.shell+2 e0b7a1=lilac.fur+1 fcead6=pearl.fur-2 94874d=fern.leaf
+053|赤茶の濡れ毛と淡い腹。抱えたしお玉に青磁の光を残した。|396a83=chestnut.fur+2 6799aa=copper.fur+1 aed0ba=mint.glass+1 f9e5c9=ivory.fur efd5b2=sand.fur
+054|藤青の鱗、金茶のひれ、白い腹板。ひれの付け根に赤銅の影を。|336d7e=indigo.scale+3 8fcabe=sky.scale-2 874145=copper.skin+3 ed9383=amber.skin+3 f3d0b6=ivory.scale
+055|藍灰色の短い毛と、爪の古い象牙色。鼻先だけを明るい蜜色に。|c86053=indigo.fur+2 9f4647=navy.fur+2 ee8668=slate.fur ebac76=ivory.shell+1 fbdea3=honey.flame+3
+056|鉄紺の鎧板は稜線に淡い銀を入れ、炉心を緑青色に光らせた。|87616a=navy.shell+2 b6867f=slate.ore+1 cda190=pearl.ore+1 f5bf50=mint.flame+3 efa935=jade.flame+1
+057|耳と尾を淡い灰桜に、襟毛を深い青緑から青磁へ。|faece4=blush.fur-7 af93ab=plum.fur+1 606ac9=teal.fur+4 4c4da5=pine.fur+3 c3b5cf=pearl.fur-2
+058|羽を砂金色と薄い灰青に分け、雨覆の下を褐色で締めた。|ac94d7=honey.plume e6d4ea=ivory.plume-2 665591=chestnut.plume+3 a2b7e5=ice.plume-3 d8bccf=sand.plume
+059|青磁の翼に淡い金の胸。長い尾羽の内側は藍緑を残した。|f78798=jade.plume-2 ac4d65=teal.plume+2 f6b673=amber.plume+1 fcd492=honey.plume+2 fdebd3=ivory.plume
+060|翼獅子のたてがみは青藍、翼は銀青。胸のぬくもりを淡い麦色に。|c6524a=indigo.fur+3 de6356=sky.fur+1 f9d6a7=ice.plume-3 daaa88=slate.plume+1 f9c25e=honey.fur
+061|青緑の腹節と褐色の毛。翅の薄い桃色と暗い翅脈を残した。|f9ae2a=jade.shell+1 7c442a=chestnut.fur+1 66342a=pine.shell c3bce4=blush.glass+4 bfb1d0=pearl.glass+3
+062|青味のある鉄泥に、盛り上がった縁の青磁色と底の灰紺を置いた。|4d1f25=navy.water+2 8e433b=pine.water+6 bc6253=teal.water+8 d5735d=jade.water+6 e99d80=mint.water+5
+063|青緑の苔が付いた赤紫の傘。木質の軸とひだは温かい砂色に。|a7ac2f=jade.leaf 596126=pine.leaf a58362=rose.wood 5b4139=plum.wood+4 e4cc9c=sand.wood+2
+064|青紫がかったサボテンに杏色の花。細い棘には薄い象牙色を残した。|b0ba48=amethyst.leaf-3 45572e=indigo.leaf+2 d12c4d=amber.petal+12 a62741=copper.petal+8 c1804f=ivory.ore+3
+065|青磁の枝葉と灰青の背。厚い胸毛を栗色から蜂蜜色へつないだ。|6d6c2c=jade.leaf+3 adaf51=mint.leaf ac8d79=sky.fur-1 8e6a59=indigo.fur+3 c78850=copper.fur f9e0b7=honey.fur
+066|背は青緑のまだら、のどは淡い杏色。後ろ脚の底に群青の影を。|8e8839=teal.skin+2 b7b03b=jade.skin 514f3b=pine.skin cea995=blush.skin+1 fbddb1=ivory.skin
+067|煙の芯は青緑、ほどける端は青磁。目の白い光を浮かせた。|682ea1=teal.flame+7 7a3ab9=jade.flame+7 b877f4=mint.flame+3 f1d3f0=ivory.glass+3
+068|藍の甲に緑青の蔓。鋏の節と先端は栗色から赤銅に。|4f3752=navy.shell+3 6a872d=jade.leaf+3 324c24=pine.leaf 871f37=copper.ore+8 a22140=ember.ore+8 c9c35b=mint.leaf
+069|藤青の背と青磁の水ひれ。腹は波の反射より一段柔らかく。|203a83=indigo.scale+4 2d50a9=amethyst.scale+3 338fab=jade.water+2 80e9cf=mint.water+1 d2c9c5=pearl.scale
+070|青藍の背に淡い銅色の葉冠。胸の模様を麦色で拾った。|21634f=navy.scale+3 375230=indigo.scale+3 747443=plum.leaf+3 f0d351=copper.leaf+1 f1cbb7=honey.scale
+071|暗い翼骨に青炎の翼膜。明るい縁を冷たい水色に。|37223d=plum.fur+2 8f677c=slate.fur+2 9e2140=navy.skin+7 ef6921=tide.flame+7 f7b413=mint.flame+4
+072|玄武岩の塊に青磁色の割れ目。岩の上面に錆色の反射を残した。|44172f=navy.stone+1 d23c4d=slate.stone-1 ef5e63=copper.stone-1 f7c23b=mint.flame+6 fbee68=ice.flame+3
+073|濃い藍の外殻に青緑の炎、火の芯に淡い蜜色を残した。|4e2f45=navy.stone+2 912a30=indigo.stone+2 f43221=tide.flame+10 fb7018=teal.flame+8 fcd723=mint.flame+2 fcf3a0=honey.flame+2
+074|星図を古金色に、ローブを深い青緑に。肩と裾の影を分けた。|2b1e59=pine.cloth+4 4c4dc6=teal.cloth+5 6e64b4=jade.cloth+2 a76d3d=brass.ore+1 faeb9a=honey.ore+3
+075|桃白の羊毛に灰紫の毛影。巻き角を古い銅色で縁取った。|f3ebe9=blush.fur-8 bab6d6=lilac.fur-4 8685b4=plum.fur+2 29659c=copper.shell+7 86d7eb=honey.shell+1
+076|銀灰の毛皮にすみれ色の氷。尾の光る稜線は薄藤に。|f5f0f0=pearl.fur-4 8599d5=slate.fur+1 98ade2=ice.fur-2 32b2d0=amethyst.ore+3 7ae5e5=lilac.ore+2
+077|薄い青磁の傘と松葉色の脚。丸い雪粒の光を白く残した。|f4f3f3=mint.water-9 b7c9ed=mint.water-4 5165ad=teal.water+4 3a426f=pine.water+2
+078|淡い銅紫の翼膜に青緑の氷柱。胸の白を翼から浮かせた。|7f87c4=plum.skin+4 375bb5=teal.ore+5 77d4f6=mint.ore+2 bcc1e5=blush.skin-1 b27dc3=coral.skin
+079|硬い拳は金琥珀、雪毛は灰青。甲と毛の間に濃い藍を残した。|59dade=amber.ore+1 31bfd0=copper.ore+2 f3f1f5=pearl.fur-4 4d6299=navy.fur+4 d0d0ea=ice.fur-2
+080|深緑の傘に杏色の発光点。触手の折り返しには青い影を残した。|2f3ba3=pine.water+5 4e39a2=teal.water+6 7c4eb5=jade.water+4 c4bff3=mint.water f19ede=coral.flame+1
+081|藤色の珊瑚を古い青銅色の岩へ。枝先に青白い照りを置いた。|95394e=amethyst.ore+6 f59180=lilac.ore+2 f2bc8d=ice.ore+2 675e7e=pine.stone+2 998fa1=slate.stone
+082|淡い蜂蜜色の泡と、赤銅色の液面。泡ごとの白い反射を残した。|09477b=chestnut.water+5 11689b=copper.water+4 169dc6=amber.water+4 26b0d5=honey.water+4 eaecf7=ivory.water+3
+083|鰭は淡い珊瑚色、胴は暗い青緑。腹側に冷たい銀を入れた。|1b527a=pine.scale+3 447f87=teal.scale 80ad62=copper.skin+1 bfd84f=coral.skin+1 e0ea53=blush.skin+3 cfd8c6=pearl.scale
+084|青い王竜を深い葡萄色に。額や冠の金、翼膜の薄桃を分けた。|27376e=plum.scale+4 4d96b5=rose.skin+3 61c3c1=blush.skin-2 a3794f=amber.ore ebc97c=honey.ore+2 f4ecd6=ivory.fur
+085|時計の歯車は銀青、丸い文字盤は古い象牙色。脚に濃い銅影を。|653e25=navy.ore+3 9f662e=slate.ore+3 e3a643=ice.ore+2 b5a17e=brass.ore f2dfb3=ivory.ore+2
+086|深い青緑の箱板に古金の金具。舌と口内は別の赤で拾った。|89552c=teal.wood+3 51282a=pine.wood+3 e8b451=brass.ore+1 f5ca60=honey.ore+2 e78865=coral.skin+3
+087|赤銅色の鎧に青緑の房と盾。面頬のすき間に紺の暗部を残した。|c2bebc=copper.ore-4 383244=chestnut.ore+3 4060bd=teal.cloth+3 23275b=pine.cloth+3 ddbd8c=brass.ore+2
+088|深い青の外套と銀青の灯具。灯りは淡い杏色に。|502e58=navy.cloth+3 875b73=indigo.cloth+3 956231=slate.ore+2 774731=teal.ore+4 fce673=honey.flame+3 fcd44b=amber.flame+3
+089|深い臙脂のローブと淡い銀の装飾。杖の文字盤は金色に。|3e294e=plum.cloth+2 665377=berry.cloth+2 a2728f=rose.cloth+1 a66e3c=slate.ore+4 f0be69=opal.ore+2 f7e4c3=honey.ore+2
+090|青灰色の短い毛と銀白の腹毛。耳の裏だけをくすんだ桃色に。|d69d85=sky.fur-5 f4d8be=ice.fur-3 765151=indigo.fur+4 ce8277=blush.skin+2 503539=navy.fur
+091|銀灰色の樹皮に赤銅色の葉。のどと耳に淡い砂色を残した。|9b6753=slate.wood+3 a67056=ice.fur-2 92a232=copper.leaf+3 667931=chestnut.leaf+3 bbc638=amber.leaf efdeb5=ivory.fur
+092|濃い藍の鱗を青磁の縁で起こし、腹板の銀灰を分けた。|414a42=navy.scale+1 5b6142=indigo.scale+3 a1a73d=teal.scale+4 e4df76=mint.scale+3 ae9468=pearl.scale
+093|鉄紫の甲の切れ目を青緑で光らせ、鋏の先は青磁色に。|6a4560=indigo.shell+3 810d25=navy.shell+6 ca672e=teal.flame+5 d87740=jade.flame+5 f5aa24=mint.flame+5
+094|青灰の重なり羽と白い顔。金の飾り羽を青磁色に変えた。|f8f0ea=pearl.plume-5 ceb1b2=ice.plume-3 ac7441=teal.plume+4 f5c24a=jade.plume+3 f9d983=mint.plume+2
+095|暗緑の星空に小さな金星。腹板は灰藤色の段を残した。|2e2779=pine.scale+4 211e56=teal.scale+1 a79ccb=lilac.scale-2 736c9a=ash.scale+2 efb94d=honey.ore+3 e1d0cc=ivory.scale
+096|氷晶を赤紫の石英色に。三本の首と腹板は明るい貝殻色へ。|223697=plum.scale+5 151e64=indigo.scale+4 86d6f7=rose.ore+1 b9e5f8=blush.ore+2 d2c9d7=pearl.scale-2
+097|深い葡萄色の胴と青灰のひれ。腹には淡い桃白を残した。|1f3f6f=plum.scale+3 4bacbe=indigo.skin+2 80dbd2=sky.skin+1 bae9d6=ice.skin+1 dad6be=blush.scale+1
+098|薄い杏色の翼膜を銅紫の翼骨で支え、胸毛は真珠色に。|9596b0=copper.skin+1 cacbd3=pearl.fur-3 726d8f=plum.skin+1 d98a9a=rose.skin+2 babac8=sand.skin
+099|青銅の節に銀の歯車。首裏の暗い色で節のつながりを残した。|633e36=pine.ore+4 855b3f=teal.ore+4 cfa156=slate.ore+3 efce77=ice.ore+3 4f3434=navy.ore+2
+100|翅を秋の赤銅色に、模様は薄い麦色に。縁と胴は深い葡萄色。|a1b648=copper.leaf+2 95b045=coral.leaf+2 e0e06d=honey.leaf+3 5f5e35=plum.leaf+2 836349=chestnut.fur
+101|松かさ状の鱗を鉄青に、顔と足を褐色に。鱗の端は淡い灰青。|b98458=slate.shell+2 8d543b=navy.shell+3 f2c37e=ice.shell+1 d7a273=copper.skin 94873b=jade.leaf
+102|黒紫の甲に青緑の大顎。先端の琥珀は冷たい青磁の光に。|512c3f=plum.shell+2 415157=indigo.shell+2 79947b=sky.ore f28f19=jade.ore+4 fcc844=mint.ore+3
+103|青い風切羽を深い緑青に。のどと長い尾羽は蜜色で縁取った。|323973=pine.plume+4 546bae=teal.plume+4 475691=jade.plume+1 eec054=amber.plume+2 fbebb9=ivory.plume
+104|灰青の毛並みに濃い藍の縞。目と頬の反射を明るく残した。|c19573=sky.fur-4 866255=indigo.fur+2 f2ab56=ice.fur-4 34191e=navy.fur+2 fde5ba=ivory.fur+1 b6cbb1=mint.glass
+105|針は銀青と青磁、根元は群青。毛の赤みと針の金属光を分けた。|d68a40=teal.ore+5 fde178=mint.ore+2 71392d=navy.ore+3 786392=copper.fur+2 52324f=plum.fur+1
+106|青磁がかった白羽と緑青の模様。脚とくちばしは濃い松葉色。|e8dbcc=mint.plume-6 9895b4=ice.plume-2 646ca9=teal.plume+4 4d4460=pine.plume+1 674e60=chestnut.skin
+107|褐色の胴と銀青の薄翅。腹の灯火だけを桃色に光らせた。|5b3a59=chestnut.shell+4 c3a7df=ice.glass+1 eedfd0=pearl.glass+1 817a30=berry.flame+4 e8de2c=blush.flame+3
+108|青緑のぬめりと銀白の口ひげ。背の睡蓮を淡い杏色に。|775d88=teal.water+2 6f5377=pine.water+3 cfa1b8=ice.skin-2 f2b6c2=blush.petal+2 f080a7=amber.petal+2 909c5e=jade.leaf
+109|青緑の翼に銀青の天球飾り。顔盤には淡い蜂蜜色を残した。|4f3f6d=pine.plume+4 635487=teal.plume+4 b67145=slate.ore+3 f6bd61=ice.ore+1 f8daaa=honey.plume+1
+110|緑青から白磁へ移る毛並みに、彗星の光を淡い杏色で添えた。|8592dd=jade.fur+1 afb3e7=mint.fur-2 eaddd4=pearl.fur-2 9b3b6f=copper.flame+7 edaec9=amber.flame+2
+111|濃い鉄紺の脚には銀の継ぎ目。重りは古金色の丸みを残した。|341619=navy.ore+3 894c31=teal.ore+3 dc933e=slate.ore+3 f8cb5e=ice.ore+2 e2b456=brass.ore+2
+112|松葉色の羽と淡い麦色の胸。種帽子と羽縁を青磁色に。|7e4433=pine.plume+3 b7784d=jade.plume+3 5c2a1e=teal.plume+1 f6cd71=mint.plume-2 feefc2=honey.fur-2
+113|花弁のような翅は薄藤、濃い模様は葡萄色。翅端に淡い青灰を。|d5678f=amethyst.petal+2 e7819d=lilac.petal+1 f9c7be=ice.petal-1 fbc5a6=pearl.petal-1 fef2de=ivory.petal
+114|紺青の甲に古金の筋。頭上のひなぎくを淡い桜色に。|3f654e=navy.shell+5 5a7b4e=indigo.shell+3 c88c44=brass.ore+2 f1c46c=honey.ore+2 fbebd3=blush.petal-8
+115|藤青の巻貝と青緑の脚。殻の巻きの溝を濃い藍に。|b0c379=amethyst.shell c9ca82=lilac.shell 848f5b=indigo.shell f48c51=jade.scale+2 f4763d=teal.scale+3 ead995=pearl.shell+1
+116|藤色の体に、若い海藻のような青緑のひれ。腹は生成り。|47a6af=amethyst.scale+2 6dbcb9=lilac.scale-1 822a31=pine.skin+4 eda497=jade.skin+1 fcb6a4=mint.skin+2 faedcb=ivory.scale
+117|深い松葉色の背と白い胸。夕色のくちばしは金と赤銅を分けた。|5e4b7b=teal.plume+2 463759=pine.plume+2 e2c0bd=pearl.plume-1 fceee1=ivory.plume c75c39=copper.shell+3 ce7e47=amber.shell+3
+118|青緑の体に温かい琥珀の結晶。脚の下に濃い藍の影を残した。|8b6ec4=teal.scale+3 c79cdf=jade.scale-1 ec98d8=amber.ore+1 ecb7dd=honey.ore+1 fcdcca=ivory.scale
+119|濃紺の翅に青磁色の炎紋。ふわりとした襟毛は温かい金色に。|733f46=indigo.plume+3 704054=navy.plume+1 fa7c22=teal.flame+5 f7a736=jade.flame+3 fdeac1=honey.fur+1
+120|緑青の黒い甲に、薄紫の水晶。結晶の各面に冷たい反射を置いた。|7f6a7a=teal.shell+3 3f2c39=pine.shell+2 937885=slate.shell fad5ab=lilac.ore eab8a5=amethyst.ore+2 fee4c8=pearl.ore+2
+121|薄い砂色の冬毛に青磁の氷耳。目の周りと脚に褐色の奥毛を。|f0eaed=sand.fur-9 e8e4ef=ivory.fur-5 9194ca=jade.ore+2 3e3a62=pine.fur+2 c4c4e8=mint.ore-1
+122|灰青の長い毛と金琥珀の角。毛束の下に深い群青を残した。|f3e1d9=ice.fur-7 dbbfc3=sky.fur-4 a38594=slate.fur+1 95a5de=amber.ore+2 61649d=copper.ore+4
+123|栗色の重なり羽に青銅の冠。胸には白い粒模様を残した。|78a079=copper.plume+2 526859=chestnut.plume+2 37322b=plum.plume+1 d39f81=brass.plume e2d3b4=ivory.plume+1
+124|青磁色の雲毛と銅紫の巻き角。ふくらみの奥を緑灰色に。|fdeed3=mint.fur-10 ebcec4=mint.fur-5 d6b8d2=slate.fur+1 e3a857=plum.shell+2 f9d692=blush.shell
+125|淡い青磁の薄翅に薄藤の反射。胴は銅色、翅脈には藍緑を。|e7a6b3=mint.glass+2 e49683=jade.glass+4 e496c1=lilac.glass+2 f6c79f=ice.glass+1 481a1a=chestnut.shell+3
+126|耳星は蜂蜜色、体は淡い銀青。耳裏と尾の奥はくすんだ紫に。|fccd84=sky.fur-9 f0bd8b=ice.fur-8 ed8477=plum.skin+2 fde8bf=honey.fur+1 fce9d0=pearl.fur-4
