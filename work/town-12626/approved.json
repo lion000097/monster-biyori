@@ -1,0 +1,37 @@
+{
+  "webSHA256": "9852dc8423fd1b2477f378a48cb36dfdccccfe1159a492f40f3c40650e063d54",
+  "unpackedLauncherSHA256": "561f3e661bf480ed49974b35a0de5337b4f192bcd96e789fb9246b178a67b4ce",
+  "launcherSHA256": "800b76e55efd1a4ea25dcbcba1cc60c643f42b0d9c74d8e52e86c46d4645eda8",
+  "version": "1.26.26",
+  "baseVersion": "1.26.25",
+  "baseCommit": "fdc1e09decb5fb5bf1311e534c07fc9af11de5c4",
+  "launcherBytes": 4190975,
+  "originalPNGs": 48,
+  "approvedIDs": [
+    "teaRoom",
+    "postcards",
+    "starLine",
+    "toolRack",
+    "spiritChime",
+    "butterflyPool",
+    "ranchMemorial"
+  ],
+  "retiredIDs": [
+    "menuWindow",
+    "fossilSand",
+    "sunChair",
+    "lanternLine"
+  ],
+  "toolRackFootprint": [
+    2,
+    1
+  ],
+  "poolFootprint": [
+    1,
+    1
+  ],
+  "poolRimPixels": [
+    46,
+    29
+  ]
+}

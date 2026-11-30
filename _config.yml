@@ -449,3 +449,7 @@ exclude:
   - "releases/1.9.7/game.html"
   - "releases/1.9.8/game.html"
   - "releases/1.9.9/game.html"
+  - "releases/1.26.19/game.html"
+  - "releases/1.26.19/launcher-game.html"
+  - "releases/1.26.20/game.html"
+  - "releases/1.26.20/launcher-game.html"
