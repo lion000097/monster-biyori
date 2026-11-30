@@ -1,0 +1,73 @@
+name: Package facility paving 1.26.25
+on:
+  push:
+    branches: ['build/facility-roads-12625', 'main']
+    paths:
+      - '.github/workflows/package-facility-roads-12625.yml'
+      - 'work/facility-roads-12625/**'
+      - 'releases/1.26.25/SHA256SUMS'
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.ref == 'refs/heads/build/facility-roads-12625' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /tools/
+            /work/scene-camera-12581/build.py
+            /work/facility-roads-12625/
+            /releases/1.26.24/launcher-game.html
+      - name: Build and inspect the final ZIP once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE=5bdb9e1eeec35eb0baf196fcac407f5f15b4a5d4
+          R=releases/1.26.25
+          Z=monster-biyori-1.26.25.zip
+          D="$RUNNER_TEMP/facility-roads-release"
+          PREVIOUS="$RUNNER_TEMP/base/monster-biyori-1.26.24.zip"
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release download v1.26.24 --pattern monster-biyori-1.26.24.zip --dir "$RUNNER_TEMP/base"
+          python3 work/facility-roads-12625/build.py . "$D" --zip "$PREVIOUS"
+          python3 work/facility-roads-12625/verify_layout.py "$PREVIOUS" "$D/$R"
+          python3 tools/release_preflight.py --root "$D"
+          mkdir -p "$R"
+          (cd "$D/$R" && sha256sum "$Z" game.html launcher-game.html) > "$R/SHA256SUMS"
+          cat "$R/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
+          cp "$D"/{game.html,latest.json,archive.html} .
+          cp "$D/$R/"*.{html,md} "$R/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html "$R/"
+          git commit -m 'Release 1.26.25 with roads under facility grounds'
+          git push origin HEAD:refs/heads/build/facility-roads-12625
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release create v1.26.25 "$D/$R/$Z" --draft --target "$(git rev-parse HEAD)" --title 'もんすたー日和 1.26.25　施設の足元を道で飾れる' --notes-file "$R/CHANGELOG.md"
+          gh release download v1.26.25 --pattern "$Z" --dir "$RUNNER_TEMP/from-draft"
+          cmp "$D/$R/$Z" "$RUNNER_TEMP/from-draft/$Z"
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Publish the verified draft asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          test "$GITHUB_SHA" = "$main"
+          if [ "$(gh release view v1.26.25 --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true ]; then
+            target=$(gh release view v1.26.25 --repo "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish)
+            test "$target" = "$main"
+            gh release edit v1.26.25 --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          fi
