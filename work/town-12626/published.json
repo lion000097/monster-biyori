@@ -1,0 +1,114 @@
+{
+  "version": "1.26.26",
+  "release_commit": "ac55fec6dbf981f63aac884eb8585db842c53418",
+  "zip_full_inspections": 1,
+  "zip_entries": 554,
+  "zip_sha256": "d164841321e8a620983bcc688d739ec70b398d48c8b7856ee6cb6eed1d752adb",
+  "downloads": {
+    "browser": {
+      "url": "https://lion000097.github.io/monster-biyori/game.html",
+      "bytes": 43173672,
+      "sha256": "9852dc8423fd1b2477f378a48cb36dfdccccfe1159a492f40f3c40650e063d54"
+    },
+    "versionedBrowser": {
+      "url": "https://lion000097.github.io/monster-biyori/releases/1.26.26/game.html",
+      "bytes": 43173672,
+      "sha256": "9852dc8423fd1b2477f378a48cb36dfdccccfe1159a492f40f3c40650e063d54"
+    },
+    "launcher": {
+      "url": "https://lion000097.github.io/monster-biyori/releases/1.26.26/launcher-game.html",
+      "bytes": 4190975,
+      "sha256": "800b76e55efd1a4ea25dcbcba1cc60c643f42b0d9c74d8e52e86c46d4645eda8"
+    },
+    "zip": {
+      "url": "https://github.com/lion000097/monster-biyori/releases/download/v1.26.26/monster-biyori-1.26.26.zip",
+      "bytes": 44959599,
+      "sha256": "d164841321e8a620983bcc688d739ec70b398d48c8b7856ee6cb6eed1d752adb",
+      "releaseAssetId": 811052248,
+      "verifiedAtJST": "2026-11-30T13:11:34+09:00"
+    }
+  },
+  "launcher_manifest": {
+    "version": "1.26.26",
+    "min_launcher_version": "1.1.0",
+    "html_url": "https://lion000097.github.io/monster-biyori/releases/1.26.26/launcher-game.html",
+    "sha256": "800b76e55efd1a4ea25dcbcba1cc60c643f42b0d9c74d8e52e86c46d4645eda8"
+  },
+  "download_archive": "https://lion000097.github.io/monster-biyori/archive.html",
+  "public_runtime": {
+    "browser": {
+      "title": "もんすたー日和 Ver.1.26.26 | まもの牧場シミュレーション",
+      "source": "https://lion000097.github.io/monster-biyori/game.html",
+      "offline": false,
+      "mapCanvas": true,
+      "remainingApprovedTypes": 7,
+      "removedTypesAbsent": 4,
+      "refundAfterReload": 1065,
+      "pageErrors": 0
+    },
+    "launcher": {
+      "title": "もんすたー日和 Ver.1.26.26 | まもの牧場シミュレーション",
+      "source": "https://lion000097.github.io/monster-biyori/releases/1.26.26/launcher-game.html",
+      "offline": true,
+      "mapCanvas": true,
+      "remainingApprovedTypes": 7,
+      "removedTypesAbsent": 4,
+      "refundAfterReload": 1065,
+      "pageErrors": 0
+    }
+  },
+  "hashes_verified_at_jst": "2026-11-30T13:13:44+09:00",
+  "runtime_verified_at_jst": "2026-11-30T13:14:07+09:00",
+  "gameplay_checks": {
+    "browser": {
+      "approvedFrameMatches": 48,
+      "menuFacings": 28,
+      "entranceVisits": 16,
+      "underlayFacings": 8,
+      "reloadCoinsReturnedOnce": 1065,
+      "browserSHA256": "9852dc8423fd1b2477f378a48cb36dfdccccfe1159a492f40f3c40650e063d54",
+      "launcherSHA256": "800b76e55efd1a4ea25dcbcba1cc60c643f42b0d9c74d8e52e86c46d4645eda8"
+    },
+    "launcher": {
+      "launcherFileBytes": 4190975,
+      "catalogueFacingMatches": 28,
+      "phasedFramesMatch": 48,
+      "mapPainted": true,
+      "saveLoadedAndResaved": true,
+      "edition": "published update HTML, offline with the official decoder"
+    }
+  },
+  "historyLinks": {
+    "historicalPaths": {
+      "releases/1.26.19/game.html": {
+        "status": 404,
+        "downloadURL": "https://github.com/lion000097/monster-biyori/releases/download/v1.26.19/monster-biyori-1.26.19.zip"
+      },
+      "releases/1.26.19/launcher-game.html": {
+        "status": 404,
+        "downloadURL": "https://github.com/lion000097/monster-biyori/releases/download/v1.26.19/monster-biyori-1.26.19.zip"
+      },
+      "releases/1.26.20/game.html": {
+        "status": 404,
+        "downloadURL": "https://github.com/lion000097/monster-biyori/releases/download/v1.26.20/monster-biyori-1.26.20.zip"
+      },
+      "releases/1.26.20/launcher-game.html": {
+        "status": 404,
+        "downloadURL": "https://github.com/lion000097/monster-biyori/releases/download/v1.26.20/monster-biyori-1.26.20.zip"
+      },
+      "releases/1.26.21/game.html": {
+        "status": 200,
+        "gitBlob": "ebec22f0bf71e27e35e3e6f3eff98d62dc56e837",
+        "bytes": 42248421
+      },
+      "releases/1.26.21/launcher-game.html": {
+        "status": 200,
+        "gitBlob": "fe2c247e7c3d5dbf1cb4d0dc1611a2fa6505fde0",
+        "bytes": 3998087
+      }
+    },
+    "pagesRun": "https://github.com/lion000097/monster-biyori/actions/runs/46351492570",
+    "pagesArtifactCompressedBytes": 593709660
+  },
+  "public_zip_reopened": false
+}
