@@ -62,6 +62,7 @@ def examine(engine,pw,path,launcher):
     with tempfile.TemporaryDirectory() as d:
         p=Path(d)/'game.html';p.write_text(data.replace(marker,code+'\n'+marker))
         ctx,page,errors=context(engine,pw,p,0,mobile=launcher)
+        page.wait_for_function("typeof window.qaRooms12652 === \function",timeout=60000)
         print(path.name,page.evaluate('()=>window.qaRooms12652()'),flush=True)
         assert not errors,errors
         ctx.close()
