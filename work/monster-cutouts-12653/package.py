@@ -1,7 +1,6 @@
-"""Package the two reviewed 1.26.52 editions against the verified 1.26.51 ZIP."""
+"""Package the two reviewed 1.26.53 editions against the verified 1.26.52 ZIP."""
 import argparse
 import copy
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -11,19 +10,19 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from build import OLD, VERSION, sha
 
 NOTES = {
-    "CHANGELOG.md": """# もんすたー日和 1.26.52
+    "CHANGELOG.md": """# もんすたー日和 1.26.53
 
 街にいる花びらアゲハ、炭火ガ、振り子グモ、紫晶ヤモリ、たねぼうしウズラ、水晶カブト、時計仕掛けのヘビ、スイカモ、キリシカの輪郭に残っていた背景色を透過しました。通常色・色違いの4方向に反映されます。
 
 モンスターを選ぶと、足元に小さな印が出ます。
 """,
-    "TESTING.md": """# 1.26.52 動作確認
+    "TESTING.md": """# 1.26.53 動作確認
 
-ブラウザ版と展開したオフラインのランチャー版で、127種×通常色・色違い×4方向×3コマの3,048枚をそれぞれ照合。透明にした箇所以外の画素、図鑑の各絵を元版と比較した。全種・両色で選択・解除の508通りを確認。スマートフォン幅、1.26.51のセーブ読込・再保存を確認した。
+ブラウザ版と展開したオフラインのランチャー版で、127種×通常色・色違い×4方向×3コマの3,048枚をそれぞれ照合。透明にした箇所以外の画素、図鑑の各絵を元版と比較した。全種・両色で選択・解除の508通りを確認。スマートフォン幅、1.26.52のセーブ読込・再保存を確認した。
 """,
-    "PROGRESS.md": """# 1.26.52 モンスターの切り抜き
+    "PROGRESS.md": """# 1.26.53 モンスターの切り抜き
 
-対象は本編1.26.51に対する街マップの表示修正。ソースと再現手順は work/monster-cutouts-12652。基準は bbf8042a147e2276080b471c65388dba050aacea。花びらアゲハを含む9種の輪郭と全127種の選択表示を修正。検査結果は TESTING.md。確認版の正式公開は別途。
+対象は本編1.26.52に対する街マップの表示修正。ソースと再現手順は work/monster-cutouts-12653。基準は c57f81e21c7e3da3d61558a0d5b15bf2d9df0e25。花びらアゲハを含む9種の輪郭と全127種の選択表示を修正。検査結果は TESTING.md。確認版の正式公開は別途。
 """,
 }
 

@@ -12,7 +12,7 @@ import sys
 from masks import make_masks
 
 HERE = Path(__file__).resolve().parent
-OLD, VERSION = "1.26.51", "1.26.52"
+OLD, VERSION = "1.26.52", "1.26.53"
 PREFIX = b"globalThis.biyoriTownArt35="
 
 
@@ -54,7 +54,7 @@ def edition(raw, mask_js, compact):
         change(end,end+"\n    if (asset === townMotionAsset(monster)) clearTownMatte(SPECIES[monster.kind]?.id, asset.indices, 1, 0);")
         change("  const fringe=insectContour100[SPECIES[monster.kind]?.id],data=asset.indices;\n","")
         change("      if(fringe?.includes(asset.normal[index])&&(i%side===0||i%side===side-1||i<side||i>=area-side||\n         !data[start+i-1]||!data[start+i+1]||!data[start+i-side]||!data[start+i+side]))continue;\n","")
-    change("別のタブを開いている間の進行に対応", "街のモンスターの切り抜きと選択表示を修正")
+    change("屋根付き施設の入室表示とプレイ時間の計測", "街のモンスターの切り抜きと選択表示を修正")
     versions = list(re.finditer(re.escape(OLD.encode()), raw))
     if len(versions) != 3:
         raise ValueError("Unexpected baseline version markers")

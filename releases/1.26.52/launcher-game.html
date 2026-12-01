@@ -27393,7 +27393,7 @@ async function hash35(bytes){
  const result=await crypto.subtle.digest('SHA-256',bytes);
  return Array.from(new Uint8Array(result),x=>x.toString(16).padStart(2,'0')).join('');
 }
-async function valid35(s){return typeof s==='string'&&s.length&&await hash35(encoder.encode(s))==='9da40e8cedf9ab166c0fc818fe41f32e499d455c9f4db1cf35b44f64ed1a2523'}
+async function valid35(s){return typeof s==='string'&&s.length&&await hash35(encoder.encode(s))==='100c40130a23e3f49ccc9a23a30f81ebb523a1a2d6a640227c39619d02bb3cec'}
 const decode35=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let html;
 try{
@@ -27419,7 +27419,7 @@ try{
  const chunks=ops.map(op=>Array.isArray(op)?base.subarray(op[0],op[1]):decode35(op));
  const joined=new Uint8Array(chunks.reduce((n,part)=>n+part.length,0));
  let pos=0;for(const chunk of chunks){joined.set(chunk,pos);pos+=chunk.length}
- if(await hash35(joined)!=='d02d70f87ed8bb4c1ce0619c4cfabd1ad6b6661d3b4211fbc043608ce2044098')throw Error();
+ if(await hash35(joined)!=='16766abd036747f740072b35a09608a079cca3adc09a25d476481e2501a97bf0')throw Error();
  html=text.decode(joined);
 }catch{document.body.textContent='建物データを開けませんでした。通信できる状態で開き直すか、配布ZIPを展開して game.html を開いてね。';return}
 
