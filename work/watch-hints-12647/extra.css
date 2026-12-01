@@ -1,0 +1,7 @@
+<style id="observation-placement12647">
+#monsterWatch12647{font-size:12px;margin:.3em 0 0;color:#254936;font-weight:700;line-height:1.45}
+#stopWatch12647{display:none}
+@media(max-width:780px), (max-width:960px) and (hover:none) and (pointer:coarse){
+ #stopWatch12647:not([hidden]){display:inline-block;min-height:36px;margin:0 2px;padding:2px 6px;touch-action:manipulation}
+}
+</style>

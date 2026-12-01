@@ -1,0 +1,84 @@
+name: Release observation and placement hints 1.26.47
+on:
+  push:
+    branches: ['build/watch-hints-12647', 'main']
+    paths:
+      - '.github/workflows/package-watch-hints-12647.yml'
+      - 'work/watch-hints-12647/**'
+      - 'releases/1.26.47/SHA256SUMS'
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.ref == 'refs/heads/build/watch-hints-12647' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /404.html
+            /_config.yml
+            /tools/
+            /work/scene-camera-12581/build.py
+            /work/shiny-12639/build.py
+            /work/shiny-12639/archives.py
+            /work/watch-hints-12647/
+            /work/bridge-controls-12644/build.py
+            /work/bridge-controls-12644/bridge-save.json
+            /releases/1.26.46/launcher-game.html
+            /releases/1.26.46/town-unlocks-1.26.46.js
+            /releases/1.26.46/checked.json
+      - name: Build, verify and stage the official distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE=067d09f5c357f13b675b09e51fa02e60fc1b1e00
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          V=1.26.47
+          R="releases/$V"
+          Z="monster-biyori-$V.zip"
+          D="$RUNNER_TEMP/pond-knights"
+          mkdir -p "$RUNNER_TEMP/source"
+          gh release download v1.26.46 --pattern monster-biyori-1.26.46.zip --dir "$RUNNER_TEMP/source"
+          python3 -m venv "$RUNNER_TEMP/pond-check"
+          "$RUNNER_TEMP/pond-check/bin/pip" -q install 'playwright==1.52.0'
+          python3 work/watch-hints-12647/build_release.py . "$D" --zip "$RUNNER_TEMP/source/monster-biyori-1.26.46.zip"
+          "$RUNNER_TEMP/pond-check/bin/python" work/watch-hints-12647/smoke.py "$D/$R/$Z"
+          cat "$D/$R/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$R"
+          cp "$D"/{game.html,latest.json,archive.html,404.html,_config.yml} .
+          cp "$D/$R/"*.{html,md,json,js} "$D/$R/SHA256SUMS" "$R/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html 404.html _config.yml "$R/"
+          git commit -m 'Release 1.26.47 with observation and placement hints'
+          git push origin HEAD:refs/heads/build/watch-hints-12647
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release create "v$V" "$D/$R/$Z" --draft --target "$(git rev-parse HEAD)" --title 'もんすたー日和 1.26.47　仲間の行き先と建築の目印' --notes-file "$R/CHANGELOG.md"
+          gh release download "v$V" --pattern "$Z" --dir "$RUNNER_TEMP/from-draft"
+          cd "$RUNNER_TEMP/from-draft"
+          head -n 1 "$D/$R/SHA256SUMS" | sha256sum --check -
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Publish the verified ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release view v1.26.47 --repo "$GITHUB_REPOSITORY" --json isDraft,targetCommitish > "$RUNNER_TEMP/release.json"
+          if test "$(jq -r .isDraft "$RUNNER_TEMP/release.json")" = true; then
+            test "$(jq -r .targetCommitish "$RUNNER_TEMP/release.json")" = "$GITHUB_SHA"
+            gh release edit v1.26.47 --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          fi
+
+
