@@ -60,7 +60,16 @@ jobs:
           git commit -m 'Release 1.26.52 with indoor visits and open-tab play time'
           git push origin HEAD:refs/heads/build/indoor-visits-12652
           test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          if gh release view "v$V" --json isDraft,targetCommitish > "$RUNNER_TEMP/existing.json" 2>/dev/null; then
+            test "$(jq -r .isDraft "$RUNNER_TEMP/existing.json")" = true
+            old="$(jq -r .targetCommitish "$RUNNER_TEMP/existing.json")"
+            git fetch --quiet origin "$old"
+            git merge-base --is-ancestor c33ae34eade8c54a91f5df17b65f2a4ae70bd0a2 "$old"
+            gh release edit "v$V" --target "$(git rev-parse HEAD)" --notes-file "$R/CHANGELOG.md"
+            gh release upload "v$V" "$D/$R/$Z" --clobber
+          else
           gh release create "v$V" "$D/$R/$Z" --draft --target "$(git rev-parse HEAD)" --title 'もんすたー日和 1.26.52　屋内の吹き出しとプレイ時間' --notes-file "$R/CHANGELOG.md"
+          fi
           gh release download "v$V" --pattern "$Z" --dir "$RUNNER_TEMP/from-draft"
           cd "$RUNNER_TEMP/from-draft"
           head -n 1 "$D/$R/SHA256SUMS" | sha256sum --check -

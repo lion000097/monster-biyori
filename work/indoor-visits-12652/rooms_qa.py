@@ -7,7 +7,7 @@ HOOK=r"""
 window.qaRooms12652=()=>{
  const check=(cond,message)=>{if(!cond)throw Error(message)};
  // Read the actual catalog and use all four projected front edges.
- const exclusions=['breadMarket','postcards','maskStall','stall','saplingKeeperHut','seedSwap','shoeRepair','umbrellaHut'];
+ const exclusions=['breadMarket','postcards','maskStall','stall','saplingKeeperHut','seedSwap','shoeRepair','umbrellaHut','freight'];
  for(const type of exclusions)check(!!CATALOG[type]&&!isRoofRoom12652(type),type+' should stay visible');
  const closed=[...enclosedRoofTypes12652].filter(x=>!!CATALOG[x]);
  for(const type of closed)for(const facing of [0,1,2,3]){
@@ -30,7 +30,7 @@ window.qaRooms12652=()=>{
  let body=0,bubble=0;
  const run=(type,shouldHide,kind)=>{
   const site={type,id:983,x:9,y:6,level:1,facing:0};
-  const testActor=kind==='monster'?actor:kind==='citizen'?{...actor,kind:undefined,job:'sell'}:{...actor,kind:undefined,job:undefined};
+  const testActor=kind==='monster'?actor:kind==='citizen'?{...actor,kind:undefined,job:'sell',jobTask212:{job:'sell'},jobTarget211:{tradeDuty12543:true,id:site.id}}:{...actor,kind:undefined,job:undefined};
   const group=kind==='citizen'?RANCH.staff:kind==='guest'?RANCH.guests:RANCH.monsters;
   if(testActor!==actor)group.push(testActor);
   RANCH.buildings.push(site);
@@ -50,7 +50,7 @@ window.qaRooms12652=()=>{
  try{
    run('home',true,'monster');run('shop',true,'citizen');run('tradePost',true,'guest');
    run('rainPavilion',true,'monster');run('farm',false,'monster');
-   for(const type of exclusions)run(type,false,'monster');
+   for(const type of exclusions){run(type,false,'monster');run(type,false,'citizen');}
  }finally{Object.assign(actor,old);if(added)RANCH.monsters.pop();drawMapActor=origDraw;drawOccupiedRoomFace=origBubble;}
  return {covered:closed.length,exceptions:exclusions.length};
 };

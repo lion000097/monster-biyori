@@ -6,8 +6,8 @@ HERE=Path(__file__).resolve().parent
 OLD,VERSION='1.26.51','1.26.52'
 BANK=f'town-unlocks-{VERSION}.js'
 NOTES={
- 'CHANGELOG.md':'# もんすたー日和 1.26.52\n\n- 屋根のある施設に入ったキャラクターは、屋内にいる間は姿を隠し、代わりに吹き出しを表示。指定の屋台・小屋8種と屋外施設では今までどおり姿が見えます。\n- 別のタブを表示している間も、ゲームを開いていた実時間を累計プレイ時間に加算します。\n',
- 'TESTING.md':'# 1.26.52 動作確認\n\n4方向の入口、キャラクターの出入りと吹き出し、例外8種、別タブ・凍結復帰の累計プレイ時間、停止・閉じた後・複数タブのセーブ保護を確認。\n',
+ 'CHANGELOG.md':'# もんすたー日和 1.26.52\n\n- 屋根のある施設に入ったキャラクターは、屋内にいる間は姿を隠し、代わりに吹き出しを表示。指定の屋台・小屋9種と屋外施設では今までどおり姿が見えます。\n- 別のタブを表示している間も、ゲームを開いていた実時間を累計プレイ時間に加算します。\n',
+ 'TESTING.md':'# 1.26.52 動作確認\n\n4方向の入口、キャラクターの出入りと吹き出し、例外9種、別タブ・凍結復帰の累計プレイ時間、停止・閉じた後・複数タブのセーブ保護を確認。\n',
  'PROGRESS.md':'# 1.26.52 作業記録\n\n公開済み1.26.51を基準に、屋内表示とプレイ時間だけ変更。再現ソースは work/indoor-visits-12652。\n'
 }
 INPUT={
@@ -16,8 +16,8 @@ INPUT={
  'launcher_expected_game_sha256':'0a9bf64051ff68356998cbfff4f3f8b230598ba9a5414491bccf6df19dbb68f9',
  'zip_sha256':'2646592d08c67fe7ca3298d9d8c4d56c48b83c8c917f5f7580c4d8dc3373c741',
 }
-WEB='1230067fb2e9851194aed230a2bff1574a2dc3832eb1fb3d8a90c7c873c7cfba'
-INNER='3b3ef9f756d677d13e0b17c60f2530eda3270fa125ce7fea48b384560816da09'
+WEB='35b858db412c67a3a51fd15eee8830cf74be6a5ba86fa56342a7de33d160b0a3'
+INNER='16766abd036747f740072b35a09608a079cca3adc09a25d476481e2501a97bf0'
 sha=lambda data:hashlib.sha256(data).hexdigest()
 
 def build(repo,out,previous):

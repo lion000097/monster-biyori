@@ -27,6 +27,8 @@ new=f"""    const roofCue12652=roofRoomCue12652({actor},visit);
     }}
 """
 edit(old,new)
+duty=f"    if(source==={ranch}.staff&&activeDuty12543({actor},visit))continue;"
+edit(duty,duty.replace("))continue;",")&&!visibleCounterTypes12652.has(visit.site.type))continue;"))
 m='m_$43' if launcher else 'm'
 edit('  townForeground(objects,now,visibleLots);','  townForeground(objects,now,visibleLots,occupiedRooms);')
 edit('function townForeground(objects,now,visibleLots){','function townForeground(objects,now,visibleLots,occupiedRooms){')
@@ -36,9 +38,11 @@ edit(old,f"""    const roofCue12652={m}&&roofRoomCue12652({m}.actor,{m}.walk);
     if({m}&&!roofCue12652&&!tradePostActorInside({m}.actor,{m}.walk)){{
 """)
 if launcher:
+ edit('if(i&&e.jobTarget211?.tradeDuty12543&&Gc.has(t.type)){','if(i&&e.jobTarget211?.tradeDuty12543&&Gc.has(t.type)&&!isRoofRoom12652(t.type)){')
  edit('if(n||Gc.has(e.type))return[y,v];','if(n||Gc.has(e.type))return isRoofRoom12652(e.type)?[y,v,at(g,-.24)]:[y,v];')
  edit('hu=mu||document.hidden?null:t','hu=mu?null:t')
 else:
+ edit('if(v&&w.jobTarget211?.tradeDuty12543&&packedPlots.has(b.type)){','if(v&&w.jobTarget211?.tradeDuty12543&&packedPlots.has(b.type)&&!isRoofRoom12652(b.type)){')
  edit('if(stopAtGate||packedPlots.has(site.type))return [edge,gate];',
       'if(stopAtGate||packedPlots.has(site.type))return isRoofRoom12652(site.type)?[edge,gate,at(reachable,-.24)]:[edge,gate];')
  edit('playMark81=pageAway81||document.hidden?null:mark;','playMark81=pageAway81?null:mark;')

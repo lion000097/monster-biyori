@@ -1,6 +1,6 @@
-// Roofs follow the actual lot art. The eight outdoor counters stay open.
+// Roofs follow the actual lot art. The nine outdoor counters stay open.
 const visibleCounterTypes12652=new Set([
-  'breadMarket','postcards','maskStall','stall','saplingKeeperHut','seedSwap','shoeRepair','umbrellaHut'
+  'breadMarket','postcards','maskStall','stall','saplingKeeperHut','seedSwap','shoeRepair','umbrellaHut','freight'
 ]);
 const enclosedRoofTypes12652=new Set([
   'home','shop','lab','tower','cafe','inn','workshop','clinic','palace','hut','ranch',
@@ -9,7 +9,7 @@ const enclosedRoofTypes12652=new Set([
   'travelOutfitter','treeGuesthouse','artHut','rainPavilion','townHall','bakery','starLodge',
   'guideOffice','tradePost','theater','restaurant','aquarium','royalAudienceRoom',
   'eggWatch','starChart','jarHut','toyRepair','bookBind','stoneStudy','specimenHut','nightHide',
-  'teaRoom','grainMill','pantryDiner','musicMaker','freight','traderTent','rugShop',
+  'teaRoom','grainMill','pantryDiner','musicMaker','traderTent','rugShop',
   'fishKeeper','drumTower','costumes','backStage'
 ]);
 function isRoofRoom12652(type){
