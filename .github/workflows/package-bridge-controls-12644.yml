@@ -1,0 +1,80 @@
+name: Release bridge and town-display fixes 1.26.44
+on:
+  push:
+    branches: ['build/bridge-controls-12644', 'main']
+    paths:
+      - '.github/workflows/package-bridge-controls-12644.yml'
+      - 'work/bridge-controls-12644/**'
+      - 'releases/1.26.44/SHA256SUMS'
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.ref == 'refs/heads/build/bridge-controls-12644' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /404.html
+            /_config.yml
+            /tools/
+            /work/scene-camera-12581/build.py
+            /work/shiny-12639/build.py
+            /work/shiny-12639/archives.py
+            /work/bridge-controls-12644/
+            /releases/1.26.43/launcher-game.html
+            /releases/1.26.43/town-unlocks-1.26.43.js
+            /releases/1.26.43/checked.json
+      - name: Build, verify and stage the official distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE=17b657bb2aa6730515a1847850975ab3979bd5c4
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          V=1.26.44
+          R="releases/$V"
+          Z="monster-biyori-$V.zip"
+          D="$RUNNER_TEMP/pond-knights"
+          mkdir -p "$RUNNER_TEMP/source"
+          gh release download v1.26.43 --pattern monster-biyori-1.26.43.zip --dir "$RUNNER_TEMP/source"
+          python3 -m venv "$RUNNER_TEMP/pond-check"
+          "$RUNNER_TEMP/pond-check/bin/pip" -q install 'playwright==1.52.0'
+          python3 work/bridge-controls-12644/build.py . "$D" --zip "$RUNNER_TEMP/source/monster-biyori-1.26.43.zip"
+          "$RUNNER_TEMP/pond-check/bin/python" work/bridge-controls-12644/smoke.py "$D/$R/$Z"
+          cat "$D/$R/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$R"
+          cp "$D"/{game.html,latest.json,archive.html,404.html,_config.yml} .
+          cp "$D/$R/"*.{html,md,json,js} "$D/$R/SHA256SUMS" "$R/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse game.html latest.json archive.html 404.html _config.yml "$R/"
+          git commit -m 'Release 1.26.44 with bridge controls and town-rendering fixes'
+          git push origin HEAD:refs/heads/build/bridge-controls-12644
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release create "v$V" "$D/$R/$Z" --draft --target "$(git rev-parse HEAD)" --title 'もんすたー日和 1.26.44　橋の配置操作と街の表示を改善' --notes-file "$R/CHANGELOG.md"
+          gh release download "v$V" --pattern "$Z" --dir "$RUNNER_TEMP/from-draft"
+          cd "$RUNNER_TEMP/from-draft"
+          head -n 1 "$D/$R/SHA256SUMS" | sha256sum --check -
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Publish the verified ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release view v1.26.44 --repo "$GITHUB_REPOSITORY" --json isDraft,targetCommitish > "$RUNNER_TEMP/release.json"
+          if test "$(jq -r .isDraft "$RUNNER_TEMP/release.json")" = true; then
+            test "$(jq -r .targetCommitish "$RUNNER_TEMP/release.json")" = "$GITHUB_SHA"
+            gh release edit v1.26.44 --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          fi
