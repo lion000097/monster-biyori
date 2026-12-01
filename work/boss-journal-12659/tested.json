@@ -1,0 +1,9 @@
+{
+  "base": "1.26.58",
+  "version": "1.26.59",
+  "web_sha256": "2ee2e5b7e84000869ee88f46e9ee13271fda9809ae56393e5114aa0a1d228434",
+  "launcher_sha256": "eff341ccae42d31dabbd67b7365e4868825f8db398be18e576af7bd689df155c",
+  "bank_sha256": "9c8ce1b62e8342b98c6d9cf32bf475c206fd5ff58c0d9be47bb1620ca27d5633",
+  "payload_sha256": "599055d66253243dd04617b75b5e1568534617b05428e6af3ddc20cab3ec2a02",
+  "launcher_bytes": 4193037
+}
