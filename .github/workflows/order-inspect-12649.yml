@@ -1,0 +1,30 @@
+name: Inspect caravan order controls
+on:
+  push:
+    branches: [build/order-inspect-12649]
+permissions:
+  contents: write
+jobs:
+  inspect:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path("game.html").read_text()
+          markers={'id="guildOrders"':1200,'id="guildTreasureOrder"':1500,'function currentMarketOrder':1700,'function updateMenuHTML':1400,'function updateBuildingMenu':1600,'menuSpecial':1100,'management-card':650,'data-action="treasureOrder"':800}
+          lines=[]
+          for k,n in markers.items():
+              i=s.find(k)
+              lines += [f"=== {k} ===",s[max(0,i-n):i+n] if i>=0 else "MISSING"]
+          Path("order-inspect.txt").write_text("\n\n".join(lines))
+          PY
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com add --sparse order-inspect.txt
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Record current order panel structure [skip ci]"
+          git push origin HEAD:refs/heads/build/order-inspect-12649
