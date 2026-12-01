@@ -1,0 +1,23 @@
+from pathlib import Path
+p=Path('game.html');s=p.read_text()
+def edit(old,new):
+ global s
+ assert s.count(old)==1,(old[:140],s.count(old))
+ s=s.replace(old,new,1)
+edit('await gardenPlayLawnTexture.decode();','const gardenLawnReady12645=gardenPlayLawnTexture.decode();')
+edit('const nurseryAndFountainViews = await (async () => {','const nurseryReady12645 = (async () => {')
+edit('await playSheet.decode();','const playReady12645=playSheet.decode();')
+edit('await courtyardArt.load();','const courtyardReady12645=courtyardArt.load();')
+edit('await compactTowerAtlas.decode();','const towerReady12645=compactTowerAtlas.decode();')
+edit('await Promise.all([illustratedSigns.decode()','const signsReady12645=Promise.all([illustratedSigns.decode()')
+edit('await Promise.all(Object.entries(axisAtlas).map','const axisReady12645=Promise.all(Object.entries(axisAtlas).map')
+edit('\nfunction axisSprite(type','\nconst [nurseryAndFountainViews]=await Promise.all([nurseryReady12645,gardenLawnReady12645,playReady12645,courtyardReady12645,towerReady12645,signsReady12645,axisReady12645]);\n\nfunction axisSprite(type')
+edit('await Promise.all(Object.values(bridgeAtlas).map(art=>art.image.decode()));','const bridgeReady12645=Promise.all(Object.values(bridgeAtlas).map(art=>art.image.decode()));')
+edit('let meadowTerrain=await loadMeadowTerrain(','const meadowReady12645=loadMeadowTerrain(')
+edit('\nconst groundCache=new Map()', '\nlet [meadowTerrain]=await Promise.all([meadowReady12645,bridgeReady12645]);\nconst groundCache=new Map()')
+a=s.index("function paintVillageCanvases(panel = $('tabBody')) {"); b=s.index('expeditionOfficeSheet.onload',a)
+edit(s[a:b],Path('thumbnails.js').read_text())
+edit('for(let i=0;i<steps;i++)stepActors(step*speed/steps);\n   stepPostRainHops(step*speed);','townGrid.run(()=>{\n    for(let i=0;i<steps;i++)stepActors(step*speed/steps);\n    stepPostRainHops(step*speed);\n   },[]);')
+edit('stepActors=scoped(stepActors);drawWorld=scoped(drawWorld);pathTo=scoped(pathTo);','stepActors=scoped(stepActors);drawWorld=scoped(drawWorld);pathTo=scoped(pathTo);\n  visitorEntry101=scoped(visitorEntry101);')
+edit('ensureAtlasSeen137();refreshDuty12543(1);renderUI(true);mobileSizeViewport12521();','ensureAtlasSeen137();townGrid.run(()=>refreshDuty12543(1),[]);renderUI(true);mobileSizeViewport12521();')
+Path('optimized.html').write_text(s)
