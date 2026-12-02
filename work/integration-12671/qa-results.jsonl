@@ -1,0 +1,4 @@
+{"view":"web-desktop","fullPx":119,"collapsedPx":42,"filterCount":8,"keyboard":true,"touch":false,"terrain":true,"sticky":true,"guide":true,"errors":[]}
+{"view":"web-mobile","fullPx":129,"collapsedPx":52,"filterCount":8,"keyboard":false,"touch":true,"terrain":true,"sticky":true,"guide":false,"errors":[]}
+{"view":"launcher-desktop","fullPx":119,"collapsedPx":42,"filterCount":8,"keyboard":true,"touch":false,"terrain":true,"sticky":true,"guide":false,"errors":[]}
+{"view":"launcher-mobile","fullPx":129,"collapsedPx":52,"filterCount":8,"keyboard":false,"touch":true,"terrain":true,"sticky":true,"guide":false,"errors":[]}
