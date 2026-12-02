@@ -1,0 +1,8 @@
+#terrainTools12612 .terrain-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,94px),1fr));gap:6px;margin:8px 0 3px}
+#terrainTools12612 .terrain-choice{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;width:100%;min-width:0;padding:4px 4px 6px;text-align:center;white-space:normal;line-height:1.25}
+#terrainTools12612 .terrain-choice img{display:block;width:min(100%,96px);height:50px;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+#terrainTools12612 .terrain-choice span{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+#terrainTools12612 .terrain-choice small{font-size:11px;font-weight:500}
+#terrainTools12612 .terrain-choice:disabled{opacity:1;background:#edf0e9;color:#59615a;border-color:#c9d0c4;cursor:default}
+#terrainTools12612 .terrain-choice:disabled img{opacity:.76}
+#terrainTools12612 .terrain-word{display:inline-block;font:inherit;white-space:nowrap}
