@@ -1,0 +1,1570 @@
+[
+ {
+  "source": "pickingBaskets-0-0.png",
+  "type": "pickingBaskets",
+  "facing": 0,
+  "label": "下",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "2ac95fe5ae33af539a704a75ce5fa5cbffdf1760a46a7c20007b2c9e5f4a6643"
+ },
+ {
+  "source": "pickingBaskets-0-1.png",
+  "type": "pickingBaskets",
+  "facing": 1,
+  "label": "左",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   -1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "195665047af7a808372dda4aed39977494c8b2f0465adad54b83c49739a67182"
+ },
+ {
+  "source": "pickingBaskets-0-2.png",
+  "type": "pickingBaskets",
+  "facing": 2,
+  "label": "上",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   -1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "411c0a928fe4a5e34762ff812926419f08eb284476a2572552cca03d295e2dcc"
+ },
+ {
+  "source": "pickingBaskets-0-3.png",
+  "type": "pickingBaskets",
+  "facing": 3,
+  "label": "右",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "f19a5361a1273ea1f67e5f364882238a1e97b03a55242a3ecb72e343087655f1"
+ },
+ {
+  "source": "pickingBaskets-1-0.png",
+  "type": "pickingBaskets",
+  "facing": 0,
+  "label": "下",
+  "phase75": 1,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "7a8794bb4294ef6e702503d347d8f482415cef67c5f784f4b3c22713c84749b0"
+ },
+ {
+  "source": "pickingBaskets-1-1.png",
+  "type": "pickingBaskets",
+  "facing": 1,
+  "label": "左",
+  "phase75": 1,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   -1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "4d96740199d97d07b65528ea66824860a23d694e8a00180dc2631831d5df8d09"
+ },
+ {
+  "source": "pickingBaskets-1-2.png",
+  "type": "pickingBaskets",
+  "facing": 2,
+  "label": "上",
+  "phase75": 1,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   -1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "cfee9580f7cc30045d4b323a4ca3d034d8f4c95e5f1871a1e2c214c537a0f0e4"
+ },
+ {
+  "source": "pickingBaskets-1-3.png",
+  "type": "pickingBaskets",
+  "facing": 3,
+  "label": "右",
+  "phase75": 1,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "c757da72b561491f0d4c820a777751e5c80340157299e42ea3d786900ec53ed2"
+ },
+ {
+  "source": "pickingBaskets-2-0.png",
+  "type": "pickingBaskets",
+  "facing": 0,
+  "label": "下",
+  "phase75": 2,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "eeb55133911f52d250eff79fd8208659d572fe4c528e3aecf8037b0013e4704b"
+ },
+ {
+  "source": "pickingBaskets-2-1.png",
+  "type": "pickingBaskets",
+  "facing": 1,
+  "label": "左",
+  "phase75": 2,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   -1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "bbe62fa7c90729025999dac975c5f6aec84aabde221b48d47bc328164db1efd6"
+ },
+ {
+  "source": "pickingBaskets-2-2.png",
+  "type": "pickingBaskets",
+  "facing": 2,
+  "label": "上",
+  "phase75": 2,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   -1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "8110556e8b0a3112fc87c54a7fd431c5a2ac7ef6c1a2122496d3991f8895a35f"
+ },
+ {
+  "source": "pickingBaskets-2-3.png",
+  "type": "pickingBaskets",
+  "facing": 3,
+  "label": "右",
+  "phase75": 2,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "c7eb1a1146d84c4495ace2b17de68c032e711ae47e22cb6268002ee182f81eed"
+ },
+ {
+  "source": "pickingBaskets-3-0.png",
+  "type": "pickingBaskets",
+  "facing": 0,
+  "label": "下",
+  "phase75": 3,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "5220e68f7095654cc9da18b068b166d1e9a907d23d6c76501f001346c1345e4e"
+ },
+ {
+  "source": "pickingBaskets-3-1.png",
+  "type": "pickingBaskets",
+  "facing": 1,
+  "label": "左",
+  "phase75": 3,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   -1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "3c87e5c4162db64fcd16a6548300087d52a857fd758fc35a313f8a2537cd9ee1"
+ },
+ {
+  "source": "pickingBaskets-3-2.png",
+  "type": "pickingBaskets",
+  "facing": 2,
+  "label": "上",
+  "phase75": 3,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   -1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "65805cc7474f0a2cef8f4c875a979ad0cbdd7a5b77613f2278b00deb68509e59"
+ },
+ {
+  "source": "pickingBaskets-3-3.png",
+  "type": "pickingBaskets",
+  "facing": 3,
+  "label": "右",
+  "phase75": 3,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "a398bf63537a9d36b30217f596a7cac88b9084d8622788ad3bb7b331c5850cb9"
+ },
+ {
+  "source": "scarecrow-0-0.png",
+  "type": "scarecrow",
+  "facing": 0,
+  "label": "下",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "a589a392de551f78e37cb5583ef3cf90b560e72db270b2c766f1c4f6171b683a"
+ },
+ {
+  "source": "scarecrow-0-1.png",
+  "type": "scarecrow",
+  "facing": 1,
+  "label": "左",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   -1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "d3040942b955ebe97976e658c21545db080511d9adc796d6eafeaa5397fc8c22"
+ },
+ {
+  "source": "scarecrow-0-2.png",
+  "type": "scarecrow",
+  "facing": 2,
+  "label": "上",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   -1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "ee349559c7659b49649383c8d37912207f1b8f5bf2fe920beee17cce8234908c"
+ },
+ {
+  "source": "scarecrow-0-3.png",
+  "type": "scarecrow",
+  "facing": 3,
+  "label": "右",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "d4f34767568fa41d052a7b188bcf3792884e99aa20d45fde35422be8f06f423a"
+ },
+ {
+  "source": "scarecrow-1-0.png",
+  "type": "scarecrow",
+  "facing": 0,
+  "label": "下",
+  "phase75": 1,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "c92b6e5e3bb128349f6153c749820f8236a10c2773cc6cf5a56a61afc7e61430"
+ },
+ {
+  "source": "scarecrow-1-1.png",
+  "type": "scarecrow",
+  "facing": 1,
+  "label": "左",
+  "phase75": 1,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   -1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "a7839f9d124e0ee45323dc47d40576f77f655d4c4487ca3432c1b677de4ff220"
+ },
+ {
+  "source": "scarecrow-1-2.png",
+  "type": "scarecrow",
+  "facing": 2,
+  "label": "上",
+  "phase75": 1,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   -1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "3fa3e32e405a897af53469c4fe3a5d1186d7828fa55932cc63057bbd5ae279c8"
+ },
+ {
+  "source": "scarecrow-1-3.png",
+  "type": "scarecrow",
+  "facing": 3,
+  "label": "右",
+  "phase75": 1,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "922bb3340d51410f8c3a69e7269942b8d849865c62609aa6f421c4bf7212352b"
+ },
+ {
+  "source": "scarecrow-2-0.png",
+  "type": "scarecrow",
+  "facing": 0,
+  "label": "下",
+  "phase75": 2,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "a04bb62e42cb337dd69d47355959feeacecbbfd66023a65b0b6d87a99f06896f"
+ },
+ {
+  "source": "scarecrow-2-1.png",
+  "type": "scarecrow",
+  "facing": 1,
+  "label": "左",
+  "phase75": 2,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   -1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "c1242eea1b74e1f4a41b72d32ea81672111aa014e83df907151f9fe71e9ff3e3"
+ },
+ {
+  "source": "scarecrow-2-2.png",
+  "type": "scarecrow",
+  "facing": 2,
+  "label": "上",
+  "phase75": 2,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   -1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "1f53d32c5f08171e94146adf487ed50c1e5343d2021ba537b8186fd615f84e00"
+ },
+ {
+  "source": "scarecrow-2-3.png",
+  "type": "scarecrow",
+  "facing": 3,
+  "label": "右",
+  "phase75": 2,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "94aee36efeb5bed790aff88bddf8c31ad8f663666e495afb1bbfdb1be556a34a"
+ },
+ {
+  "source": "scarecrow-3-0.png",
+  "type": "scarecrow",
+  "facing": 0,
+  "label": "下",
+  "phase75": 3,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "7e4665356aef5fbd7f8593ca758240eff62936db1b079bf006ab897de9784f29"
+ },
+ {
+  "source": "scarecrow-3-1.png",
+  "type": "scarecrow",
+  "facing": 1,
+  "label": "左",
+  "phase75": 3,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   -1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "d67500c42779d365c1568f041235ffe29542284eebb0c7f1cfac2520f1479fa8"
+ },
+ {
+  "source": "scarecrow-3-2.png",
+  "type": "scarecrow",
+  "facing": 2,
+  "label": "上",
+  "phase75": 3,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   -1
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "93719bbd99730d1bcd8fc43d35b5aab483bee81b2fe69e86c48b867488c0d998"
+ },
+ {
+  "source": "scarecrow-3-3.png",
+  "type": "scarecrow",
+  "facing": 3,
+  "label": "右",
+  "phase75": 3,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   1,
+   0
+  ],
+  "price": 560,
+  "unlock": 22,
+  "rgbaSHA256": "4d934c835c5e42c618c43c38353cbe3422820fffaf73a4c72b8f28842e10d7b7"
+ },
+ {
+  "source": "spiritChime-0-0.png",
+  "type": "spiritChime",
+  "facing": 0,
+  "label": "下",
+  "phase75": 0,
+  "lot": [
+   2,
+   1
+  ],
+  "footprintCenter": [
+   144,
+   216
+  ],
+  "nearestGroundVertex": [
+   192,
+   288
+  ],
+  "width": 288,
+  "height": 288,
+  "entrance": [
+   1,
+   1
+  ],
+  "price": 460,
+  "unlock": 18,
+  "rgbaSHA256": "88f18c5a652de04f09d9cacbbabbeefff00f78f23b1c8879d6e4214f739f8cb5"
+ },
+ {
+  "source": "spiritChime-0-1.png",
+  "type": "spiritChime",
+  "facing": 1,
+  "label": "左",
+  "phase75": 0,
+  "lot": [
+   1,
+   2
+  ],
+  "footprintCenter": [
+   144,
+   216
+  ],
+  "nearestGroundVertex": [
+   96,
+   288
+  ],
+  "width": 288,
+  "height": 288,
+  "entrance": [
+   -1,
+   1
+  ],
+  "price": 460,
+  "unlock": 18,
+  "rgbaSHA256": "1f7ccdbf0ee098167fc9b28c768c6ab0c2b8127f6804327948d0a1cade4a8e94"
+ },
+ {
+  "source": "spiritChime-0-2.png",
+  "type": "spiritChime",
+  "facing": 2,
+  "label": "上",
+  "phase75": 0,
+  "lot": [
+   2,
+   1
+  ],
+  "footprintCenter": [
+   144,
+   216
+  ],
+  "nearestGroundVertex": [
+   192,
+   288
+  ],
+  "width": 288,
+  "height": 288,
+  "entrance": [
+   1,
+   -1
+  ],
+  "price": 460,
+  "unlock": 18,
+  "rgbaSHA256": "2e2dbf8b9b6c005a7806457982ee15edaaa4dea5bbeb86f1d60e6eeb224a86ac"
+ },
+ {
+  "source": "spiritChime-0-3.png",
+  "type": "spiritChime",
+  "facing": 3,
+  "label": "右",
+  "phase75": 0,
+  "lot": [
+   1,
+   2
+  ],
+  "footprintCenter": [
+   144,
+   216
+  ],
+  "nearestGroundVertex": [
+   96,
+   288
+  ],
+  "width": 288,
+  "height": 288,
+  "entrance": [
+   1,
+   1
+  ],
+  "price": 460,
+  "unlock": 18,
+  "rgbaSHA256": "8c350b0b32b5d236f29bccb13a8e2c485144415b85cf46132262cbc6d12b23ae"
+ },
+ {
+  "source": "spiritChime-3-0.png",
+  "type": "spiritChime",
+  "facing": 0,
+  "label": "下",
+  "phase75": 3,
+  "lot": [
+   2,
+   1
+  ],
+  "footprintCenter": [
+   144,
+   216
+  ],
+  "nearestGroundVertex": [
+   192,
+   288
+  ],
+  "width": 288,
+  "height": 288,
+  "entrance": [
+   1,
+   1
+  ],
+  "price": 460,
+  "unlock": 18,
+  "rgbaSHA256": "44f339a76a611ea7f2648d5acaaf9c71efde6779e014341f69ea683588508e6a"
+ },
+ {
+  "source": "spiritChime-3-1.png",
+  "type": "spiritChime",
+  "facing": 1,
+  "label": "左",
+  "phase75": 3,
+  "lot": [
+   1,
+   2
+  ],
+  "footprintCenter": [
+   144,
+   216
+  ],
+  "nearestGroundVertex": [
+   96,
+   288
+  ],
+  "width": 288,
+  "height": 288,
+  "entrance": [
+   -1,
+   1
+  ],
+  "price": 460,
+  "unlock": 18,
+  "rgbaSHA256": "d15dd3abf74c2b6a65d2c35fdccbb1690298b41fa00584c68f715b89059611d4"
+ },
+ {
+  "source": "spiritChime-3-2.png",
+  "type": "spiritChime",
+  "facing": 2,
+  "label": "上",
+  "phase75": 3,
+  "lot": [
+   2,
+   1
+  ],
+  "footprintCenter": [
+   144,
+   216
+  ],
+  "nearestGroundVertex": [
+   192,
+   288
+  ],
+  "width": 288,
+  "height": 288,
+  "entrance": [
+   1,
+   -1
+  ],
+  "price": 460,
+  "unlock": 18,
+  "rgbaSHA256": "7cf102bcc8d9da30ce7912ce0b117bf601b2990f4d7424dfd06fd056c1f01e5a"
+ },
+ {
+  "source": "spiritChime-3-3.png",
+  "type": "spiritChime",
+  "facing": 3,
+  "label": "右",
+  "phase75": 3,
+  "lot": [
+   1,
+   2
+  ],
+  "footprintCenter": [
+   144,
+   216
+  ],
+  "nearestGroundVertex": [
+   96,
+   288
+  ],
+  "width": 288,
+  "height": 288,
+  "entrance": [
+   1,
+   1
+  ],
+  "price": 460,
+  "unlock": 18,
+  "rgbaSHA256": "d7f97d3c32d0f6895f45520b93a58cb82af5bb114467e2a40cce15680a7cda06"
+ },
+ {
+  "source": "stall-0-0.png",
+  "type": "stall",
+  "facing": 0,
+  "label": "下",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   138
+  ],
+  "nearestGroundVertex": [
+   96,
+   186
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   1
+  ],
+  "price": 418,
+  "unlock": 4,
+  "rgbaSHA256": "6423bb79a0e34ea0c84f878ba533ab125dbd6364fff5c87cfdee60812889bbad"
+ },
+ {
+  "source": "stall-0-1.png",
+  "type": "stall",
+  "facing": 1,
+  "label": "左",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   138
+  ],
+  "nearestGroundVertex": [
+   96,
+   186
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   -1,
+   0
+  ],
+  "price": 418,
+  "unlock": 4,
+  "rgbaSHA256": "4e71c0e2f768f13b0146ba0252533abd03c0f97603594c6c65f169a8b25dcda0"
+ },
+ {
+  "source": "stall-0-2.png",
+  "type": "stall",
+  "facing": 2,
+  "label": "上",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   138
+  ],
+  "nearestGroundVertex": [
+   96,
+   186
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   -1
+  ],
+  "price": 418,
+  "unlock": 4,
+  "rgbaSHA256": "1d29c1905b3022644a27ee5c9c7e426c7e1ffb8232e02951d11109ee151dff7a"
+ },
+ {
+  "source": "stall-0-3.png",
+  "type": "stall",
+  "facing": 3,
+  "label": "右",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   138
+  ],
+  "nearestGroundVertex": [
+   96,
+   186
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   1,
+   0
+  ],
+  "price": 418,
+  "unlock": 4,
+  "rgbaSHA256": "591df43874fde1f8bd2a06f05bcc0d07e3ec2ca8f71ca1d703aabbe2e8b1686e"
+ },
+ {
+  "source": "traderTent-0-0.png",
+  "type": "traderTent",
+  "facing": 0,
+  "label": "下",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   1
+  ],
+  "price": 670,
+  "unlock": 25,
+  "rgbaSHA256": "858dacdafa487a582eed6d51ab996d2ddef1c86ade6672944218980af8ca0d38"
+ },
+ {
+  "source": "traderTent-0-1.png",
+  "type": "traderTent",
+  "facing": 1,
+  "label": "左",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   -1,
+   0
+  ],
+  "price": 670,
+  "unlock": 25,
+  "rgbaSHA256": "c842d26c5619f997d08cd622d4212f1da1464d6a3ea30fa37cfe3b444171dc3d"
+ },
+ {
+  "source": "traderTent-0-2.png",
+  "type": "traderTent",
+  "facing": 2,
+  "label": "上",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   -1
+  ],
+  "price": 670,
+  "unlock": 25,
+  "rgbaSHA256": "7b668c2465260d473ea5e8cba0d7aaeb3a71cdd9edeb16cab265b722c6a95b2d"
+ },
+ {
+  "source": "traderTent-0-3.png",
+  "type": "traderTent",
+  "facing": 3,
+  "label": "右",
+  "phase75": 0,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   1,
+   0
+  ],
+  "price": 670,
+  "unlock": 25,
+  "rgbaSHA256": "a8ee8f1143affaddb7d7d18d022f2988675445964754d97af411f590947c00f5"
+ },
+ {
+  "source": "traderTent-1-0.png",
+  "type": "traderTent",
+  "facing": 0,
+  "label": "下",
+  "phase75": 1,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   1
+  ],
+  "price": 670,
+  "unlock": 25,
+  "rgbaSHA256": "542910390e6c7e73ae7d1bbf0859bdbf460c391340988cfc2273270d08d6a4c0"
+ },
+ {
+  "source": "traderTent-1-1.png",
+  "type": "traderTent",
+  "facing": 1,
+  "label": "左",
+  "phase75": 1,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   -1,
+   0
+  ],
+  "price": 670,
+  "unlock": 25,
+  "rgbaSHA256": "b2c537fc0ad98e44c12d87cbe3ad09c5bde8cb3e431e01c9524bfdc077029033"
+ },
+ {
+  "source": "traderTent-1-2.png",
+  "type": "traderTent",
+  "facing": 2,
+  "label": "上",
+  "phase75": 1,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   0,
+   -1
+  ],
+  "price": 670,
+  "unlock": 25,
+  "rgbaSHA256": "cbb0e50125a1c7c48b3803f5be1a7a4ef9c3ad0fd41d45f1b15275885b79ff04"
+ },
+ {
+  "source": "traderTent-1-3.png",
+  "type": "traderTent",
+  "facing": 3,
+  "label": "右",
+  "phase75": 1,
+  "lot": [
+   1,
+   1
+  ],
+  "footprintCenter": [
+   96,
+   144
+  ],
+  "nearestGroundVertex": [
+   96,
+   192
+  ],
+  "width": 192,
+  "height": 192,
+  "entrance": [
+   1,
+   0
+  ],
+  "price": 670,
+  "unlock": 25,
+  "rgbaSHA256": "06ac0b5123c6427e855ddf1ed0a78a31114d34c8191ba33fed0c5bffef36454f"
+ },
+ {
+  "source": "travelerRestPlaza-0-0.png",
+  "type": "travelerRestPlaza",
+  "facing": 0,
+  "label": "下",
+  "phase75": 0,
+  "lot": [
+   3,
+   3
+  ],
+  "footprintCenter": [
+   288,
+   432
+  ],
+  "nearestGroundVertex": [
+   288,
+   576
+  ],
+  "width": 576,
+  "height": 576,
+  "entrance": [
+   1,
+   3
+  ],
+  "price": 2100,
+  "unlock": 13,
+  "rgbaSHA256": "42496bfb908d592f01f94c449f727f636bc07be625e2accd56179b8706294e8b"
+ },
+ {
+  "source": "travelerRestPlaza-0-1.png",
+  "type": "travelerRestPlaza",
+  "facing": 1,
+  "label": "左",
+  "phase75": 0,
+  "lot": [
+   3,
+   3
+  ],
+  "footprintCenter": [
+   288,
+   432
+  ],
+  "nearestGroundVertex": [
+   288,
+   576
+  ],
+  "width": 576,
+  "height": 576,
+  "entrance": [
+   -1,
+   1
+  ],
+  "price": 2100,
+  "unlock": 13,
+  "rgbaSHA256": "9ad8eb874783c0ec849f7a319187b698bc378eab01abfc5fda9e6b23f9f8983d"
+ },
+ {
+  "source": "travelerRestPlaza-0-2.png",
+  "type": "travelerRestPlaza",
+  "facing": 2,
+  "label": "上",
+  "phase75": 0,
+  "lot": [
+   3,
+   3
+  ],
+  "footprintCenter": [
+   288,
+   432
+  ],
+  "nearestGroundVertex": [
+   288,
+   576
+  ],
+  "width": 576,
+  "height": 576,
+  "entrance": [
+   1,
+   -1
+  ],
+  "price": 2100,
+  "unlock": 13,
+  "rgbaSHA256": "e2687a1ec7bb7aa706c3decea7af5652a7953116706096674406a2dac87cba2a"
+ },
+ {
+  "source": "travelerRestPlaza-0-3.png",
+  "type": "travelerRestPlaza",
+  "facing": 3,
+  "label": "右",
+  "phase75": 0,
+  "lot": [
+   3,
+   3
+  ],
+  "footprintCenter": [
+   288,
+   432
+  ],
+  "nearestGroundVertex": [
+   288,
+   576
+  ],
+  "width": 576,
+  "height": 576,
+  "entrance": [
+   3,
+   1
+  ],
+  "price": 2100,
+  "unlock": 13,
+  "rgbaSHA256": "1a361590f83c011f722200d3c3de1bf822092b554fc9d1d1270de429824473c1"
+ }
+]
