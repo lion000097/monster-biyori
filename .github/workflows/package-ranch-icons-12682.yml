@@ -1,0 +1,119 @@
+name: Release ranch icons 1.26.82
+on:
+  push:
+    branches: ['build/ranch-icons-12682', 'main']
+    paths:
+      - '.github/workflows/package-ranch-icons-12682.yml'
+      - 'work/ranch-icons-12682/**'
+      - 'releases/1.26.82/SHA256SUMS'
+permissions:
+  contents: write
+env:
+  BASE: aea6aaf392e11c08a50df6b213a2e9f9ad656cde
+  VERSION: 1.26.82
+jobs:
+  package:
+    if: github.ref == 'refs/heads/build/ranch-icons-12682' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /404.html
+            /_config.yml
+            /tools/
+            /work/scene-camera-12581/build.py
+            /work/shiny-12639/build.py
+            /work/shiny-12639/archives.py
+            /work/monster-cutouts-12654/package.py
+            /work/ranch-icons-12682/
+            /releases/1.26.81/
+            /releases/1.26.82/
+      - name: Build and stage the verified distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          tag="v$VERSION"
+          folder="releases/$VERSION"
+          zipname="monster-biyori-$VERSION.zip"
+          out="$RUNNER_TEMP/checked"
+          tools_dir=work/ranch-icons-12682
+          command -v zstd || sudo apt-get install -y zstd
+          command -v zip || sudo apt-get install -y zip
+          gh release download v1.26.81 --pattern monster-biyori-1.26.81.zip --dir "$RUNNER_TEMP/prior"
+          /usr/bin/python3 "$tools_dir/release.py" . "$out" "$RUNNER_TEMP/prior/monster-biyori-1.26.81.zip"
+          cat "$out/$folder/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$folder"
+          cp "$out"/{game.html,latest.json,archive.html,404.html,_config.yml} .
+          cp "$out/$folder/"*.{html,md,json,js} "$out/$folder/SHA256SUMS" "$folder/"
+          git add --sparse game.html latest.json archive.html 404.html _config.yml "$folder"
+          branch_tip="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)"
+          if [[ "$branch_tip" == "$GITHUB_SHA" ]]; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Release $VERSION with ranch icons"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+            branch_tip="$(git rev-parse HEAD)"
+          else
+            test "$(git write-tree)" = "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$branch_tip" --jq .tree.sha)"
+          fi
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          if gh release view "$tag" --json isDraft,targetCommitish,assets > "$RUNNER_TEMP/existing.json" 2>/dev/null; then
+            jq --exit-status --arg sha "$branch_tip" '.isDraft and .targetCommitish == $sha' "$RUNNER_TEMP/existing.json"
+            if ! jq --exit-status --arg name "$zipname" 'any(.assets[]; .name == $name)' "$RUNNER_TEMP/existing.json"; then
+              gh release upload "$tag" "$out/$folder/$zipname"
+            fi
+          else
+            gh release create "$tag" "$out/$folder/$zipname" --draft --target "$branch_tip" --title "もんすたー日和 $VERSION　牧場のアイコン16種" --notes-file "$folder/CHANGELOG.md"
+          fi
+          gh release download "$tag" --pattern "$zipname" --dir "$RUNNER_TEMP/served"
+          cd "$RUNNER_TEMP/served"
+          head -n 1 "$out/$folder/SHA256SUMS" | sha256sum --check -
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Publish the checked ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json targetCommitish,isDraft > "$RUNNER_TEMP/release.json"
+          test "$(jq -r .targetCommitish "$RUNNER_TEMP/release.json")" = "$GITHUB_SHA"
+          if [[ "$(jq -r .isDraft "$RUNNER_TEMP/release.json")" == true ]]; then
+            gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          fi
+
+      - name: Check the public ZIP against SHA256SUMS
+        run: |
+          set -euo pipefail
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION"
+          zip="monster-biyori-$VERSION.zip"
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/releases/$VERSION/SHA256SUMS" -o SHA256SUMS
+          curl --retry 5 -fsSL "$base/$zip" -o "$zip"
+          head -n 1 SHA256SUMS | sha256sum --check -
+      - name: Confirm Pages game and launcher are live
+        run: |
+          set -euo pipefail
+          root=https://lion000097.github.io/monster-biyori
+          for i in {1..50}; do
+            if curl -fsSL --max-time 15 "$root/latest.json?verify=$GITHUB_SHA-$i" -o latest.json && jq -e --arg v "$VERSION" '.version==$v' latest.json; then
+              echo "$(jq -r .sha256 latest.json)  launcher-game.html" | grep -Fx -f - SHA256SUMS
+              for f in game.html launcher-game.html town-unlocks-$VERSION.js; do
+                path="releases/$VERSION/$f"
+                if [ "$f" = game.html ]; then path=game.html; fi
+                curl -fsSL --retry 3 "$root/$path?verify=$GITHUB_SHA" -o "$f"
+              done
+              tail -n +2 SHA256SUMS | sha256sum --check -
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1

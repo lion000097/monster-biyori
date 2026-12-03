@@ -1,0 +1,38 @@
+/* One texture, a four-by-four grid of square sprites. Labels retain their own font. */
+.by82{display:inline-block;position:relative;width:1.36em;height:0;vertical-align:middle;pointer-events:none;flex-shrink:0;--by-size:1.42em}
+.by82::before,.resource-icon[class*=ri-]::before{
+ content:"";display:block;pointer-events:none;background-image:url(@atlas@);
+ background-repeat:no-repeat;background-size:400% 400%;
+ background-position:var(--by-x) var(--by-y);width:var(--by-size);height:var(--by-size)
+}
+.by82::before{position:absolute;top:0;left:50%;transform:translate(-50%,-52%)}
+body .layout #resources .resource-icon{background:none;--by-size:29px;flex:0 0 30px}
+body #mobileMenu12521 .tabs .by82{width:24px;--by-size:24px;margin-right:1px}
+body #mobileMenu12521 .tabs .tab.on .by82::before,
+body #mobileDock12521 .by82::before,body #mobileMore12521 .by82::before{filter:drop-shadow(0 0 1px #fff2bd9c)}
+body #mobileDock12521 .by82{width:19px;--by-size:19px}
+body #mobileMore12521 .by82{width:22px;--by-size:22px}
+body .tree-cost .by82{width:1.18em;--by-size:1.38em}
+body .ranch-name-heading .by82{width:1.2em;--by-size:1.38em}
+body .bestiary-toolbar .by82{width:1.22em;--by-size:1.32em}
+@media(max-width:373px){
+ body #mobileDock12521 .by82{width:16px;--by-size:16px}
+ body #mobileMenu12521 .tabs .by82{width:20px;--by-size:20px;margin-right:0}
+}
+@media(forced-colors:active){.by82::before,.resource-icon[class*=ri-]::before{forced-color-adjust:none}}
+.by82-coins,.resource-icon.ri-money{--by-x:0%;--by-y:0%}
+.by82-food,.resource-icon.ri-food{--by-x:33.333333%;--by-y:0%}
+.by82-stock,.resource-icon.ri-stock{--by-x:66.666667%;--by-y:0%}
+.by82-magic,.resource-icon.ri-magic{--by-x:100%;--by-y:0%}
+.by82-fame,.resource-icon.ri-fame{--by-x:0%;--by-y:33.333333%}
+.by82-management{--by-x:33.333333%;--by-y:33.333333%}
+.by82-build{--by-x:66.666667%;--by-y:33.333333%}
+.by82-monster{--by-x:100%;--by-y:33.333333%}
+.by82-staff{--by-x:0%;--by-y:66.666667%}
+.by82-research{--by-x:33.333333%;--by-y:66.666667%}
+.by82-adventure{--by-x:66.666667%;--by-y:66.666667%}
+.by82-raid{--by-x:100%;--by-y:66.666667%}
+.by82-bestiary{--by-x:0%;--by-y:100%}
+.by82-treasure{--by-x:33.333333%;--by-y:100%}
+.by82-achievements{--by-x:66.666667%;--by-y:100%}
+.by82-map{--by-x:100%;--by-y:100%}
