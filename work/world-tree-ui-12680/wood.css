@@ -1,0 +1,138 @@
+/* World Tree skin. Paint existing boxes without changing their hit areas. */
+:root {
+ --grove-wood:url(@rim@);
+ --grove-head:url(@leaf@);
+ --grove-tree:url(@tree@);
+ --grove-roots:url(@root@);
+ --grove-paper:url(@paper@);
+ --grove-line:#d5be91; --grove-ink:#244632; --grove-key:#306548;
+ --grove-card:#fffaf0; --grove-soft:#eff2dc; --grove-gold:#b57e39;
+ --mint:#3e7853; --mint-dark:#2c6142; --line:#ddcea9;
+ --cream:#fffaf0; --ink:#263f32;
+}
+body{background:radial-gradient(ellipse at 35% 0,#fffbee 0,#edf0d9 46%,#dce6d1 100%) fixed}
+body .brand-badge{background:#406847;border-color:#ffe9b0;box-shadow:inset 0 -5px #2b4d33,0 4px #bdbca0}
+body .brand small,.world-title small,body .footer{color:#526e50}
+body .clock,body .speed-group{color:#375938;background:#e1e9cc;border-color:#bac9a2}
+body .speed-group button{color:#3f6647}
+body .speed-group button.on,body .button.primary{background:var(--grove-key);border-color:#204f32;color:white;box-shadow:0 2px #1c4930}
+body .button:not(.primary){border-color:#cdb78c;background:var(--grove-card);box-shadow:0 2px #cebd95}
+body .button:not(.warn,.primary){color:var(--grove-ink)}
+body .layout .panel,body #battlePanel,body .tree-summary,body #buildingMenu,body #modalContent,
+body #ranchGuideDialog,body #ranchTabWarning12556,body #mobileMore12521,body #journeyMap12554{
+ --grove-h:49px;--grove-foot:25px;--grove-rim:6px;--grove-art:var(--grove-head);
+ background:
+  var(--grove-art) center top/100% var(--grove-h) no-repeat,
+  var(--grove-roots) center bottom/100% var(--grove-foot) no-repeat,
+  var(--grove-paper) left top/245px 154px repeat #fdf1d6!important;
+ border-color:#b78343!important;
+ border-radius:7px!important;
+ border-image:var(--grove-wood) 21 26 24 26/var(--grove-rim) stretch!important;
+ box-shadow:0 3px 0 #996935,0 6px 13px #43321423!important;
+ color:var(--grove-ink)
+}
+body .layout .world-shell{--grove-h:70px;--grove-foot:28px;--grove-rim:7px}
+body .layout .side-right .panel:first-of-type{--grove-h:63px}
+body .layout .side-left .panel{--grove-h:45px}
+body .layout #financePanel,body .layout #battlePanel{--grove-h:55px}
+body #modalContent{--grove-h:68px;box-shadow:0 15px 70px #09211b66!important}
+body #ranchGuideDialog,body #ranchTabWarning12556{--grove-h:65px;--grove-rim:7px}
+body #buildingMenu{--grove-h:44px;--grove-foot:20px;--grove-rim:5px}
+body .tree-summary{--grove-art:var(--grove-tree);--grove-h:57px;--grove-foot:20px;--grove-rim:4px;box-shadow:0 2px 0 #bd955a!important}
+body #buildingMenu[data-grove="worldtree"]{--grove-art:var(--grove-tree)}
+body #journeyMap12554{--grove-h:30px;--grove-rim:4px}
+body :is(.panel-heading,.ranch-name-heading,.tree-heading,.map-menu-body header,.guide-head,.battle-caption,.journey-map-head) :is(h2,h3,strong,small,.subtext,#ranchName,#battleResult),
+body #modalContent>h2,body .world-title small,body .mobile-drawer-head12521 strong{
+ color:#213e28;text-shadow:0 0 2px #fffadc,0 0 4px #fffadc,1px 1px 0 #fff6ce,-1px -1px 0 #fff6ce
+}
+body :is(.panel-heading,.tree-heading,.map-menu-body>header,.guide-head,.journey-map-head,.world-header),body #battlePanel .battle-caption{
+ background:linear-gradient(90deg,#fff8da00,#fff7d578 9%,#fffbe54d 85%,#fffbde00);
+ border-color:#be965a
+}
+body .tree-heading :is(h3,strong),body .ranch-name-heading #ranchName,body .map-menu-body header>strong,body .panel-heading h2{
+ background:#fffbdfab;box-shadow:0 0 5px 2px #fffbdfac;border-radius:5px
+}
+body .world-title small{color:#47603c}
+body .world-header :is(.world-tag,#sceneCamera81),body .ranch-time81,body .map-toolbar,body #roadCheck,body .map-nav button,body .tree-benefits,body .chip{
+ color:#385734;background-color:#f2f1d8;border-color:#cbc399
+}
+body #battlePanel .battle-caption{color:#213d2a;text-shadow:0 1px 2px #fffbe0;border-color:#b28548}
+body #battlePanel :is(.battle-log,.battle-info,.battle-status),body .game-log,body .resources,body .quests{background-color:transparent}
+body .side-right .tabs{background:transparent}
+body .side-right .tabs .tab,body #mobileMore12521 button,body #mobileDock12521 button{
+ background:#fff9e9;color:#375039;box-shadow:inset 0 0 0 1px #cdb68c,0 1px 1px #593e1612
+}
+body .side-right .tabs .tab.on,body #mobileDock12521 button[aria-expanded=true],body #mobileDock12521 button.on,
+body #mobileMore12521 button[aria-pressed=true],body .bestiary-toolbar button.on,body #treeGrow{
+ background:#306548;color:#fffef0;box-shadow:inset 0 0 0 1px #285135,0 2px 0 #204e31
+}
+body :is(.small-button,.wide-button):not(.secondary,.danger,.warn,.staff-fire192,.red,[class*="delete"]){background-color:var(--grove-key);border-color:#265033;color:white}
+body :is(.small-button.secondary,.wide-button.secondary,.ranch-guide-skip),body #modalContent .button:not(.primary,.warn){
+ background:var(--grove-card);box-shadow:inset 0 0 0 1px #cfba90;color:#31553a;border-color:#d0b78d
+}
+body .layout :is(.info-card,.management-card,.build-option,.entity-row,.research-option,.treasure-card,.party-unit,.trophy-card193,.fight-row,.adventure-stage,.build-filters80,.boss-entry192,.barn-entry,.guide-page,.tree-gap-jump12662,.tree-resources12669 li,.stat-row,.quest,.tip-box,.build-locks1264,.v137-list-toolbar,.daily-food-scenario12556,.expedition-card,.boss-panel192,.boss-grid192,.adventure-card):not(.selected,.active,.on,.earned,.locked,[aria-pressed=true]),
+body #modalContent :is(.guide-pages,.barn-body,.barn-card,.journal-spread,.guide-topic,.stand-body),
+body .ranch-guide-bubble,body #buildingMenu details,body #buildingMenu .management-card{
+ background-color:var(--grove-card);border-color:var(--grove-line);color:var(--grove-ink)
+}
+body #buildFilters80,body #tabBody .build-option.locked,body #tabBody .build-locks1264{background-color:#f9efd6;border-color:#d3be93}
+body #tabBody .build-option.locked .option-desc,body #tabBody :is(.option-desc,.entity-sub,.research-desc,.mini-note,.tiny-note),body .tree-growth-notice1257 small,
+body .layout :is(.ranch-time81 small,.resources .resource-label,.log-entry .log-time,.map-hint,.build-fields80 label,.subtext),body #modalContent .guide-head small{color:#625a41}
+body .layout :is(.pill,.building-icon,.monster-avatar,.research-level,.treasure-icon,.boss-loop-status,.facility-role-current12669,.resource-icon){background-color:#eef1d7;color:#35583c}
+body .layout :is(.section-label,.help-topic-link,.tree-summary h4,.tree-benefits,.map-menu-body summary,.management-card h3,.party-label94,.tree-gap-content12669>small){color:#305d3e}
+body .layout :is(select,input:not([type=checkbox],[type=range],[type=radio]),.staff-select),body #modalContent :is(input,select){background-color:#fffef6;border-color:#baa67e;color:#294633}
+body .layout :is(.tree-growth-notice1257,#treeFacilityDetails12669,.field-budget12557,.resource-field){background-color:#fbf4dc;border-color:#d7be89}
+body .layout .tree-growth-notice1257[data-ready=true]{background-color:#e5efd0;border-color:#99b28c}
+body .layout progress{accent-color:#4a7d49}
+body .layout progress::-webkit-progress-value{background:#508251}
+body .layout progress::-moz-progress-bar{background:#508251}
+body #buildingMenu[data-grove=palace]{
+ background:linear-gradient(#253a5a 0 40px,#e1b562 40px 42px,transparent 42px),var(--grove-paper) #fff4dc!important;
+ border-image:none!important;border-color:#c79645!important;
+ box-shadow:inset 0 0 0 3px #1c3355,inset 0 0 0 4px #e9c47d,0 3px 0 #112343,0 5px 12px #1023424a!important;color:#223858
+}
+body #buildingMenu[data-grove=palace] .map-menu-body{background:linear-gradient(#253a5a,#253a5a) top/100% 40px no-repeat local,var(--grove-paper) #fff4dc;box-shadow:inset 0 0 0 3px #1c3355,inset 0 0 0 4px #e9c47d}
+body #buildingMenu[data-grove=palace] header{background:#253a5a}
+body #buildingMenu[data-grove=palace] #buildingMenuName{color:#ffe4a1;text-shadow:none;background:none;box-shadow:none}
+body #buildingMenu[data-grove=palace] :is(header button,.map-menu-tools button:first-child){color:#ffedc6;background:#2a466b;border-color:#e9bd75}
+body #tabBody .build-option:has([data-id="palace"]){background:#fff7e6;border-color:#bb9358;box-shadow:inset 0 0 0 2px #294463}
+body #tabBody .build-option:has([data-id="palace"]) .option-name{color:#233c5b}
+body #mobileDock12521{background:#e6cc97;border-top-color:#a5793c}
+body .layout .mobile-drawer-head12521{background:var(--grove-head) center/100% 100% no-repeat #fff3d3;border-color:#bf8d50;color:var(--grove-ink)}
+body .layout .mobile-drawer-head12521 button{background:var(--grove-card);color:#31583b;box-shadow:inset 0 0 0 1px #bc9a64}
+body #mobileMore12521{--grove-h:47px}
+body .ranch-guide-bubble{background:#fff9e8;color:#33462b;border-color:#c49b61}
+body .ranch-guide-speaker,body .ranch-guide-bubble h2{color:#2d563a}
+body #modalContent .guide-head{border-color:#c49b61}
+body .toast:not(.error,.warn,.rare){color:#fffaec;background:#2f5c40;border-color:#e3c798}
+body .folio91 .folio-paper91,body #rareDiscoveryStage .rare-sheet{border-color:#bd9551}
+body #rareDiscoveryCard{border-color:#c79a52}
+body .layout :is(button,summary,select,input):focus-visible,body #modalContent :focus-visible{outline:2px solid #8c4b11;outline-offset:1px}
+@media(hover:hover){body .side-right .tabs .tab:not(.on):hover,body .layout .small-button.secondary:not(:disabled):hover{background:#f7e6b9;color:#26462b}}
+@media(max-width:780px){
+ body .layout .world-shell{--grove-h:59px;--grove-rim:5px;--grove-foot:14px}
+ body .layout .world-header{background:linear-gradient(90deg,#fffcdd8c,#fff8d542,#fff8d500)}
+ body #mobileStats12521,body #mobileNews12521,body #mobileMenu12521{background-color:#f9efd8;border-color:#c49d60}
+ body .layout .panel{--grove-rim:5px}
+}
+@media(forced-colors:active){body .layout .panel,body #battlePanel,body #modalContent,body #buildingMenu,body .tree-summary{background:Canvas!important;border-image:none!important;border-color:CanvasText!important}}
+/* Leave a quiet margin behind the map status and popover text. */
+body .layout .world-shell{--grove-foot:15px}
+body .canvas-footer span{background:#fff7e1e8;box-shadow:0 0 3px 2px #fff7e1da;color:#555237;border-radius:3px}
+body #buildingMenu .map-menu-body header{background:var(--grove-head) center/100% 100% no-repeat #f9f3d2}
+body #buildingMenu[data-grove=worldtree] .map-menu-body header{background-image:var(--grove-tree)}
+body #buildingMenu .map-menu-body{background:var(--grove-paper) left top/245px 154px repeat #fdf1d6;background-clip:content-box}
+body #buildingMenu[data-grove=palace] .map-menu-body header{background:#253a5a}
+body #buildingMenu[data-grove=palace] .map-menu-body{background:var(--grove-paper) #fff4dc}
+body #buildingMenu[data-grove=palace] .map-menu-body header{box-shadow:0 1px 0 #c49752}
+body .layout .tree-heading{background:transparent}
+body .layout .tree-heading>h3{box-shadow:0 0 4px #fff4cf;background:#fffae37a}
+body .layout .tab-body .build-option:not(.locked,.selected) .option-desc{color:#635c48}
+body #battlePanel .battle-stats{background:#fff6df;color:#374730}
+body .layout .panel-heading .subtext{color:#415c39}
+body .layout .panel-heading #autoLabel{background:#fffcdfcc;box-shadow:0 0 4px 2px #fffcdf99;border-radius:3px}
+body .layout .world-title small{background:#fffbe3a8;box-shadow:0 0 5px #fffbe3}
+@media(max-width:780px){
+ body .layout #battlePanel{--grove-h:70px}
+ body .layout #battlePanel .battle-caption :is(strong,#battleResult){background:#fff9dba8;box-shadow:0 0 4px 2px #fff9dbb3;border-radius:4px}
+}
