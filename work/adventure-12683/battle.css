@@ -1,0 +1,13 @@
+#adventure-theatre75[hidden],#watch75[hidden],#adventure-theatre75 button[hidden]{display:none!important}
+#adventure-theatre75{position:fixed;inset:0;z-index:2147483500;background:#13291e;display:grid;place-items:center;color:#fff4c6;isolation:isolate;pointer-events:auto;touch-action:manipulation;overscroll-behavior:contain;font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif}
+#adventure-theatre75 .frame75{position:relative;max-width:100vw;max-height:100dvh;overflow:hidden}
+#adventure-theatre75 canvas{display:block;width:100%;height:100%;image-rendering:auto;border:0;box-shadow:none;border-radius:0}
+#adventure-theatre75 .bar75{display:flex;align-items:stretch;gap:.45em;position:absolute}
+#adventure-theatre75 button,#watch75{background:#275939;color:#fff6d9;display:block;border:1.4px solid #194627;letter-spacing:0;min-height:0;min-width:0;width:auto;height:auto;padding:0 .94em;line-height:1;font:inherit;font-weight:700;border-radius:.43em;box-shadow:none;cursor:pointer;white-space:nowrap}
+#adventure-theatre75 button[data-hide75]{color:#28482c;border-color:#9f784a;background:#fff8e3}
+#adventure-theatre75.finished75 .bar75{top:auto!important;right:5%!important;bottom:4.6%;height:6.4%!important}
+#adventure-theatre75.finished75 button[data-hide75]{background:#275939;color:#fff6d9}
+#adventure-theatre75 button:focus-visible,#watch75:focus-visible{outline:3px solid #ffa937}
+#watch75{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:21005;font-size:14px;min-height:38px;box-shadow:0 2px 8px #0004;border:2px solid #d9b96a}
+#adventure-theatre75 .sr75{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body:has(#adventure-theatre75:not([hidden])){overflow:hidden!important}
