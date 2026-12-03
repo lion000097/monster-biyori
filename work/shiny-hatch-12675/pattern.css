@@ -1,0 +1,29 @@
+#rareDiscoveryStage[data-kind=pattern]{
+  width:min(548px,calc(100% - 18px),108vh);padding:4px;
+  background:linear-gradient(133deg,#b67a3d,#ffeab5 16%,#92633c 36%,#f3cd87 59%,#97613c 77%,#ffe4a6);
+  box-shadow:0 6px 18px #142138a6,inset 0 0 0 1px #ffe8ad,inset 0 0 0 3px #865838;
+}
+#rareDiscoveryStage[data-kind=pattern] .rare-heading{
+  top:9px;font:750 clamp(13px,1.45vw,17px)/1.3 "Yu Mincho","Noto Serif CJK JP",serif;
+  color:#ffedbc;letter-spacing:.12em;text-shadow:0 2px 2px #11172b;
+}
+#rareDiscoveryStage[data-kind=pattern] .rare-caption{
+  box-sizing:border-box;min-height:65px;padding:6px 3px;display:flex;gap:2px 8px;flex-wrap:wrap;align-content:center;
+  background:linear-gradient(110deg,#152438,#294261 47%,#142339);
+  border-top:1px solid #d3ad69;color:#fff1cd;
+}
+#rareDiscoveryStage[data-kind=pattern] .rare-rank{
+  background:linear-gradient(#ffefaa,#e7b658);border-color:#ffe39b;color:#61391f;font-size:15px;
+}
+#rareDiscoveryStage[data-kind=pattern] .pattern-tip{width:100%;font-size:14px;color:#ffe2a2;font-weight:700}
+#rareDiscoveryStage .pattern-sample{
+  position:absolute;pointer-events:none;left:50%;top:0;width:24%;height:auto;aspect-ratio:1;display:block;margin:0;
+  filter:drop-shadow(0 3px 2px #4c2c2159);transform:translate(-50%,-50%);
+}
+@media(max-width:600px),(max-height:480px){
+  #rareDiscoveryStage[data-kind=pattern] .rare-heading{top:5px}
+  #rareDiscoveryStage[data-kind=pattern] .rare-caption{min-height:55px;gap:2px 5px}
+  #rareDiscoveryStage[data-kind=pattern] .rare-caption strong{font-size:15px}
+  #rareDiscoveryStage[data-kind=pattern] .pattern-tip{font-size:12px}
+  #rareDiscoveryStage[data-kind=pattern] .rare-rank{font-size:12px}
+}

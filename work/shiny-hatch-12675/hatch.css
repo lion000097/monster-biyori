@@ -1,0 +1,33 @@
+#rareDiscoveryCard .hatch-icon,
+#rareDiscoveryCard[data-kind=hatch] canvas:not(.hatch-icon){display:none}
+#rareDiscoveryCard[data-kind=hatch] .hatch-icon{display:block;width:29px;height:36px}
+#rareDiscoveryCard[data-kind=hatch]{background:linear-gradient(145deg,#fff9dc,#f2e2b1);border-color:#77603d}
+#rareDiscoveryCard[data-kind=hatch] .rare-count{background:#366557}
+#rareDiscoveryStage[data-kind=hatch]{
+  width:min(548px,calc(100% - 18px),112vh);padding:4px;
+  background:linear-gradient(135deg,#ffe6a2,#a97947 22%,#f8db93 44%,#93663c 72%,#ffe5a3);
+  box-shadow:0 7px 22px #0b222e99,inset 0 0 0 1px #ffe9b1,inset 0 0 0 3px #90613d;
+}
+#rareDiscoveryStage[data-kind=hatch] .rare-heading{
+  top:10px;font:750 clamp(13px,1.45vw,17px)/1.3 "Yu Mincho","Noto Serif CJK JP",serif;
+  color:#ffeabe;letter-spacing:.13em;text-shadow:0 2px 2px #0c2031;
+}
+#rareDiscoveryStage[data-kind=hatch] .rare-caption{
+  background:linear-gradient(105deg,#132e38,#244b4c 48%,#122d38);
+  color:#ffedc8;border-top:1px solid #d3b172;gap:6px;min-height:50px;padding:5px 8px;flex-wrap:wrap;
+}
+#rareDiscoveryStage[data-kind=hatch] .rare-rank{
+  font:700 12px/1.4 sans-serif;background:#ffebaa;color:#58402d;border-color:#f7cc79;
+}
+#rareDiscoveryStage[data-kind=hatch] .hatch-nickname{font-size:14px;color:#d4efda;overflow-wrap:anywhere}
+#rareDiscoveryStage[data-kind=hatch] .rare-ornament{color:#ecc888}
+@media(max-width:600px){
+  #rareDiscoveryCard[data-kind=hatch] strong{font-size:12px;gap:2px}
+  #rareDiscoveryCard[data-kind=hatch] .hatch-icon{width:24px;height:30px}
+  #rareDiscoveryStage[data-kind=hatch] .rare-heading{top:5px}
+  #rareDiscoveryStage[data-kind=hatch] .rare-caption{gap:3px;min-height:42px}
+  #rareDiscoveryStage[data-kind=hatch] .hatch-nickname{font-size:12px}
+}
+@media(max-height:480px){
+  #rareDiscoveryStage[data-kind=hatch]{width:min(445px,calc(100% - 18px),113vh)}
+}
