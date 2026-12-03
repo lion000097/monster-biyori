@@ -24,7 +24,7 @@ with sync_playwright() as p:
   page.goto('http://127.0.0.1:8779/out/'+edition+'.html',wait_until='domcontentloaded',timeout=60000)
   page.wait_for_function("document.querySelector('#game') && document.querySelectorAll('[data-speed]').length===4 && document.querySelector('footer').textContent.includes('1.26.84')",timeout=55000)
   page.wait_for_function("(k)=>Array.isArray(JSON.parse(localStorage.getItem(k)).buildingUpdateDelivery?.known)",arg=KEY,timeout=7500)
-  page.evaluate("(k)=>{let s=JSON.parse(localStorage.getItem(k));s.buildingUpdateDelivery.pending=[];localStorage.setItem(k,JSON.stringify(s));}",KEY)
+  page.add_init_script("(()=>{const k="+json.dumps(KEY)+";let s=JSON.parse(localStorage.getItem(k));if(s?.buildingUpdateDelivery){s.buildingUpdateDelivery.pending=[];localStorage.setItem(k,JSON.stringify(s));}})();")
   page.reload(wait_until='domcontentloaded')
   page.wait_for_function("document.querySelector('#game') && document.querySelector('footer').textContent.includes('1.26.84')",timeout=55000)
   page.evaluate("""document.querySelectorAll('dialog[open]').forEach(d=>d.close())""")
