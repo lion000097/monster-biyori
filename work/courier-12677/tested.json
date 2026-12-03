@@ -1,0 +1,8 @@
+{
+  "version": "1.26.77",
+  "web_sha256": "59588f9e127354aaedf83ef5d5d889241c44e123d2a4f5c94ade1f1e249d629b",
+  "launcher_sha256": "7dfa4526028977fa7e5d8c3b3ae2146f05b10b17d109e62513886c61334502fd",
+  "bank_sha256": "f49357cf1667ff7b88d9264a979068782b4a4996c92bf94f9b11e24c258e0728",
+  "launcher_expected_game_sha256": "eff25134f7db2f30efbcb8f276954dcc27295d72e3bd5bd180fb0e5a1e5fb16d",
+  "launcher_bytes": 4193037
+}
