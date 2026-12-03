@@ -1,0 +1,1 @@
+v1.26.75を基準に work/yuguru-evolution-12676 に実装。確認済みの値は tested.json、最終ZIPの記録は releases/1.26.76/checked.json と SHA256SUMS に保存。
