@@ -1,0 +1,95 @@
+--- a/game.html
++++ b/game.html
+@@ -20498,0 +20499 @@
++let mapJourneyHasNewPaint=false;
+@@ -20579 +20580 @@
+- if(!mapJourney12554.hidden&&(!mobileMedia12521?.matches||mobilePane12521==='map')){
++ if(!mapJourneyHasNewPaint&&!mapJourney12554.hidden&&(!mobileMedia12521?.matches||mobilePane12521==='map')){
+@@ -27735 +27736,2 @@
+- const dock=root.firstChild,C=dock.firstChild,g=C.getContext('2d',{alpha:false}),art={},skip=root.querySelector('[data-skip75]'),back=root.querySelector('[data-hide75]'),ann=root.querySelector('[role=status]');
++ let g=root.firstChild.firstChild.getContext('2d',{alpha:false}),miniMode=false,lastMiniPaint=-100,lastMiniKey='';
++ const dock=root.firstChild,C=dock.firstChild,art={},skip=root.querySelector('[data-skip75]'),back=root.querySelector('[data-hide75]'),ann=root.querySelector('[role=status]');
+@@ -27915,2 +27917,2 @@
+- const w=compact?F*.466:Math.min(F*.34,414*scale),x=foe?F-w-a:a,y=a,h=compact?51:62*scale;
+- const z=compact?11:17*scale;
++ const w=compact?F*.466:Math.min(F*.34,414*scale),x=foe?F-w-a:a,y=a,h=miniMode?26:compact?51:62*scale;
++ const z=miniMode?12:compact?11:17*scale;
+@@ -27922 +27924 @@
+- const bar=w-inset*2,H=compact?9:12*scale,Y=y+h*.64;
++ const bar=w-inset*2,H=miniMode?5:compact?9:12*scale,Y=y+h*.64;
+@@ -27932 +27934 @@
+- type(str,x,Math.max((compact?73:110*scale),y-size*.76*ease(0,.9,f)),size*(1+sin(pi*step(0,.38,f))*.115),c,'center',false,900,Math.max(3,size*.155));g.restore()
++ type(str,x,Math.max((miniMode?42:compact?73:110*scale),y-size*.76*ease(0,.9,f)),size*(1+sin(pi*step(0,.38,f))*.115),c,'center',false,900,Math.max(3,size*.155));g.restore()
+@@ -27976 +27978 @@
+-  S=scene;if(manual)autoHide=false;scenePhase='walk';screen='';lastInput='';
++  S=scene;lastMiniKey='';lastMiniPaint=-100;if(manual)autoHide=false;scenePhase='walk';screen='';lastInput='';
+@@ -28046 +28048 @@
+-  if(!shown||document.hidden||backgroundStepping12651){S=null;shown=false;setView()}
++  if(document.hidden||backgroundStepping12651||(!shown&&(S.loop||!journey12554.get(b)))){S=null;shown=false;setView()}
+@@ -28200,2 +28202,2 @@
+-  const base=Math.min(F/(compact?5.65:9.28),B/(compact?5.16:3.68));
+-  const pro=compact?[[.389,.641],[.278,.914],[.135,.637]]:[[.384,.704],[.247,.903],[.11,.682]];
++  const base=miniMode?B*.405:Math.min(F/(compact?5.65:9.28),B/(compact?5.16:3.68));
++  const pro=miniMode?[[.365,.86],[.247,.95],[.12,.88]]:compact?[[.389,.641],[.278,.914],[.135,.637]]:[[.384,.704],[.247,.903],[.11,.682]];
+@@ -28206 +28208,2 @@
+-   if(m.boss){x=.746;y=.832;size=Math.min(B*.526,F*(compact?.365:.23),base*2.13);if(watery(m))size*=.91}
++   if(miniMode&&!m.boss&&members.length<3){y=members.length===1?.91:i===0?.94:.86}
++   if(m.boss){x=.746;y=miniMode?.96:.832;size=Math.min(B*(miniMode?.66:.526),F*(compact?.365:.23),base*2.13);if(watery(m))size*=.91}
+@@ -28219 +28222 @@
+-  const h=compact?32:42*scale,f=compact?14:19*scale,w=Math.min(F-18,(text.length+2.2)*f);
++  const h=miniMode?22:compact?32:42*scale,f=miniMode?14:compact?14:19*scale,w=Math.min(F-18,(text.length+2.2)*f);
+@@ -28349 +28352 @@
+-  const num=compact?Math.min(F*.053,24):Math.min(36*scale,base*.285);
++  const num=miniMode?17:compact?Math.min(F*.053,24):Math.min(36*scale,base*.285);
+@@ -28353 +28356 @@
+-  const inset=compact?F*.022:19*scale,sum=a=>a.reduce((s,x)=>s+x,0);
++  const inset=miniMode?4:compact?F*.022:19*scale,sum=a=>a.reduce((s,x)=>s+x,0);
+@@ -28358 +28361 @@
+-   let x=F*.526,y=compact?B*.278:B*.259;g.save();g.globalAlpha=warn;
++   let x=F*.526,y=miniMode?B*.38:compact?B*.278:B*.259;g.save();g.globalAlpha=warn;
+@@ -28428,0 +28432,34 @@
++ // The small map window shares the theatre's stage, actors and event timings, not its layout.
++ function drawMini(now){
++  if(!ready||!S||shown||S.loop||S.owner!==state||document.hidden||mapJourney12554.hidden||
++     (mobileMedia12521?.matches&&mobilePane12521!=='map'))return false;
++  const b=state.battle,u=journey12554.get(b),p=!b&&lastJourney12554?.ranch===state?lastJourney12554:null;
++  if(b&&b!==S.b||!u&&!p||p&&p.stage!==S.stage)return false;
++  const phase=p?.phase||u.phase;
++  const key=phase+':'+(b?.round??0);
++  if(key===lastMiniKey&&now-lastMiniPaint<1000/28&&now>=lastMiniPaint)return true;
++  const layoutBefore=[g,F,B,compact,scale,lastActorBoxes,lastHpBoxes];
++  const width=mapJourneyCanvas12554.width,height=mapJourneyCanvas12554.height;
++  g=mapJourneyCtx12554;F=480;B=height*F/width;scale=.58;compact=true;miniMode=true;
++  lastActorBoxes=[];lastHpBoxes=[];
++  g.save();
++  try{
++   g.setTransform(width/F,0,0,height/B,0,0);
++   if(p){
++    scenery(S.t,.76);
++    layout(S.party,[])[0].forEach((pos,i)=>actor(S.party[i],pos,0,0,0,1,p.phase==='lose'?.24:0));
++    if(p.phase==='clear'&&adventureGoal.naturalWidth){
++     const w=B*.39;g.drawImage(adventureGoal,F*.75,B*.86-w*57/46,w,w*57/46);
++    }
++    badge(p.phase==='lose'?'敗北':'ゴール！',.166);
++   }else if(u.phase==='fight'){
++    const r=S.event;
++    combat(r,r?S.t-r.at:0);
++   }else travel(u);
++   lastMiniKey=key;lastMiniPaint=now;
++   return true;
++  }finally{
++   g.restore();
++   [g,F,B,compact,scale,lastActorBoxes,lastHpBoxes]=layoutBefore;miniMode=false;
++  }
++ }
+@@ -28437 +28474 @@
+- return {begin,openTurn,hit,reply,finish,prize,rare,tick,book,draw,skipNow,active:()=>ready&&!!S&&shown,
++ return {begin,openTurn,hit,reply,finish,prize,rare,tick,book,draw,drawMini,skipNow,active:()=>ready&&!!S&&shown,
+@@ -28443 +28480,6 @@
+-drawBattle=function(now){stageLens75.draw(now);if(!stageLens75.active())return nativeBattlePaint75(now)};
++drawBattle=function(now){
++ stageLens75.draw(now);
++ if(stageLens75.active())return;
++ mapJourneyHasNewPaint=stageLens75.drawMini(now);
++ return nativeBattlePaint75(now);
++};
