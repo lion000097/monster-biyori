@@ -535,3 +535,5 @@ exclude:
   - "releases/1.26.71/launcher-game.html"
   - "releases/1.26.72/game.html"
   - "releases/1.26.72/launcher-game.html"
+  - "releases/1.26.73/game.html"
+  - "releases/1.26.73/launcher-game.html"
