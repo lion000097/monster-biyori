@@ -676,3 +676,6 @@ exclude:
   - "releases/1.26.9/town-motion-1.25.96.js"
   - "releases/1.26.9/town-terrain-1.26.1.js"
   - "releases/1.26.9/world-tree-1.26.2.js"
+  - "releases/1.26.87/game.html"
+  - "releases/1.26.87/launcher-game.html"
+  - "releases/1.26.87/town-unlocks-1.26.87.js"
