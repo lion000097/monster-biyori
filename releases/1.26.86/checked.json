@@ -1,0 +1,13 @@
+{
+  "version": "1.26.86",
+  "web_sha256": "1db79f6753a298d64f4036c79fefe40eeec80e423c739e1e6fc01d126d3ac1b3",
+  "launcher_sha256": "fc1ab41977d86033924a030dca2b0b9480cc48e551742c7de0693aa8100ce2a2",
+  "bank_sha256": "0d6df2d98fb883093b15ada6f3a99c6b28938fc95c052a2335bce4de5c77830f",
+  "launcher_expected_game_sha256": "3f1d22d9f9d440fc271b609ab6f14f3b9d1184ebef3b8c43147835cccbdbb35f",
+  "launcher_bytes": 4193037,
+  "zip_name": "monster-biyori-1.26.86.zip",
+  "zip_sha256": "9d7835483c7f3e1d67a3cb099f0bdf1db1a663f33bbe2dc9f7d87d05b9547779",
+  "zip_bytes": 59237794,
+  "zip_entries": 788,
+  "full_zip_crc_passes": 1
+}
