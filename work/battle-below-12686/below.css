@@ -1,0 +1,23 @@
+/* The full scene participates in normal layout on both sides of the mobile breakpoint. */
+#battlePanel{min-width:0;overflow-anchor:none}
+#battlePanel .battle-caption{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+#battlePanel .battle-caption strong{margin-right:auto}
+#battlePanel .battle-caption button{white-space:nowrap}
+#battlePanel:has(#adventure-theatre75:not([hidden])) :is(.battle-scene,.return86),
+#battlePanel:has(#bossJournal[open]) .battle-scene{display:none!important}
+#battlePanel #adventure-theatre75{position:relative;inset:auto;z-index:auto;width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr);background:transparent;overscroll-behavior:auto;overflow:hidden;border-radius:6px}
+#battlePanel #adventure-theatre75 .frame75{max-width:100%;margin:auto}
+#battlePanel #adventure-theatre75 canvas{aspect-ratio:auto;image-rendering:auto}
+#battlePanel #bossJournal{position:relative;inset:auto;z-index:auto;max-width:100%;height:auto;padding:5px;grid-template-columns:minmax(0,1fr);background:#21362a;border-radius:6px}
+#battlePanel #bossJournal .journal-spread{width:100%}
+#battlePanel #bossJournal canvas{aspect-ratio:2/1;image-rendering:auto}
+#mobileMenu12521 #watch75{position:static;transform:none;width:100%;font-size:13px;min-height:34px;margin:6px 0 2px;box-shadow:none}
+@media(max-width:780px), (max-width:960px) and (hover:none) and (pointer:coarse){
+ body .layout #battlePanel{margin:6px 0 2px!important;padding:5px!important}
+ body .layout #battlePanel .battle-caption{font-size:11px;line-height:1.25;padding:6px;gap:4px}
+ body .layout #battlePanel .battle-caption button{font-size:11px;padding:4px 7px;min-height:29px}
+ body .layout #battlePanel .battle-caption strong{font-size:12px}
+ body .layout #battlePanel:has(#adventure-theatre75:not([hidden])) .battle-caption strong{display:none}
+ body .layout #battlePanel .battle-caption #battleStageBadge{margin-right:auto}
+ body .layout #battlePanel .battle-caption #battleResult{margin:0}
+}
