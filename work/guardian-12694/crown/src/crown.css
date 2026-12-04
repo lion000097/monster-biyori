@@ -1,0 +1,13 @@
+.raid-choice button{min-width:0;padding:4px 2px;font-size:13px}
+.raid-choice button[data-choose-raid=crown]{flex:1.35}
+.sealed93.crown94{--sky93:#97b578;--deep93:#163c32;--haze93:#f2ce74}
+.regal-panel.crown-panel{border-color:#ad8c4b;color:#294d3a}
+.crown-panel.regal-panel .yuguru-hero{background:radial-gradient(ellipse at 78% 52%,#a6b577,#336149 46%,#183c33 85%);border-bottom:3px double #ebce84}
+.crown-panel .yuguru-title strong{font-size:clamp(18px,1.5vw,22px);white-space:nowrap}
+.crown-panel .yuguru-title span,.crown-panel .yuguru-title small{color:#f4f2d1}
+.crown-panel .yuguru-recommend,.crown-panel [data-summary]:not(:empty){background:#ebf1de;border-left-color:#938339}
+.crown-panel [data-crown=fight],.raid-choice button[data-choose-raid=crown][aria-pressed=true]{background:linear-gradient(#487756,#22553e);color:#fff4ce;border:1px solid #a78b46}
+.gear-atlas-unknown12515 [data-equipment-art=crownSeal]{filter:brightness(0) opacity(.75)}
+.crown-panel .crown-live{display:block;width:100%;height:auto;background:#112b21;border-radius:8px;border:1px solid #ab8a45;margin:5px 0}
+.crown-panel.is-live .yuguru-body>:is(p:first-child,.yuguru-recommend,[data-lineup],[data-raid-action=party]){display:none}
+.crown-panel.is-live [data-status]{margin-block:5px}

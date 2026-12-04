@@ -1,0 +1,73 @@
+from pathlib import Path as P
+import base64,re,hashlib
+src=P('base').read_bytes()
+assert hashlib.sha256(src).hexdigest()=='0dd5ca1e63cafcad92bc850e280d77eb7f6c4b33045db6be17412595e331e99f'
+def uri(name):return 'data:image/'+name.split('.')[-1]+';base64,'+base64.b64encode(P('../art/'+name).read_bytes()).decode()
+ops=[]
+def sub(a,b,count=1):
+ x=a.encode();assert src.count(x)==count,(a,src.count(x),count)
+ for m in re.finditer(re.escape(x),src):ops.append((m.start(),m.end(),b.encode()))
+def pre(a,b):sub(a,b+'\n'+a)
+def post(a,b):sub(a,a+'\n'+b)
+sub('1.26.92','1.26.93-regal.2',3)
+sub('<title>もんすたー','<title>【非公開・レイド】もんすたー')
+sub('冒険の道中と全15ボスの登場・オート戦闘をリニューアル','非公開確認版　伝説級レイド')
+for m in re.finditer(rb"""(['"])(monster_biyori_(?:guarded_[a-z0-9_]+|save_v1|backup[a-z0-9_]+|unreadable_save_v1132|power_mode_12550))\1""",src):ops.append((m.start(2),m.start(2),b'biyori.private.regal93/'))
+pre('</head>','<style>'+P('style.css').read_text()+'</style>')
+pre('const characterCache = new Map();',P('regal.js').read_text().replace('__CELLS__',P('work/atlas.json').read_text()).replace('__HALL__',uri('hall.webp')))
+pre('function paintBossJournal(scene, t) {',P('intro.js').read_text())
+pre(' const cell = equipmentArtOrder12514.indexOf(id);',""" if(id==='regalSeal')return '<span class="equipment-pixel12514" data-equipment-art="regalSeal" aria-hidden="true" style="background-image:url("""+uri('seal.png')+""");background-size:100% 100%"></span>';""")
+pre(" yuguruBand:{", """ regalSeal:{name:'蒼冠の守護印',rarity:'UR',recipe:equipmentRecipe12513(20,5,60,1),attack:1.12,hp:15,defense:0,heal:0,guard:{hp:.35,value:.40},
+  unlockHint:'レイド「蒼冠の宮殿守・レガル」初勝利・再戦・周回で型紙を抽選（1%）。習得後は工房で自動製作（素材20個・キラキラ5個、進行60）。',
+  detail:'攻撃 +12%・味方HP +15。味方HPが35%以下のとき、敵の攻撃を40%軽減（1戦につき味方全体で1回）'}, """)
+sub('...expeditionEquipment12513,...bossEquipment12513];',"...expeditionEquipment12513,...bossEquipment12513,'regalSeal'];")
+sub("const equipmentTypes12512=[...craftableEquipment12513,'yuguruBand'];","const equipmentTypes12512=[...craftableEquipment12513.slice(0,-1),'yuguruBand','regalSeal'];")
+sub("!hasEquipmentBlueprint12513(id)&&equipmentInfo12512[id].rarity==='SSR'","!hasEquipmentBlueprint12513(id)&&['SSR','UR'].includes(equipmentInfo12512[id].rarity)")
+sub("if (!bossEquipment12513.includes(id)) return null;","if (id!=='regalSeal'&&!bossEquipment12513.includes(id)) return null;")
+sub("needsPattern:rarity==='SR'||rarity==='SSR'","needsPattern:rareEquipment12513.includes(id)")
+sub('if(!item.recipe)return item.unlockHint;', "if(id==='regalSeal'&&!regalOpen())return '未解放のレイド（2戦目）';if(id==='yuguruBand'&&!firstRaidOpen93())return '未解放のレイド（1戦目）';if(id==='regalSeal'||!item.recipe)return item.unlockHint;")
+sub('型紙で解放したSR・SSR','型紙で解放したSR・SSR・UR',2)
+sub('SR・SSRは型紙を見つけると','SR・SSR・一部のURは型紙を見つけると')
+sub("if(tab==='raid')raidPanel();","if(tab==='raid')renderRaidChoice();")
+sub("const source=e.source139==='raid'?", "const source=e.source139==='regal'?'レイドで発見 ・ レガルのたまご ・ ':e.source139==='raid'?")
+sub(' placeRaidEggs();\n}', ' placeRaidEggs();placeRegalEggs();\n}')
+sub("battle?.raid?'🌿 レイド　世界樹の聖域'", "battle?.raid==='regal'?'👑 レイド　蒼冠の広間':battle?.raid?'🌿 レイド　世界樹の聖域'")
+sub("='伝説級レイド ・ ユグル';","=b.raid==='regal'?'伝説級レイド ・ レガル':'伝説級レイド ・ ユグル';")
+sub("+'　ユグルHP '+","+(b.raid==='regal'?'　レガルHP ':'　ユグルHP ')+")
+sub("stage===null?'ユグル':stageLabel(stage)", "stage==='regal'?'レガル':stage===null?'ユグル':stageLabel(stage)")
+for win in ['true','false']:sub('finishYuguru(b,'+win+');',"(b.raid==='regal'?finishRegal:finishYuguru)(b,"+win+");")
+sub("b.log='世界樹の息吹！ '+b.log", "b.log=(b.raid==='regal'?'蒼冠の咆哮！ ':'世界樹の息吹！ ')+b.log")
+sub("b?.raid?'RAID  YUGURU'", "b?.raid==='regal'?'RAID  REGAL':b?.raid?'RAID  YUGURU'")
+sub("drawAdventureBackground(g,n,journey12554.get(b)?.progress,!!b?.raid);","if(b?.raid==='regal'&&regalHall.naturalWidth)g.drawImage(regalHall,0,145,896,238,0,0,400,106);else drawAdventureBackground(g,n,journey12554.get(b)?.progress,!!b?.raid);")
+pre("  if(kind===yuguruAdultKind)return raidSprite", "  if(kind===regalCub)return regalFrame(shiny?'cubShinyPortrait':'cubPortrait');if(kind===regalKind)return regalFrame(shiny?'shinyPortrait':'normalPortrait');")
+pre('  return index===yuguruEnemy?', "  if(index===regalEnemy)return regalFrame('battle');")
+pre('function townMotionAsset(monster) {',"townMotionSpecies.set('regalCub',{side:96,motion:'pair',four:true});townMotionSpecies.set('regal',{side:96,motion:'pair',four:true});")
+sub('pose.frame = townMotionGait[Math.floor(pose.travel / townMotionStepTiles)];',"""const phase=Math.floor(pose.travel/townMotionStepTiles)%4;
+  pose.frame = (monster.kind===regalKind||monster.kind===regalCub)?phase:townMotionGait[phase];""")
+pre('  const tile = pose.facing * 3 +',"""  if(asset.four)return regalFrame((monster.kind===regalCub?(monster.shiny?'cubShiny':'cub'):(monster.shiny?'shiny':'normal'))+pose.facing+(state.speed>0?(pose.frame||0)%4:0));""")
+sub("duration: reduced ? 1400 : raid ? 3550", "duration: reduced ? 1400 : battle.raid==='regal'?3950:raid ? 3550")
+pre('  const book = bossJournalBooks[raid ? 1 : 0];',"  if(scene.battle.raid==='regal'){paintRegalIntro(g,t,reduced);return}")
+post('  if (root.open) root.close();\n  root.hidden = true;',"""  if(scene.battle.raid==='regal'&&scene.battle===state.battle)stageLens75?.begin(scene.battle,false);""")
+sub("const raid=!!(b?.raid&&(b.repeatRaid||b.raidRun12551));","const raid=!!(b?.raid&&(b.raid==='regal'||b.repeatRaid||b.raidRun12551));")
+sub("loop=raid||!!duck(b),entry=raid?{biome:'世界樹の聖域'", "loop=raid?!!(b.repeatRaid||b.raidRun12551):!!duck(b),entry=raid?{biome:b.raid==='regal'?regal.biome:'世界樹の聖域'")
+sub("restore.textContent=stageLabel(S.stage)+'　戦闘を見る';","restore.textContent=S.b.raid==='regal'?'レガル　戦闘を見る':stageLabel(S.stage)+'　戦闘を見る';")
+sub("S.raid?'レイド周回'", "S.raid?(S.loop?'レイド周回':'レイド戦')",4)
+sub("S.raid?'古竜の強攻撃'", "S.raid?(S.b.raid==='regal'?'蒼冠の咆哮':'古竜の強攻撃')",2)
+sub("S.win&&S.raid?'ユグルを撃破！'", "S.win&&S.raid?(S.b.raid==='regal'?'レガルを撃破！':'ユグルを撃破！')")
+sub("let im=asset?townMotionArt(m,asset,{facing:m.index===undefined?0:3,frame})", "let im=m.index===regalEnemy?regalFrame('battle'):asset?townMotionArt(m,asset,{facing:m.index===undefined?0:3,frame})")
+post(' function backRect(){',"""  if(S.b?.raid==='regal'&&regalHall.naturalWidth)return [regalHall,0,0,regalHall.naturalWidth,regalHall.naturalHeight];""")
+sub("bg(g,F,B,S.raid?(compact?.22:.27)", "bg(g,F,B,S.b?.raid==='regal'?.5:S.raid?(compact?.22:.27)")
+sub("else if([0,1,6,10,14].includes(a)&&j%3===0)", "else if(S.b?.raid!=='regal'&&[0,1,6,10,14].includes(a)&&j%3===0)")
+sub("if(state.adventure.stage<=50||state.battle", "if(!firstRaidOpen93()||state.battle")
+sub("found=owned.has(i),special=isBossRelic(t)","found=owned.has(i)&&(t.raid!=='yuguru'||firstRaidOpen93()),special=isBossRelic(t)")
+sub("const method=t.source||", "const method=t.raid==='yuguru'&&!firstRaidOpen93()?'未解放のレイド（1戦目）':t.source||")
+sub('レイドのユグル撃破で1%', "'+(firstRaidOpen93()?'レイドのユグル撃破':'最初のレイドの撃破')+'で1%")
+exec(P('evo_patch.py').read_text())
+out=P('rebuilt.html')
+with out.open('wb') as f:
+ i=0
+ for lo,hi,s in sorted(ops):
+  assert i<=lo
+  f.write(src[i:lo]);f.write(s);i=hi
+ f.write(src[i:])
+print(len(ops),'changes',out.stat().st_size)

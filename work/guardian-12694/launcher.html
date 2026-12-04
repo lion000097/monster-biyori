@@ -1,0 +1,75 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>もんすたー日和</title></head><body>
+<p role="status">もんすたー日和を読み込んでいます…</p>
+<script>/* fzstd 0.1.1
+__LICENSE__
+*/
+__FZSTD__
+</script><script>
+window.addEventListener('DOMContentLoaded',async()=>{
+'use strict';
+const GAME_APP_VERSION='__APP_VERSION__';
+  const bank='__BANK_FILE__',url='https://lion000097.github.io/monster-biyori/releases/__APP_VERSION__/'+bank;
+const key='monsterBiyori:'+bank;
+// Fallback for a local launcher whose origin cannot use the Cache API.
+// Art goes in IndexedDB so it does not consume the player's save storage.
+function bankCache38(value){
+ return new Promise(resolve=>{
+  let open;
+  try{open=indexedDB.open('monster-biyori-launcher-art',1)}catch{resolve(null);return}
+  open.onupgradeneeded=()=>open.result.createObjectStore('banks');
+  open.onerror=open.onblocked=()=>resolve(null);
+  open.onsuccess=()=>{
+   const db=open.result;
+   try{
+    const txn=db.transaction('banks',value===undefined?'readonly':'readwrite'),store=txn.objectStore('banks');
+    const req=value===undefined?store.get(key):store.put(value,key);
+    txn.oncomplete=()=>{db.close();resolve(req.result)};
+    txn.onerror=txn.onabort=()=>{db.close();resolve(null)};
+   }catch{db.close();resolve(null)}
+  };
+ });
+}
+
+const encoder=new TextEncoder();
+async function hash35(bytes){
+ const result=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(result),x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function valid35(s){return typeof s==='string'&&s.length&&await hash35(encoder.encode(s))==='__BANK_HASH__'}
+function decode35(s){
+ const size=(s.length/4)*3-(s.endsWith('==')?2:s.endsWith('=')?1:0),out=new Uint8Array(size);
+ for(let i=0,j=0;i<s.length;i+=65536){
+  const part=atob(s.slice(i,i+65536));
+  for(let k=0;k<part.length;k++)out[j++]=part.charCodeAt(k);
+ }
+ return out;
+}
+let html;
+try{
+ let data,cache;
+ try{cache=await caches.open('monster-biyori-launcher-data');data=await (await cache.match(url))?.text()}catch{}
+ if(!await valid35(data)){data=await bankCache38()}
+ if(!await valid35(data)){
+  data=await new Promise(resolve=>{
+   const el=document.createElement('script');
+   el.onload=el.onerror=()=>{el.remove();resolve(globalThis.biyoriTownArt35);delete globalThis.biyoriTownArt35};
+   el.src=bank;document.head.append(el);
+  });
+  if(!await valid35(data)){
+   const res=await fetch(url,{credentials:'omit'});if(!res.ok)throw Error();
+   const raw=await res.text(),prefix='globalThis.biyoriTownArt35=';
+   if(!raw.startsWith(prefix)||!raw.endsWith(';\n'))throw Error();
+   data=JSON.parse(raw.slice(prefix.length,-2));if(!await valid35(data))throw Error();
+  }
+  try{if(!cache)throw Error();await cache.put(url,new Response(data))}catch{await bankCache38(data)}
+ }
+ const joined=window.fzstd.decompress(decode35(data));
+ if(await hash35(joined)!=='__GAME_HASH__')throw Error('Game integrity');
+ html=new TextDecoder('utf-8',{fatal:true}).decode(joined);
+ if(!html.includes("GAME_APP_VERSION='"+GAME_APP_VERSION+"'"))throw Error('Game version');
+}catch{
+ document.body.textContent='ゲームを読み込めませんでした。通信できる状態で開き直すか、配布ZIPを展開して game.html を開いてね。';return;
+}
+document.open();document.write(html);document.close();
+},{once:true});
+</script></body></html>
