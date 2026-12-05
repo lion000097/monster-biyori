@@ -691,3 +691,6 @@ exclude:
   - "releases/1.26.91/game.html"
   - "releases/1.26.91/launcher-game.html"
   - "releases/1.26.91/town-unlocks-1.26.91.js"
+  - "releases/1.26.92/game.html"
+  - "releases/1.26.92/launcher-game.html"
+  - "releases/1.26.92/town-unlocks-1.26.92.js"

@@ -27,7 +27,7 @@ SOFTWARE.
 </script><script>
 window.addEventListener('DOMContentLoaded',async()=>{
 'use strict';
-const GAME_APP_VERSION='1.26.98';
+const GAME_APP_VERSION='1.26.99';
   const bank='town-unlocks-1.26.94.js',url='https://lion000097.github.io/monster-biyori/releases/1.26.94/'+bank;
 const key='monsterBiyori:'+bank;
 // Fallback for a local launcher whose origin cannot use the Cache API.
@@ -122,6 +122,14 @@ try{
   html=rows.join('\n');
  }
  if(await hash35(encoder.encode(html))!=='1aec6d421730f59e709f4b863c222e964be446ac20ebead6ccb99aa08d290fa3')throw Error('1.26.98 integrity');
+ // Route single Sylva challenges to the shared battle panel.
+ {
+  const rows=html.split('\n');
+  const diff=[[27120,1,["  if(scene.battle.raid==='crown'){paintCrownIntro(g,t,reduced);return}"]],[11103,1,["  const inlineRaid=live&&journalLoop(b);","  root.classList.toggle('is-live',inlineRaid);q('.crown-live').hidden=!inlineRaid;"]],[11028,8,[]],[11026,1,["  if(!repeat)belowTown86.follow(b);"]],[2319,1,["let stageLens75=null;const GAME_APP_VERSION='1.26.99';"]],[1535,1,["<footer class=\"footer\">© もんすたー日和 Ver.1.26.99 — 伝説級レイドにレガルとシルヴァが登場</footer>"]],[5,1,["<title>もんすたー日和 Ver.1.26.99 | まもの牧場シミュレーション</title>"]]];
+  for(const [start,count,fresh] of diff)rows.splice(start,count,...fresh);
+  html=rows.join('\n');
+ }
+ if(await hash35(encoder.encode(html))!=='0dbdba4549b841fb5ded0fa367d4a7e118eba4f7a82082bdd9d53d970d97e026')throw Error('1.26.99 integrity');
  if(!html.includes("GAME_APP_VERSION='"+GAME_APP_VERSION+"'"))throw Error('Game version');
 }catch{
  document.body.textContent='ゲームを読み込めませんでした。通信できる状態で開き直すか、配布ZIPを展開して game.html を開いてね。';return;
