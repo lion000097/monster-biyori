@@ -1,0 +1,6 @@
+.regal-panel .yuguru-loot>div>:first-child{flex:0 0 36px}
+.regal-panel .yuguru-loot>div>:last-child{min-width:0;overflow-wrap:anywhere}
+.loot-rates96{margin-top:9px;font-size:.8rem;line-height:1.5}
+.loot-rates96 summary{cursor:pointer;font-weight:700;padding:4px 0}
+.loot-rates96 p{margin:5px 0}
+.regal-panel .yuguru-body button.wide-button.secondary:is([data-crown],[data-regal]):not(:disabled){color:#fff}
