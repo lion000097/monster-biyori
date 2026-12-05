@@ -685,3 +685,6 @@ exclude:
   - "releases/1.26.89/game.html"
   - "releases/1.26.89/launcher-game.html"
   - "releases/1.26.89/town-unlocks-1.26.89.js"
+  - "releases/1.26.90/game.html"
+  - "releases/1.26.90/launcher-game.html"
+  - "releases/1.26.90/town-unlocks-1.26.90.js"
