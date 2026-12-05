@@ -27,7 +27,7 @@ SOFTWARE.
 </script><script>
 window.addEventListener('DOMContentLoaded',async()=>{
 'use strict';
-const GAME_APP_VERSION='1.26.97';
+const GAME_APP_VERSION='1.26.98';
   const bank='town-unlocks-1.26.94.js',url='https://lion000097.github.io/monster-biyori/releases/1.26.94/'+bank;
 const key='monsterBiyori:'+bank;
 // Fallback for a local launcher whose origin cannot use the Cache API.
@@ -114,6 +114,14 @@ try{
   html=rows.join('\n');
  }
  if(await hash35(encoder.encode(html))!=='e3b9c0e8b7c6173293c0d5cd8e762d636b13b2c5c088af364d39dbdf0cc9974b')throw Error('1.26.97 integrity');
+ // Apply the raid presentation changes to the verified v1.26.97 game.
+ {
+  const rows=html.split('\n');
+  const diff=[[29249,1,["  let im=m.index===crownEnemy?crownFrame('battle'):m.index===regalEnemy?regalFrame('battle'):m.index===yuguruEnemy?enemy17(m.index):asset?townMotionArt(m,asset,{facing:m.index===undefined?0:3,frame}):m.index!==undefined?enemy17(m.index):spriteMonsterHD(m.kind,m.shiny);"]],[29105,1,["  if(S&&!S.loop)restore.textContent=S.b.raid==='crown'?'シルヴァ　戦闘を見る':S.b.raid==='regal'?'レガル　戦闘を見る':S.b.raid==='yuguru'?'ユグル　戦闘を見る':stageLabel(S.stage)+'　戦闘を見る';"]],[29089,1,["  const raid=!!b?.raid;"]],[28832,0,["   if(mobile.matches&&b.raid&&bossJournalScene?.battle===b)bossJournalScene.followY98=layout.scrollTop;"]],[26760,1,["  if(scene.battle.raid&&scene.battle===state.battle){","    stageLens75?.begin(scene.battle,false);","    if(stayed&&!document.hidden&&!backgroundStepping12651&&!journalLoop(scene.battle)){","      panel.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});","    }","  }"]],[26758,0,["  const {mobile,layout,panel}=belowTown86;","  const stayed=mobile.matches&&document.body.dataset.mob12521==='map'&&scene.followY98===layout.scrollTop;"]],[20797,1,["  stageLens75?.finish(b,won,awards);showBattleOutcome(won?'CLEAR':'LOSE',null);"]],[20758,1,["  startRaidScene98(state.battle);","  if(!repeat)belowTown86.follow(state.battle);","  battleElapsed199=0;"]],[11015,2,["  startRaidScene98(b,p);",""]],[10811,2,["  startRaidScene98(b,p);",""]],[10800,0,["// The battle instance owns the intro. Save history never suppresses a new single challenge.","function startRaidScene98(b,progress){","  if(!journalLoop(b))beginBossJournal(b);","  if(bossJournalScene?.battle===b){","    if(progress)progress.seenIntro=true;","  }else{","    stageLens75?.begin(b,false);","  }","}"]],[2319,1,["let stageLens75=null;const GAME_APP_VERSION='1.26.98';"]],[1535,1,["<footer class=\"footer\">© もんすたー日和 Ver.1.26.98 — 伝説級レイドにレガルとシルヴァが登場</footer>"]],[5,1,["<title>もんすたー日和 Ver.1.26.98 | まもの牧場シミュレーション</title>"]]];
+  for(const [start,count,fresh] of diff)rows.splice(start,count,...fresh);
+  html=rows.join('\n');
+ }
+ if(await hash35(encoder.encode(html))!=='1aec6d421730f59e709f4b863c222e964be446ac20ebead6ccb99aa08d290fa3')throw Error('1.26.98 integrity');
  if(!html.includes("GAME_APP_VERSION='"+GAME_APP_VERSION+"'"))throw Error('Game version');
 }catch{
  document.body.textContent='ゲームを読み込めませんでした。通信できる状態で開き直すか、配布ZIPを展開して game.html を開いてね。';return;
