@@ -1,0 +1,11 @@
+.guardian-egg97{display:inline-block;flex:none;width:36px;height:36px;background:center / contain no-repeat;image-rendering:pixelated}
+[data-shell97="0"]{background-image:var(--shell97-0)}
+[data-shell97="1"]{background-image:var(--shell97-1)}
+[data-shell97="2"]{background-image:var(--shell97-2)}
+[data-shell97="3"]{background-image:var(--shell97-3)}
+.yuguru-loot [data-raid-drop]:not([data-discovered=true])>.guardian-egg97{filter:brightness(0) opacity(.78)}
+.quest.incubator97{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:10px;align-items:center}
+.incubator97 .guardian-egg97{width:44px;height:55px;grid-column:1;grid-row:1/5}
+.incubator97 .quest-title{display:block;font-size:13px;line-height:1.5}
+.incubator97 .quest-title small{display:block;font-size:11px;font-weight:500}
+.incubator97>:not(.guardian-egg97){grid-column:2}

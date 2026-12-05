@@ -1,0 +1,136 @@
+name: Release Guardian Eggs 1.26.97
+on:
+  push:
+    branches: ['build/guardian-eggs-12697', 'main']
+    paths:
+      - '.github/workflows/package-guardian-eggs-12697.yml'
+      - 'work/guardian-eggs-12697/**'
+      - 'releases/1.26.97/SHA256SUMS'
+permissions:
+  contents: write
+env:
+  BASE: f8b307746a9ca6c0902ef88f69702a09573ef367
+  VERSION: 1.26.97
+jobs:
+  package:
+    if: github.ref == 'refs/heads/build/guardian-eggs-12697' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /archive.html
+            /404.html
+            /_config.yml
+            /tools/
+            /work/guardian-eggs-12697/
+            /releases/1.26.94/
+            /releases/1.26.96/
+            /releases/1.26.97/
+      - name: Build and stage the verified distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          tag="v$VERSION"
+          folder="releases/$VERSION"
+          zipname="monster-biyori-$VERSION.zip"
+          out="$RUNNER_TEMP/checked"
+          tools_dir=work/guardian-eggs-12697
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.26.90" --jq '.assets[]|select(.name=="monster-biyori-1.26.90.zip")|.digest')" = "sha256:ecf7cef1bd91e3cda57751bf57a712a37c0505a76b2440aa2c7c4da642bb7189"
+          command -v zip || sudo apt-get install -y zip
+          gh release download v1.26.96 --pattern monster-biyori-1.26.96.zip --dir "$RUNNER_TEMP/prior"
+          /usr/bin/python3 "$tools_dir/release.py" . "$out" "$RUNNER_TEMP/prior/monster-biyori-1.26.96.zip"
+          cat "$out/$folder/SHA256SUMS" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$folder"
+          cp "$out"/{game.html,latest.json,archive.html,404.html,_config.yml} .
+          cp "$out/$folder/"*.{html,md,json} "$out/$folder/SHA256SUMS" "$folder/"
+          git add --sparse game.html latest.json archive.html 404.html _config.yml "$folder"
+          branch_tip="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)"
+          if [[ "$branch_tip" == "$GITHUB_SHA" ]]; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Release $VERSION with new Regal and Sylva egg art"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+            branch_tip="$(git rev-parse HEAD)"
+          else
+            test "$(git write-tree)" = "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$branch_tip" --jq .tree.sha)"
+          fi
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          if gh release view "$tag" --json isDraft,targetCommitish,assets > "$RUNNER_TEMP/existing.json" 2>/dev/null; then
+            jq --exit-status --arg sha "$branch_tip" '.isDraft and .targetCommitish == $sha' "$RUNNER_TEMP/existing.json"
+            if ! jq --exit-status --arg name "$zipname" 'any(.assets[]; .name == $name)' "$RUNNER_TEMP/existing.json"; then
+              gh release upload "$tag" "$out/$folder/$zipname"
+            fi
+          else
+            gh release create "$tag" "$out/$folder/$zipname" --draft --target "$branch_tip" --title "もんすたー日和 $VERSION　レガルとシルヴァのたまご" --notes-file "$folder/CHANGELOG.md"
+          fi
+          gh release download "$tag" --pattern "$zipname" --dir "$RUNNER_TEMP/served"
+          cd "$RUNNER_TEMP/served"
+          head -n 1 "$out/$folder/SHA256SUMS" | sha256sum --check -
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - name: Publish the checked ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json targetCommitish,isDraft > "$RUNNER_TEMP/release.json"
+          test "$(jq -r .targetCommitish "$RUNNER_TEMP/release.json")" = "$GITHUB_SHA"
+          if [[ "$(jq -r .isDraft "$RUNNER_TEMP/release.json")" == true ]]; then
+            gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          fi
+
+      - name: Check the public ZIP against SHA256SUMS
+        run: |
+          set -euo pipefail
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION"
+          zip="monster-biyori-$VERSION.zip"
+          curl --retry 5 -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/releases/$VERSION/SHA256SUMS" -o SHA256SUMS
+          curl --retry 5 -fsSL "$base/$zip" -o "$zip"
+          head -n 1 SHA256SUMS | sha256sum --check -
+      - name: Confirm Pages game and launcher are live
+        run: |
+          set -euo pipefail
+          root=https://lion000097.github.io/monster-biyori
+          for i in {1..100}; do
+            if curl -fsSL --max-time 15 "$root/latest.json?verify=$GITHUB_SHA-$i" -o latest.json && jq -e --arg v "$VERSION" '.version==$v' latest.json; then
+              echo "$(jq -r .sha256 latest.json)  launcher-game.html" | grep -Fx -f - SHA256SUMS
+              test "$(jq -r .html_url latest.json)" = "$root/releases/$VERSION/launcher-game.html"
+              for f in game.html launcher-game.html town-unlocks-1.26.94.js; do
+                path="releases/$VERSION/$f"
+                if [ "$f" = game.html ]; then path=game.html; fi
+                if [ "$f" = town-unlocks-1.26.94.js ]; then path="releases/1.26.94/$f"; fi
+                curl -fsSL --retry 3 "$root/$path?verify=$GITHUB_SHA" -o "$f"
+              done
+              tail -n +2 SHA256SUMS | sha256sum --check -
+              curl -fsSL --retry 3 "$root/releases/$VERSION/game.html?verify=$GITHUB_SHA" -o versioned.html
+              cmp game.html versioned.html
+              curl -fsSL --retry 3 "$root/archive.html?verify=$GITHUB_SHA" | grep -F "monster-biyori-$VERSION.zip" > /dev/null
+              curl -fsSL --retry 3 "$root/releases/1.26.96/game.html?verify=$GITHUB_SHA" -o prior.html
+              echo "d58f78d459347ef223eb4cebfa82cbf1d77f6271bc25e5391910984ba3cbb610  prior.html" | sha256sum --check -
+              for f in game.html launcher-game.html town-unlocks-1.26.91.js; do
+                curl -fsSL --retry 3 "$root/releases/1.26.91/$f?verify=$GITHUB_SHA" -o "old-$f"
+              done
+              echo "c404d450880ed2bdcdf95602d2d355f933869c0894d1696d98ee2e71665639c0  old-game.html" | sha256sum --check -
+              echo "abc2b3bc6fe71342cf3d518757ed7f40fc60e2969eddf31aa554e31c6409a58b  old-launcher-game.html" | sha256sum --check -
+              echo "e7f023df8c599558bc0487f052a47fcec74ef59a2f7178d4b05765d602507071  old-town-unlocks-1.26.91.js" | sha256sum --check -
+              code=$(curl --retry 3 -sSL -w '%{http_code}' "$root/releases/1.26.90/game.html?verify=$GITHUB_SHA" -o fallback.html)
+              test "$code" = 404
+              grep -Fq 'monster-biyori-1.26.90.zip' fallback.html
+              curl --retry 3 -fsSL 'https://github.com/lion000097/monster-biyori/releases/download/v1.26.90/monster-biyori-1.26.90.zip' -o retired.zip
+              echo "ecf7cef1bd91e3cda57751bf57a712a37c0505a76b2440aa2c7c4da642bb7189  retired.zip" | sha256sum --check -
+              echo "Verified live game, version, launcher URL, launcher data and distribution ZIP"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+
