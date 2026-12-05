@@ -1,0 +1,14 @@
+{
+  "version": "1.26.96",
+  "web_sha256": "d58f78d459347ef223eb4cebfa82cbf1d77f6271bc25e5391910984ba3cbb610",
+  "launcher_sha256": "d58f78d459347ef223eb4cebfa82cbf1d77f6271bc25e5391910984ba3cbb610",
+  "bank_sha256": "2e93be5de40a4e1951f2b6ab119760230416d29b5fca9e6a8584197d354b14fa",
+  "bank_path": "releases/1.26.94/town-unlocks-1.26.94.js",
+  "launcher_expected_game_sha256": "8d4dde3a2832bf3d3d6998d30ae65998f574b6c50faaeadcd75e36fe93fcf231",
+  "launcher_bytes": 50105,
+  "zip_name": "monster-biyori-1.26.96.zip",
+  "zip_sha256": "925e35c1ec84ff3db4d94a77777958eab2fc8d5b7293772760648489caef7104",
+  "zip_entries": 806,
+  "zip_bytes": 66657814,
+  "full_zip_crc_passes": 1
+}
