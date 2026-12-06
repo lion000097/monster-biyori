@@ -59,9 +59,9 @@ try{
  const newsFix=JSON.parse(utf8.decode(await get("/releases/1.26.113/language-patch.json","9ecf40e2526ed6cdbdf8fc5b56713e045f9d216413e0f63745d138ea6b42e5e0")));
  const lines113=final112.split("\n");for(const [at,n,add] of newsFix)lines113.splice(at,n,...add);
  const final113=lines113.join("\n");if(await hash(new TextEncoder().encode(final113))!=="2a69674cb05528bd2c3463cf67e840ae387b5934da4d5c747608b54cd6c3f8c9")throw Error("Ranch news patch integrity");
- const language114=JSON.parse(utf8.decode(await get("/releases/1.26.114/language-patch.json","375b9add8cb9082fbdc15ea4414088a0a52cbc390c93b55e466baae4f16d38cd")));
+ const language114=JSON.parse(utf8.decode(await get("/releases/1.26.114/language-patch.json","747c72f7c21f3c84393392a9667ba5d9cbc12d83c7c3fa14dc219d9200323e5d")));
  const lines114=final113.split("\n");for(const [at,n,add] of language114)lines114.splice(at,n,...add);
- const final114=lines114.join("\n");if(await hash(new TextEncoder().encode(final114))!=="7be012ab601b073c5926adf950c2755b22cd491fbd5e7e0e8c5f440b3b53b95d")throw Error("English review patch integrity");
+ const final114=lines114.join("\n");if(await hash(new TextEncoder().encode(final114))!=="4817304b3be204cf8130cf7052f5a69da5075a19e36b0f5a1826f76649937239")throw Error("English review patch integrity");
  document.open();document.write(final114);document.close();
 }catch(e){console.error(e);document.body.textContent="ゲームを読み込めませんでした。通信できる状態で再読み込みするか、配布ZIPから game.html を開いてね。 / Could not load the game. Check your connection and reload, or open game.html from the downloaded ZIP.";}
 })();

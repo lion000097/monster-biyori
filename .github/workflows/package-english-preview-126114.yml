@@ -8,7 +8,7 @@ permissions:
   contents: write
 concurrency:
   group: english-preview-126114-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 env:
   BASE: d51fab65f04f0c9f7a49936edf7bf9e40875ebcd
   FILE: monster-biyori-1.26.114.zip
@@ -52,7 +52,13 @@ jobs:
           unzip -tq "$RUNNER_TEMP/$FILE"
           unzip -p "$RUNNER_TEMP/$FILE" game.html | cmp "$RUNNER_TEMP/standalone-game.html" -
           (cd "$RUNNER_TEMP" && sha256sum "$FILE" > "$FILE.sha256")
-          gh release create "$TAG" "$RUNNER_TEMP/$FILE" "$RUNNER_TEMP/$FILE.sha256" --draft --target "$GITHUB_SHA" --title 'もんすたー日和 1.26.114 / English Localization Review' --notes-file releases/1.26.114/CHANGELOG.md
+          if gh release view "$TAG" --json targetCommitish,isDraft > "$RUNNER_TEMP/previous-draft.json" 2>/dev/null; then
+            jq -e --arg old "434e3c869225e752db2294cacb092b7f61a38402" '.isDraft == true and .targetCommitish == $old' "$RUNNER_TEMP/previous-draft.json" >/dev/null
+            gh release edit "$TAG" --target "$GITHUB_SHA" --title 'もんすたー日和 1.26.114 / English Localization Review' --notes-file releases/1.26.114/CHANGELOG.md
+            gh release upload "$TAG" "$RUNNER_TEMP/$FILE" "$RUNNER_TEMP/$FILE.sha256" --clobber
+          else
+            gh release create "$TAG" "$RUNNER_TEMP/$FILE" "$RUNNER_TEMP/$FILE.sha256" --draft --target "$GITHUB_SHA" --title 'もんすたー日和 1.26.114 / English Localization Review' --notes-file releases/1.26.114/CHANGELOG.md
+          fi
           mkdir "$RUNNER_TEMP/check"
           gh release download "$TAG" --pattern "$FILE" --pattern "$FILE.sha256" --dir "$RUNNER_TEMP/check"
           (cd "$RUNNER_TEMP/check" && sha256sum -c "$FILE.sha256")
