@@ -1,0 +1,16 @@
+const fs = require('node:fs'), assert = require('node:assert/strict'), vm = require('node:vm'), {createHash} = require('node:crypto');
+const sha = data => createHash('sha256').update(data).digest('hex');
+const [prior, outfile] = process.argv.slice(2);
+const base=fs.readFileSync(prior), loader=fs.readFileSync('game.html'), manifest=JSON.parse(fs.readFileSync('latest.json'));
+const patch=fs.readFileSync('releases/1.26.111/language-patch.json');
+assert.equal(sha(base),'440f0d12cf0b43250f341a3a8e981be8d263e194d284ce4359a54cfedc7e44d2');
+assert.equal(sha(patch),'bea5f0d38ff7d7dcfd9df7a0a4a58d4fb18ff9abfbaa1f59bb54790807a99e5b');
+assert.equal(sha(loader),manifest.sha256);
+assert.equal(manifest.version,'1.26.111');
+assert(loader.equals(fs.readFileSync('releases/1.26.111/launcher-game.html')));
+const lines=base.toString().replace("townFacilities1263.install(\"data:image/webp;base64,UklGRu6aEQBXRUJQ","const townFacilitiesReady111=townFacilities1263.install(\"data:image/webp;base64,UklGRu6aEQBXRUJQ").split('\n');
+for(const [at,n,add] of JSON.parse(patch))lines.splice(at,n,...add);
+const html=lines.join('\n');
+assert.equal(sha(html),'f5696a404ac36751f1c04cfe7d3de8435c61d8f18729e3a7253bddefc370268b');
+for(const doc of [html,loader.toString()])for(const m of doc.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi))new vm.Script(m[1]);
+fs.writeFileSync(outfile,html);
