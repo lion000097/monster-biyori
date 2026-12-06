@@ -1,0 +1,15 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
+const [prior,out]=process.argv.slice(2),previous=fs.readFileSync(prior),sha=b=>createHash('sha256').update(b).digest('hex');
+const loader=fs.readFileSync('game.html'),manifest=JSON.parse(fs.readFileSync('latest.json','utf8'));
+assert.equal(sha(previous),'a85f74a8a773128482ef29cef5fc6ade4cee331378988200ed98beab849d2aed');
+assert.equal(manifest.version,'1.26.108');
+assert.equal(sha(loader),manifest.sha256);
+assert(loader.equals(fs.readFileSync('releases/1.26.108/launcher-game.html')));
+const program=loader.toString(),marker=program.indexOf(' const navEdits=');
+assert(marker>=0);
+const payload=program.slice(marker+' const navEdits='.length).split(';\n const lines108=')[0];
+const lines=previous.toString().split('\n');
+for(const [at,n,add] of JSON.parse(payload))lines.splice(at,n,...add);
+const output=lines.join('\n');
+assert.equal(sha(output),'501d07c6ba1742b416150cd39d283cd5f4eec3ac7dd40fbed4875500cd88a039');
+fs.writeFileSync(out,output);
