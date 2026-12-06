@@ -1,0 +1,75 @@
+name: Release English Preview 1.26.110
+on:
+  push:
+    branches: ['build/english-preview-126110', 'main']
+    paths:
+      - '.github/workflows/package-english-preview-126110.yml'
+permissions:
+  contents: write
+concurrency:
+  group: english-preview-126110-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  BASE: 631224e957d800d669a11c2846dabce977aa4760
+  FILE: monster-biyori-1.26.110.zip
+  TAG: v1.26.110
+jobs:
+  package:
+    if: github.ref == 'refs/heads/build/english-preview-126110'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /releases/1.26.110/
+            /work/english-preview-126110/
+      - name: Build and verify the versioned ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release download v1.26.109 --pattern monster-biyori-1.26.109.zip --pattern monster-biyori-1.26.109.zip.sha256 --dir "$RUNNER_TEMP"
+          src="$RUNNER_TEMP/monster-biyori-1.26.109.zip"
+          (cd "$RUNNER_TEMP" && sha256sum -c monster-biyori-1.26.109.zip.sha256)
+          unzip -p "$src" game.html > "$RUNNER_TEMP/previous-game.html"
+          node work/english-preview-126110/reconstruct.cjs "$RUNNER_TEMP/previous-game.html" "$RUNNER_TEMP/standalone-game.html"
+          assets="$RUNNER_TEMP/assets"
+          mkdir -p "$assets/releases/1.26.110"
+          cp "$RUNNER_TEMP/standalone-game.html" "$assets/game.html"
+          for item in CHANGELOG.md PROGRESS.md TESTING.md; do
+            cp "releases/1.26.110/$item" "$assets/$item"
+            cp "releases/1.26.110/$item" "$assets/releases/1.26.110/$item"
+          done
+          cp "$src" "$RUNNER_TEMP/$FILE"
+          zip -qd "$RUNNER_TEMP/$FILE" game.html CHANGELOG.md PROGRESS.md TESTING.md
+          (cd "$assets"; files=(game.html CHANGELOG.md PROGRESS.md TESTING.md releases/1.26.110/{CHANGELOG,PROGRESS,TESTING}.md); zip -q -X -9 "$RUNNER_TEMP/$FILE" "${files[@]}")
+          unzip -tq "$RUNNER_TEMP/$FILE"
+          unzip -p "$RUNNER_TEMP/$FILE" game.html | cmp "$RUNNER_TEMP/standalone-game.html" -
+          (cd "$RUNNER_TEMP" && sha256sum "$FILE" > "$FILE.sha256")
+          gh release create "$TAG" "$RUNNER_TEMP/$FILE" "$RUNNER_TEMP/$FILE.sha256" --draft --target "$GITHUB_SHA" --title 'もんすたー日和 1.26.110 / English Localization Update' --notes-file releases/1.26.110/CHANGELOG.md
+          mkdir "$RUNNER_TEMP/check"
+          gh release download "$TAG" --pattern "$FILE" --pattern "$FILE.sha256" --dir "$RUNNER_TEMP/check"
+          (cd "$RUNNER_TEMP/check" && sha256sum -c "$FILE.sha256")
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Publish only the verified draft for this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release view "$TAG" --json targetCommitish,isDraft > "$RUNNER_TEMP/draft.json"
+          jq -e --arg sha "$GITHUB_SHA" '.targetCommitish == $sha and .isDraft == true' "$RUNNER_TEMP/draft.json" >/dev/null
+          gh release download "$TAG" --pattern "$FILE" --pattern "$FILE.sha256" --dir "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP" && sha256sum -c "$FILE.sha256")
+          gh release edit "$TAG" --draft=false --latest
