@@ -1,0 +1,16 @@
+const fs = require('node:fs'), assert = require('node:assert/strict'), vm = require('node:vm'), {createHash} = require('node:crypto');
+const sha = data => createHash('sha256').update(data).digest('hex');
+const [prior, outfile] = process.argv.slice(2);
+const base=fs.readFileSync(prior), loader=fs.readFileSync('game.html'), manifest=JSON.parse(fs.readFileSync('latest.json'));
+const patch=fs.readFileSync('releases/1.26.112/language-patch.json');
+assert.equal(sha(base),'f5696a404ac36751f1c04cfe7d3de8435c61d8f18729e3a7253bddefc370268b');
+assert.equal(sha(patch),'b63d68ce9d94c952da42230b5cdbace1c930ebe8d80d550dafaf36eab5908a31');
+assert.equal(sha(loader),manifest.sha256);
+assert.equal(manifest.version,'1.26.112');
+assert(loader.equals(fs.readFileSync('releases/1.26.112/launcher-game.html')));
+const lines=base.toString().split('\n');
+for(const [at,n,add] of JSON.parse(patch))lines.splice(at,n,...add);
+const html=lines.join('\n');
+assert.equal(sha(html),'fbca822f8587e8e9f0002de371fb5a3bab069a86afc18ee8495a09f11a8f9d2b');
+for(const doc of [html,loader.toString()])for(const m of doc.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi))new vm.Script(m[1]);
+fs.writeFileSync(outfile,html);
