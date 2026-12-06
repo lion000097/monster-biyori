@@ -1,0 +1,63 @@
+name: Release Performance 1.26.105
+on:
+  push:
+    branches: ['build/performance-126105', 'main']
+    paths:
+      - '.github/workflows/package-performance-126105.yml'
+      - 'releases/1.26.105/SHA256SUMS'
+permissions:
+  contents: write
+concurrency:
+  group: performance-126105-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  BASE: 42dd3d4e7264f068ae005263dd142ced2e165b0e
+  FILE: monster-biyori-1.26.105.zip
+  TAG: v1.26.105
+jobs:
+  package:
+    if: github.ref == 'refs/heads/build/performance-126105'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /latest.json
+            /releases/1.26.94/town-unlocks-1.26.94.js
+            /releases/1.26.102/launcher-game.html
+            /releases/1.26.103/game-data-*.bin
+            /releases/1.26.105/
+            /work/performance-126105/
+      - name: Build and verify the offline package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$BASE" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh release download v1.26.104 --pattern monster-biyori-1.26.104.zip --dir "$RUNNER_TEMP"
+          echo "fcc093014f5348b6376564f24e972a258010f5e875c5bf9c906e478b2f88294d  $RUNNER_TEMP/monster-biyori-1.26.104.zip" | sha256sum -c -
+          node work/performance-126105/reconstruct.cjs releases/1.26.102/launcher-game.html releases/1.26.94/town-unlocks-1.26.94.js "$RUNNER_TEMP/standalone-game.html"
+          bash work/performance-126105/package.sh "$RUNNER_TEMP/monster-biyori-1.26.104.zip" "$RUNNER_TEMP/standalone-game.html" "$RUNNER_TEMP/$FILE"
+          head -n 1 releases/1.26.105/SHA256SUMS > "$RUNNER_TEMP/zip.sha"
+          (cd "$RUNNER_TEMP" && sha256sum -c zip.sha)
+          gh release create "$TAG" "$RUNNER_TEMP/$FILE" --draft --target "$GITHUB_SHA" --title "もんすたー日和 1.26.105　起動と地図の軽量化" --notes-file releases/1.26.105/CHANGELOG.md
+          mkdir "$RUNNER_TEMP/check"
+          gh release download "$TAG" --pattern "$FILE" --dir "$RUNNER_TEMP/check"
+          (cd "$RUNNER_TEMP/check" && sha256sum -c "$RUNNER_TEMP/zip.sha")
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Publish the checked offline package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          test "$GITHUB_SHA" = "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish)"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
