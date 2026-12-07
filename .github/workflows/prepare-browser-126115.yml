@@ -1,0 +1,32 @@
+name: Prepare the standalone browser game for 1.26.115
+on:
+  push:
+    branches: ['build/browser-start-126115']
+    paths: ['.github/workflows/prepare-browser-126115.yml']
+permissions:
+  contents: write
+jobs:
+  stage-game:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Verify the published game and stage its exact Git blob
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh release download v1.26.115 --pattern monster-biyori-1.26.115.zip
+          echo 'a6af83e3755c8efb84d3c41dd5df09000696f28edbdfad1a58eeb191279c6bc2  monster-biyori-1.26.115.zip' | sha256sum --check --strict
+          unzip -p monster-biyori-1.26.115.zip game.html > game.html
+          echo '417bdd06ed605ad94d7800a03af6079297bf420b204f9dbbeebcd636ae0d29d8  game.html' | sha256sum --check --strict
+          python3 - <<'PY'
+          import base64, json
+          from pathlib import Path
+          encoded = base64.b64encode(Path('game.html').read_bytes()).decode('ascii')
+          with open('blob.json', 'w') as f:
+              json.dump({'encoding': 'base64', 'content': encoded}, f)
+          PY
+          blob=$(gh api -X POST "repos/$GITHUB_REPOSITORY/git/blobs" --input blob.json --jq .sha)
+          test "$blob" = '164551a19b558a7cd9a96213a51a0ffd34fab67a'
