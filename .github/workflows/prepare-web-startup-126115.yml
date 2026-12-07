@@ -1,0 +1,35 @@
+name: Prepare browser startup hotfix
+on:
+  push:
+    branches: [build/web-startup-126115]
+    paths:
+      - .github/workflows/prepare-web-startup-126115.yml
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /game.html
+            /work/web-startup-126115/
+            /releases/1.26.115/
+      - name: Build exact tested browser files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download v1.26.115 --pattern monster-biyori-1.26.115.zip --pattern monster-biyori-1.26.115.zip.sha256 --dir "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP"; sha256sum -c monster-biyori-1.26.115.zip.sha256)
+          unzip -p "$RUNNER_TEMP/monster-biyori-1.26.115.zip" game.html > "$RUNNER_TEMP/source.html"
+          python3 work/web-startup-126115/split.py "$RUNNER_TEMP/source.html" .
+          sha256sum -c work/web-startup-126115/verified.sha256
+          git add game.html releases/1.26.115/web-core
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Ship verified lightweight browser entry for 1.26.115'
+          git push origin HEAD:refs/heads/build/web-startup-126115
