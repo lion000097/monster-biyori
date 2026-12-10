@@ -1,0 +1,63 @@
+html.start,html.start body{background:#a6dcdc;margin:0;overflow:hidden}
+#opening,*:where(#opening *){box-sizing:border-box}
+#opening{position:fixed;inset:0;z-index:2147483646;isolation:isolate;display:block;overflow:hidden;background:linear-gradient(#8ad8ee,#ffedc1 40%,#acd07e 41%,#86af52);user-select:none;touch-action:manipulation;font:700 16px 'Hiragino Maru Gothic ProN','Yu Gothic',Meiryo,system-ui,sans-serif;color:#43331c}
+#opening .stage{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);image-rendering:pixelated}
+#opening .stage img,#opening canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+#opening .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#183f34a6,transparent 23%),radial-gradient(ellipse 74% 76% at 50% 44%,transparent 62%,#1a463830)}
+#opening h1{position:absolute;top:max(1.5%,env(safe-area-inset-top));width:min(68vw,87dvh);left:50%;margin:0;transform:translateX(-50%);filter:drop-shadow(0px 5px 2px #45280637);pointer-events:none}
+#opening h1 img{width:100%;display:block;animation:sprout .5s ease-out}
+@keyframes sprout{from{transform:translateY(-6px) scale(.965)}to{transform:none}}
+#opening nav{display:flex;gap:clamp(12px,1.45vw,28px);position:absolute;bottom:max(6.6%,calc(env(safe-area-inset-bottom) + 11px));left:50%;transform:translateX(-50%);align-items:center;justify-content:center}
+#opening nav button{font:inherit;font-size:clamp(16px,min(1.68vw,3.25dvh),36px);border:3px solid #51351d;letter-spacing:.045em;position:relative;cursor:pointer;color:#4d351e;background:linear-gradient(#fffbe2,#ffedc1 75%,#ffd991);box-shadow:inset 0 0 0 2px #fffae3,inset 0 0 0 4px #cd9555,0 4px 0 #955c2c,0 6px 0 #4d3720,0 9px 10px #213b293b;border-radius:1.55em;height:max(44px,2.98em);min-width:9.3em;padding:0 1.34em;display:flex;align-items:center;justify-content:center;gap:.46em;white-space:nowrap;transition:filter .12s,translate .15s;touch-action:manipulation}
+#opening nav #options{min-width:7.3em}
+#opening nav button.primary{font-size:clamp(18px,min(2vw,3.86dvh),42px);min-width:10.2em;background:linear-gradient(#55a753,#318450 58%,#20634b);color:#fffde3;text-shadow:0 .09em #215035;box-shadow:inset 0 0 0 2px #fff0ad,inset 0 0 0 4px #e8ac46,inset 0 6px 2px #c7e68e,0 4px 0 #a36425,0 6px 0 #46331b,0 10px 15px #183c2c62}
+#opening nav button.primary:before,#opening nav button.primary:after{content:'';position:absolute;background:#ffdd76;width:.3em;height:.3em;top:45%;rotate:45deg;left:.68em;box-shadow:0 1px #594726}
+#opening nav button.primary:after{left:auto;right:.68em}
+#opening nav button:disabled:not(.primary){filter:grayscale(.55) brightness(.87);cursor:default}
+#opening nav svg{width:1.16em;height:1.16em;fill:currentColor;flex:none}
+#opening nav button:enabled:is(:focus-visible,:hover){translate:0 -3px;filter:brightness(1.1)}
+#opening nav button:focus-visible{outline:3px solid #fff8bf;outline-offset:5px}
+#opening nav button:enabled:active{translate:0 3px}
+#opening #status{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);border:2px solid #fbd692;border-radius:15px;color:#fffce2;background:#1e4b39f5;text-align:center;padding:.6em 1.2em;width:max-content;max-width:94%}
+#status:empty{display:none}
+#opening[aria-busy=true] nav{display:none}
+@media(max-aspect-ratio: 1/1){
+ #opening h1{width:min(95vw,60dvh);top:max(6%,env(safe-area-inset-top))}
+ #opening nav{flex-direction:column;gap:clamp(11px,1.85dvh,22px);bottom:max(5%,calc(env(safe-area-inset-bottom) + 10px))}
+ #opening nav button,#opening nav #options{font-size:clamp(15px,min(4.8vw,2.26dvh),27px);height:max(42px,2.75em);min-width:min(11.7em,85vw)}
+ #opening nav button.primary{font-size:clamp(17px,min(5.25vw,2.55dvh),31px);min-width:min(12.4em,91vw);height:max(46px,2.93em)}
+ #opening nav button.primary{order:-1}
+ #opening .shade{background:linear-gradient(0deg,#123828ae,transparent 40%)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #opening nav{gap:12px;bottom:max(5.5%,env(safe-area-inset-bottom))}
+ #opening nav button,#opening nav #options,#opening nav button.primary{font-size:clamp(12px,2.72vw,17px);height:42px;padding:0 1em;min-width:0}
+ #opening nav button.primary{height:47px;padding:0 1.54em}
+}
+@media(prefers-reduced-motion:reduce){#opening h1 img{animation:none}}
+html.start #music101, #replace2911{box-sizing:border-box;width:min(414px,94vw);background:linear-gradient(#fff9e4,#fff3d2);border:5px solid #795130;color:#443923;box-shadow:0 9px 24px #1934255e,inset 0 0 0 3px #e2b769;border-radius:21px;font:600 15px/1.5 system-ui,sans-serif;text-align:center;padding:16px 22px;max-height:92dvh}
+html.start #music101 button,#replace2911 button{border:2px solid #885e34;border-radius:12px;background:#fffdf0;box-shadow:0 2px #94643a;color:#47331a;font-weight:bold;cursor:pointer;min-height:43px;padding:6px 11px}
+html.start #music101 :is(.primary,[aria-pressed=true]),#replace2911 #back{background:#367e52;color:white;border-color:#24503b;box-shadow:0 2px #1d4730}
+#replace2911::backdrop{background:#10291b99}
+#replace2911 h2{margin:2px auto 8px;font-size:20px}
+#replace2911 div{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px auto 6px}
+#replace2911 #replace{color:#8e3219}
+#music101 .level101.language-preview{flex-wrap:wrap}
+#music101 .level101.language-preview span{flex:1 0 115px}
+#music101 a{color:#45724d}
+
+#music101 .level101.language-preview{margin-bottom:12px}
+#music101 .level101.language-preview span{white-space:nowrap}
+@media(max-width:375px){#music101 .level101.language-preview span{flex:0 0 100%}#music101 .level101.language-preview button{flex:1}}
+#opening #status{z-index:3}
+@media(max-width:400px){
+ html[lang="en"] #music101 #pick101 button{padding-inline:0;font-size:12px}
+ html[lang="en"] #music101 #pick101{gap:4px}
+}
+@media(max-height:610px){
+ html.start #music101{padding:10px 15px}
+ html.start #music101 h2{margin:0;line-height:32px}
+ html.start #music101 .record101{margin:6px 0;padding-top:6px}
+ html.start #music101 #hint101{min-height:auto;margin-top:5px}
+ html.start #music101 .help{margin-block:7px}
+}
